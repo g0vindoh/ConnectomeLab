@@ -1,0 +1,2531 @@
+{
+ "V1_e12_male": {
+  "n": 19,
+  "mean_share": 0.269322168663311,
+  "null_mean": 0.22814063602337187,
+  "p": 0.19008099190080993,
+  "top1": 0.21052631578947367,
+  "top1_null": 0.15463157894736843,
+  "p_top1": 0.31516848315168483,
+  "confirmed": false,
+  "per_dn": {
+   "DNg07": {
+    "share": 0.0,
+    "top1": false,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 1e-05,
+     "HindLeg": 1e-05,
+     "Wing": 0.0007,
+     "Neck": 0.0,
+     "Abdomen": 2e-05,
+     "Haltere": 0.00016,
+     "Proboscis": 0.0
+    }
+   },
+   "DNg08": {
+    "share": 0.0,
+    "top1": false,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 9e-05,
+     "Wing": 0.0,
+     "Neck": 0.00087,
+     "Abdomen": 0.0,
+     "Haltere": 0.00015,
+     "Proboscis": 0.0
+    }
+   },
+   "DNg12": {
+    "share": 0.057,
+    "top1": true,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.0014,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 0.0,
+     "Neck": 0.02067,
+     "Abdomen": 2e-05,
+     "Haltere": 0.0,
+     "Proboscis": 0.00249
+    }
+   },
+   "DNg10": {
+    "share": 0.0,
+    "top1": false,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNg13": {
+    "share": 0.255,
+    "top1": true,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.00029,
+     "MidLeg": 0.0,
+     "HindLeg": 9e-05,
+     "Wing": 0.0,
+     "Neck": 0.00012,
+     "Abdomen": 0.00015,
+     "Haltere": 0.0001,
+     "Proboscis": 0.00037
+    }
+   },
+   "DNb01": {
+    "share": 0.0,
+    "top1": false,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 4e-05,
+     "HindLeg": 0.0,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNg11": {
+    "share": 0.0,
+    "top1": false,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 3e-05,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 0.00031,
+     "Proboscis": 0.0
+    }
+   },
+   "aDN1": {
+    "share": 0.497,
+    "top1": true,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.0003,
+     "MidLeg": 1e-05,
+     "HindLeg": 2e-05,
+     "Wing": 2e-05,
+     "Neck": 0.00011,
+     "Abdomen": 1e-05,
+     "Haltere": 0.0,
+     "Proboscis": 0.00013
+    }
+   },
+   "DNa01": {
+    "share": 0.873,
+    "top1": true,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 0.00025,
+     "MidLeg": 0.00085,
+     "HindLeg": 0.00045,
+     "Wing": 1e-05,
+     "Neck": 2e-05,
+     "Abdomen": 1e-05,
+     "Haltere": 0.00018,
+     "Proboscis": 1e-05
+    }
+   },
+   "DNa02": {
+    "share": 0.576,
+    "top1": false,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 0.00117,
+     "MidLeg": 0.00037,
+     "HindLeg": 0.00047,
+     "Wing": 4e-05,
+     "Neck": 0.00096,
+     "Abdomen": 0.00019,
+     "Haltere": 0.00029,
+     "Proboscis": 0.0
+    }
+   },
+   "DNp26": {
+    "share": 0.241,
+    "top1": false,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 0.00011,
+     "MidLeg": 0.00015,
+     "HindLeg": 0.00012,
+     "Wing": 0.00084,
+     "Neck": 0.00029,
+     "Abdomen": 5e-05,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNb02": {
+    "share": 0.0,
+    "top1": false,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 0.00017,
+     "Neck": 0.0,
+     "Abdomen": 5e-05,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNp09": {
+    "share": 0.535,
+    "top1": false,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 4e-05,
+     "MidLeg": 5e-05,
+     "HindLeg": 0.00011,
+     "Wing": 8e-05,
+     "Neck": 5e-05,
+     "Abdomen": 5e-05,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "MDN": {
+    "share": 0.696,
+    "top1": false,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 0.00011,
+     "MidLeg": 5e-05,
+     "HindLeg": 0.0004,
+     "Wing": 1e-05,
+     "Neck": 1e-05,
+     "Abdomen": 0.00013,
+     "Haltere": 8e-05,
+     "Proboscis": 1e-05
+    }
+   },
+   "DNp42": {
+    "share": 0.106,
+    "top1": false,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 5e-05,
+     "HindLeg": 0.0,
+     "Wing": 0.00027,
+     "Neck": 1e-05,
+     "Abdomen": 6e-05,
+     "Haltere": 9e-05,
+     "Proboscis": 0.0
+    }
+   },
+   "DNp10": {
+    "share": 0.323,
+    "top1": false,
+    "category": [
+     "anterior",
+     "wing"
+    ],
+    "profile": {
+     "FrontLeg": 0.00042,
+     "MidLeg": 0.00145,
+     "HindLeg": 0.00081,
+     "Wing": 0.00074,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 0.00017,
+     "Proboscis": 1e-05
+    }
+   },
+   "DNp01": {
+    "share": 0.67,
+    "top1": false,
+    "category": [
+     "takeoff"
+    ],
+    "profile": {
+     "FrontLeg": 0.00017,
+     "MidLeg": 1e-05,
+     "HindLeg": 5e-05,
+     "Wing": 0.00054,
+     "Neck": 0.0,
+     "Abdomen": 1e-05,
+     "Haltere": 4e-05,
+     "Proboscis": 0.0
+    }
+   },
+   "DNp29": {
+    "share": 0.222,
+    "top1": false,
+    "category": [
+     "abdomen_grooming"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 1e-05,
+     "Neck": 0.0,
+     "Abdomen": 1e-05,
+     "Haltere": 2e-05,
+     "Proboscis": 0.0
+    }
+   },
+   "DNg14": {
+    "share": 0.065,
+    "top1": false,
+    "category": [
+     "abdomen"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 8e-05,
+     "HindLeg": 0.00369,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.00026,
+     "Haltere": 1e-05,
+     "Proboscis": 0.0
+    }
+   }
+  }
+ },
+ "V1_e12_BANC": {
+  "n": 20,
+  "mean_share": 0.2809266505272517,
+  "null_mean": 0.23395543797237142,
+  "p": 0.16128387161283872,
+  "top1": 0.3,
+  "top1_null": 0.15505,
+  "p_top1": 0.051294870512948704,
+  "confirmed": false,
+  "per_dn": {
+   "DNg07": {
+    "share": 0.03,
+    "top1": false,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 2e-05,
+     "MidLeg": 2e-05,
+     "HindLeg": 2e-05,
+     "Wing": 0.00032,
+     "Neck": 0.0,
+     "Abdomen": 1e-05,
+     "Haltere": 0.00014,
+     "Proboscis": 0.0
+    }
+   },
+   "DNg08": {
+    "share": 0.237,
+    "top1": false,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNg12": {
+    "share": 0.043,
+    "top1": true,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.00129,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 0.0,
+     "Neck": 0.01929,
+     "Abdomen": 2e-05,
+     "Haltere": 0.0,
+     "Proboscis": 0.00928
+    }
+   },
+   "DNg10": {
+    "share": 0.0,
+    "top1": false,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 1e-05,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNg13": {
+    "share": 0.246,
+    "top1": false,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.00013,
+     "MidLeg": 0.0,
+     "HindLeg": 5e-05,
+     "Wing": 0.0,
+     "Neck": 3e-05,
+     "Abdomen": 0.00019,
+     "Haltere": 0.00013,
+     "Proboscis": 1e-05
+    }
+   },
+   "DNb01": {
+    "share": 0.0,
+    "top1": false,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0001,
+     "HindLeg": 0.0,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 4e-05,
+     "Proboscis": 0.0
+    }
+   },
+   "DNg11": {
+    "share": 0.0,
+    "top1": false,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 2e-05,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 0.00024,
+     "Proboscis": 0.0
+    }
+   },
+   "aDN1": {
+    "share": 0.419,
+    "top1": true,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.0002,
+     "MidLeg": 1e-05,
+     "HindLeg": 0.0,
+     "Wing": 2e-05,
+     "Neck": 0.00015,
+     "Abdomen": 0.0,
+     "Haltere": 0.0,
+     "Proboscis": 0.0001
+    }
+   },
+   "DNa01": {
+    "share": 0.82,
+    "top1": true,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 7e-05,
+     "MidLeg": 0.00037,
+     "HindLeg": 0.00024,
+     "Wing": 1e-05,
+     "Neck": 0.0,
+     "Abdomen": 1e-05,
+     "Haltere": 0.00012,
+     "Proboscis": 0.0
+    }
+   },
+   "DNa02": {
+    "share": 0.596,
+    "top1": false,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 0.00127,
+     "MidLeg": 0.00044,
+     "HindLeg": 0.00058,
+     "Wing": 0.00017,
+     "Neck": 0.00109,
+     "Abdomen": 0.00022,
+     "Haltere": 7e-05,
+     "Proboscis": 0.0
+    }
+   },
+   "DNp26": {
+    "share": 0.147,
+    "top1": false,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 7e-05,
+     "MidLeg": 8e-05,
+     "HindLeg": 5e-05,
+     "Wing": 0.00066,
+     "Neck": 0.00051,
+     "Abdomen": 2e-05,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNb02": {
+    "share": 0.0,
+    "top1": false,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 0.00019,
+     "Neck": 0.0,
+     "Abdomen": 7e-05,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNp09": {
+    "share": 0.0,
+    "top1": false,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 0.00019,
+     "Neck": 0.00045,
+     "Abdomen": 2e-05,
+     "Haltere": 2e-05,
+     "Proboscis": 0.0
+    }
+   },
+   "MDN": {
+    "share": 0.661,
+    "top1": false,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 7e-05,
+     "MidLeg": 0.0,
+     "HindLeg": 0.00026,
+     "Wing": 2e-05,
+     "Neck": 3e-05,
+     "Abdomen": 9e-05,
+     "Haltere": 2e-05,
+     "Proboscis": 1e-05
+    }
+   },
+   "DNp42": {
+    "share": 0.0,
+    "top1": false,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 0.00015,
+     "Neck": 0.0,
+     "Abdomen": 4e-05,
+     "Haltere": 2e-05,
+     "Proboscis": 0.0
+    }
+   },
+   "DNp10": {
+    "share": 0.37,
+    "top1": true,
+    "category": [
+     "anterior",
+     "wing"
+    ],
+    "profile": {
+     "FrontLeg": 0.00232,
+     "MidLeg": 0.00197,
+     "HindLeg": 0.00153,
+     "Wing": 7e-05,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 0.00058,
+     "Proboscis": 0.0
+    }
+   },
+   "DNp01": {
+    "share": 0.695,
+    "top1": true,
+    "category": [
+     "takeoff"
+    ],
+    "profile": {
+     "FrontLeg": 4e-05,
+     "MidLeg": 0.0001,
+     "HindLeg": 4e-05,
+     "Wing": 0.0001,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 1e-05,
+     "Proboscis": 0.0
+    }
+   },
+   "DNp29": {
+    "share": 0.222,
+    "top1": false,
+    "category": [
+     "abdomen_grooming"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNg14": {
+    "share": 0.202,
+    "top1": false,
+    "category": [
+     "abdomen"
+    ],
+    "profile": {
+     "FrontLeg": 2e-05,
+     "MidLeg": 1e-05,
+     "HindLeg": 0.00103,
+     "Wing": 0.0,
+     "Neck": 1e-05,
+     "Abdomen": 0.00027,
+     "Haltere": 0.0,
+     "Proboscis": 1e-05
+    }
+   },
+   "oviDN": {
+    "share": 0.931,
+    "top1": true,
+    "category": [
+     "abdomen"
+    ],
+    "profile": {
+     "FrontLeg": 1e-05,
+     "MidLeg": 0.0,
+     "HindLeg": 1e-05,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.00033,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   }
+  }
+ },
+ "V1_e1_male": {
+  "n": 19,
+  "mean_share": 0.3061467190303694,
+  "null_mean": 0.21636096391846155,
+  "p": 0.043195680431956804,
+  "top1": 0.21052631578947367,
+  "top1_null": 0.1549157894736842,
+  "p_top1": 0.32286771322867713,
+  "confirmed": true,
+  "per_dn": {
+   "DNg07": {
+    "share": 0.0,
+    "top1": false,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 0.0004,
+     "Neck": 3e-05,
+     "Abdomen": 0.0,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNg08": {
+    "share": 0.0,
+    "top1": false,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNg12": {
+    "share": 0.066,
+    "top1": true,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.00182,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 7e-05,
+     "Neck": 0.02184,
+     "Abdomen": 0.0,
+     "Haltere": 0.00053,
+     "Proboscis": 0.00331
+    }
+   },
+   "DNg10": {
+    "share": 0.0,
+    "top1": false,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNg13": {
+    "share": 0.703,
+    "top1": true,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.0002,
+     "MidLeg": 6e-05,
+     "HindLeg": 1e-05,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 1e-05,
+     "Proboscis": 0.0
+    }
+   },
+   "DNb01": {
+    "share": 0.0,
+    "top1": false,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNg11": {
+    "share": 0.0,
+    "top1": false,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "aDN1": {
+    "share": 1.0,
+    "top1": true,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.00026,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNa01": {
+    "share": 0.866,
+    "top1": true,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 3e-05,
+     "MidLeg": 0.00068,
+     "HindLeg": 0.00045,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 0.00017,
+     "Proboscis": 0.0
+    }
+   },
+   "DNa02": {
+    "share": 0.582,
+    "top1": false,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 0.00105,
+     "MidLeg": 0.00043,
+     "HindLeg": 0.00047,
+     "Wing": 8e-05,
+     "Neck": 0.00087,
+     "Abdomen": 8e-05,
+     "Haltere": 0.00037,
+     "Proboscis": 0.0
+    }
+   },
+   "DNp26": {
+    "share": 0.051,
+    "top1": false,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 3e-05,
+     "MidLeg": 4e-05,
+     "HindLeg": 0.0,
+     "Wing": 0.00084,
+     "Neck": 0.00036,
+     "Abdomen": 2e-05,
+     "Haltere": 0.00012,
+     "Proboscis": 0.0
+    }
+   },
+   "DNb02": {
+    "share": 0.0,
+    "top1": false,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNp09": {
+    "share": 0.297,
+    "top1": false,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 1e-05,
+     "MidLeg": 4e-05,
+     "HindLeg": 0.0,
+     "Wing": 5e-05,
+     "Neck": 3e-05,
+     "Abdomen": 3e-05,
+     "Haltere": 1e-05,
+     "Proboscis": 0.0
+    }
+   },
+   "MDN": {
+    "share": 0.899,
+    "top1": false,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 1e-05,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNp42": {
+    "share": 0.0,
+    "top1": false,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNp10": {
+    "share": 0.303,
+    "top1": false,
+    "category": [
+     "anterior",
+     "wing"
+    ],
+    "profile": {
+     "FrontLeg": 0.00077,
+     "MidLeg": 0.00184,
+     "HindLeg": 0.00129,
+     "Wing": 0.0006,
+     "Neck": 2e-05,
+     "Abdomen": 0.0,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNp01": {
+    "share": 1.0,
+    "top1": false,
+    "category": [
+     "takeoff"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 0.00042,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNp29": {
+    "share": 0.0,
+    "top1": false,
+    "category": [
+     "abdomen_grooming"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNg14": {
+    "share": 0.05,
+    "top1": false,
+    "category": [
+     "abdomen"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0001,
+     "HindLeg": 0.00406,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.00022,
+     "Haltere": 1e-05,
+     "Proboscis": 0.0
+    }
+   }
+  }
+ },
+ "V1_e1_BANC": {
+  "n": 20,
+  "mean_share": 0.2650789425620394,
+  "null_mean": 0.20430709973197372,
+  "p": 0.10678932106789321,
+  "top1": 0.3,
+  "top1_null": 0.150205,
+  "p_top1": 0.027697230276972302,
+  "confirmed": false,
+  "per_dn": {
+   "DNg07": {
+    "share": 0.0,
+    "top1": false,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 8e-05,
+     "Neck": 6e-05,
+     "Abdomen": 0.0,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNg08": {
+    "share": 0.0,
+    "top1": false,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNg12": {
+    "share": 0.07,
+    "top1": true,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.00205,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 3e-05,
+     "Neck": 0.01744,
+     "Abdomen": 0.0,
+     "Haltere": 7e-05,
+     "Proboscis": 0.00966
+    }
+   },
+   "DNg10": {
+    "share": 0.0,
+    "top1": false,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNg13": {
+    "share": 0.628,
+    "top1": true,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.00033,
+     "MidLeg": 2e-05,
+     "HindLeg": 5e-05,
+     "Wing": 0.0,
+     "Neck": 1e-05,
+     "Abdomen": 0.00012,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNb01": {
+    "share": 0.0,
+    "top1": false,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNg11": {
+    "share": 0.0,
+    "top1": false,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "aDN1": {
+    "share": 0.979,
+    "top1": true,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.00027,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 0.0,
+     "Neck": 1e-05,
+     "Abdomen": 0.0,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNa01": {
+    "share": 0.883,
+    "top1": true,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 0.0001,
+     "MidLeg": 0.0004,
+     "HindLeg": 0.00041,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 1e-05,
+     "Haltere": 0.00011,
+     "Proboscis": 0.0
+    }
+   },
+   "DNa02": {
+    "share": 0.602,
+    "top1": false,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 0.00114,
+     "MidLeg": 0.00055,
+     "HindLeg": 0.00065,
+     "Wing": 0.00019,
+     "Neck": 0.00118,
+     "Abdomen": 3e-05,
+     "Haltere": 0.00015,
+     "Proboscis": 0.0
+    }
+   },
+   "DNp26": {
+    "share": 0.027,
+    "top1": false,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 2e-05,
+     "MidLeg": 2e-05,
+     "HindLeg": 0.0,
+     "Wing": 0.0007,
+     "Neck": 0.00048,
+     "Abdomen": 0.0,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNb02": {
+    "share": 0.0,
+    "top1": false,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNp09": {
+    "share": 0.076,
+    "top1": false,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 3e-05,
+     "HindLeg": 2e-05,
+     "Wing": 0.00016,
+     "Neck": 0.00054,
+     "Abdomen": 0.0,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "MDN": {
+    "share": 0.538,
+    "top1": false,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 2e-05,
+     "HindLeg": 1e-05,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 1e-05,
+     "Haltere": 1e-05,
+     "Proboscis": 0.0
+    }
+   },
+   "DNp42": {
+    "share": 0.0,
+    "top1": false,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNp10": {
+    "share": 0.413,
+    "top1": true,
+    "category": [
+     "anterior",
+     "wing"
+    ],
+    "profile": {
+     "FrontLeg": 0.00284,
+     "MidLeg": 0.00223,
+     "HindLeg": 0.00181,
+     "Wing": 1e-05,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNp01": {
+    "share": 1.0,
+    "top1": true,
+    "category": [
+     "takeoff"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 8e-05,
+     "HindLeg": 0.0,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNp29": {
+    "share": 0.0,
+    "top1": false,
+    "category": [
+     "abdomen_grooming"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNg14": {
+    "share": 0.084,
+    "top1": false,
+    "category": [
+     "abdomen"
+    ],
+    "profile": {
+     "FrontLeg": 1e-05,
+     "MidLeg": 0.0,
+     "HindLeg": 0.00166,
+     "Wing": 0.0,
+     "Neck": 1e-05,
+     "Abdomen": 0.00015,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "oviDN": {
+    "share": 0.0,
+    "top1": false,
+    "category": [
+     "abdomen"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   }
+  }
+ },
+ "V1_e123_male": {
+  "n": 19,
+  "mean_share": 0.28802396588087376,
+  "null_mean": 0.2427272472678721,
+  "p": 0.17898210178982102,
+  "top1": 0.3157894736842105,
+  "top1_null": 0.2007736842105263,
+  "p_top1": 0.1070892910708929,
+  "confirmed": false,
+  "per_dn": {
+   "DNg07": {
+    "share": 0.0,
+    "top1": false,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 1e-05,
+     "Wing": 0.00068,
+     "Neck": 0.0,
+     "Abdomen": 3e-05,
+     "Haltere": 5e-05,
+     "Proboscis": 0.0
+    }
+   },
+   "DNg08": {
+    "share": 0.001,
+    "top1": false,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 7e-05,
+     "Wing": 0.0,
+     "Neck": 0.00113,
+     "Abdomen": 0.0,
+     "Haltere": 0.00044,
+     "Proboscis": 0.0
+    }
+   },
+   "DNg12": {
+    "share": 0.051,
+    "top1": true,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.00118,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 7e-05,
+     "Neck": 0.0197,
+     "Abdomen": 2e-05,
+     "Haltere": 0.0,
+     "Proboscis": 0.00208
+    }
+   },
+   "DNg10": {
+    "share": 1.0,
+    "top1": true,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNg13": {
+    "share": 0.232,
+    "top1": true,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.00022,
+     "MidLeg": 0.0,
+     "HindLeg": 6e-05,
+     "Wing": 0.0,
+     "Neck": 0.00015,
+     "Abdomen": 5e-05,
+     "Haltere": 0.0001,
+     "Proboscis": 0.00034
+    }
+   },
+   "DNb01": {
+    "share": 0.351,
+    "top1": true,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 2e-05,
+     "MidLeg": 3e-05,
+     "HindLeg": 0.0,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNg11": {
+    "share": 0.0,
+    "top1": false,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 1e-05,
+     "Neck": 2e-05,
+     "Abdomen": 0.0,
+     "Haltere": 0.00037,
+     "Proboscis": 0.0
+    }
+   },
+   "aDN1": {
+    "share": 0.088,
+    "top1": true,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 4e-05,
+     "MidLeg": 0.0,
+     "HindLeg": 1e-05,
+     "Wing": 1e-05,
+     "Neck": 0.0003,
+     "Abdomen": 1e-05,
+     "Haltere": 0.0,
+     "Proboscis": 0.00014
+    }
+   },
+   "DNa01": {
+    "share": 0.862,
+    "top1": true,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 0.0002,
+     "MidLeg": 0.00075,
+     "HindLeg": 0.00036,
+     "Wing": 1e-05,
+     "Neck": 1e-05,
+     "Abdomen": 1e-05,
+     "Haltere": 0.00017,
+     "Proboscis": 1e-05
+    }
+   },
+   "DNa02": {
+    "share": 0.586,
+    "top1": false,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 0.00108,
+     "MidLeg": 0.00032,
+     "HindLeg": 0.00042,
+     "Wing": 3e-05,
+     "Neck": 0.00085,
+     "Abdomen": 0.00018,
+     "Haltere": 0.00023,
+     "Proboscis": 0.0
+    }
+   },
+   "DNp26": {
+    "share": 0.187,
+    "top1": false,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 6e-05,
+     "MidLeg": 0.0001,
+     "HindLeg": 9e-05,
+     "Wing": 0.00084,
+     "Neck": 0.00024,
+     "Abdomen": 4e-05,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNb02": {
+    "share": 0.0,
+    "top1": false,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 0.00022,
+     "Neck": 0.0,
+     "Abdomen": 4e-05,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNp09": {
+    "share": 0.349,
+    "top1": false,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 1e-05,
+     "HindLeg": 4e-05,
+     "Wing": 6e-05,
+     "Neck": 3e-05,
+     "Abdomen": 0.0,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "MDN": {
+    "share": 0.666,
+    "top1": false,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 3e-05,
+     "MidLeg": 0.0,
+     "HindLeg": 0.00028,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.00011,
+     "Haltere": 5e-05,
+     "Proboscis": 0.0
+    }
+   },
+   "DNp42": {
+    "share": 0.0,
+    "top1": false,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 0.0001,
+     "Neck": 0.0,
+     "Abdomen": 8e-05,
+     "Haltere": 9e-05,
+     "Proboscis": 0.0
+    }
+   },
+   "DNp10": {
+    "share": 0.314,
+    "top1": false,
+    "category": [
+     "anterior",
+     "wing"
+    ],
+    "profile": {
+     "FrontLeg": 0.00029,
+     "MidLeg": 0.00134,
+     "HindLeg": 0.00074,
+     "Wing": 0.0007,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 0.0001,
+     "Proboscis": 0.0
+    }
+   },
+   "DNp01": {
+    "share": 0.692,
+    "top1": false,
+    "category": [
+     "takeoff"
+    ],
+    "profile": {
+     "FrontLeg": 0.00015,
+     "MidLeg": 0.0,
+     "HindLeg": 4e-05,
+     "Wing": 0.00053,
+     "Neck": 0.0,
+     "Abdomen": 2e-05,
+     "Haltere": 3e-05,
+     "Proboscis": 0.0
+    }
+   },
+   "DNp29": {
+    "share": 0.031,
+    "top1": false,
+    "category": [
+     "abdomen_grooming"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 2e-05,
+     "Proboscis": 0.0
+    }
+   },
+   "DNg14": {
+    "share": 0.064,
+    "top1": false,
+    "category": [
+     "abdomen"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 7e-05,
+     "HindLeg": 0.00366,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.00026,
+     "Haltere": 1e-05,
+     "Proboscis": 0.0
+    }
+   }
+  }
+ },
+ "V1_e123_BANC": {
+  "n": 20,
+  "mean_share": 0.2880626984158522,
+  "null_mean": 0.22830044640897404,
+  "p": 0.1292870712928707,
+  "top1": 0.35,
+  "top1_null": 0.20691499999999996,
+  "p_top1": 0.0665933406659334,
+  "confirmed": false,
+  "per_dn": {
+   "DNg07": {
+    "share": 0.023,
+    "top1": false,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 1e-05,
+     "MidLeg": 1e-05,
+     "HindLeg": 1e-05,
+     "Wing": 0.00031,
+     "Neck": 0.0,
+     "Abdomen": 1e-05,
+     "Haltere": 6e-05,
+     "Proboscis": 0.0
+    }
+   },
+   "DNg08": {
+    "share": 0.746,
+    "top1": true,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNg12": {
+    "share": 0.032,
+    "top1": true,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.00097,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 0.00018,
+     "Neck": 0.01925,
+     "Abdomen": 1e-05,
+     "Haltere": 0.0,
+     "Proboscis": 0.00962
+    }
+   },
+   "DNg10": {
+    "share": 0.0,
+    "top1": false,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 1e-05,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNg13": {
+    "share": 0.148,
+    "top1": false,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 6e-05,
+     "MidLeg": 0.0,
+     "HindLeg": 3e-05,
+     "Wing": 0.0,
+     "Neck": 3e-05,
+     "Abdomen": 0.00015,
+     "Haltere": 0.00014,
+     "Proboscis": 0.0
+    }
+   },
+   "DNb01": {
+    "share": 0.0,
+    "top1": false,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 8e-05,
+     "HindLeg": 0.0,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 0.0001,
+     "Proboscis": 0.0
+    }
+   },
+   "DNg11": {
+    "share": 0.0,
+    "top1": true,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 0.00023,
+     "Proboscis": 0.0
+    }
+   },
+   "aDN1": {
+    "share": 0.131,
+    "top1": true,
+    "category": [
+     "anterior"
+    ],
+    "profile": {
+     "FrontLeg": 7e-05,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 2e-05,
+     "Neck": 0.00032,
+     "Abdomen": 0.0,
+     "Haltere": 0.0,
+     "Proboscis": 0.00013
+    }
+   },
+   "DNa01": {
+    "share": 0.833,
+    "top1": true,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 2e-05,
+     "MidLeg": 0.00034,
+     "HindLeg": 0.00025,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 0.00012,
+     "Proboscis": 0.0
+    }
+   },
+   "DNa02": {
+    "share": 0.602,
+    "top1": false,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 0.00122,
+     "MidLeg": 0.00045,
+     "HindLeg": 0.00058,
+     "Wing": 0.00016,
+     "Neck": 0.00106,
+     "Abdomen": 0.00021,
+     "Haltere": 6e-05,
+     "Proboscis": 0.0
+    }
+   },
+   "DNp26": {
+    "share": 0.092,
+    "top1": false,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 4e-05,
+     "MidLeg": 5e-05,
+     "HindLeg": 3e-05,
+     "Wing": 0.00073,
+     "Neck": 0.00053,
+     "Abdomen": 2e-05,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNb02": {
+    "share": 0.0,
+    "top1": false,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 0.00019,
+     "Neck": 0.0,
+     "Abdomen": 7e-05,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNp09": {
+    "share": 0.0,
+    "top1": false,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 0.00017,
+     "Neck": 0.00044,
+     "Abdomen": 0.0,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "MDN": {
+    "share": 0.547,
+    "top1": false,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 0.00019,
+     "Wing": 2e-05,
+     "Neck": 2e-05,
+     "Abdomen": 0.00011,
+     "Haltere": 1e-05,
+     "Proboscis": 0.0
+    }
+   },
+   "DNp42": {
+    "share": 0.0,
+    "top1": false,
+    "category": [
+     "locomotion"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 3e-05,
+     "Neck": 0.0,
+     "Abdomen": 2e-05,
+     "Haltere": 1e-05,
+     "Proboscis": 0.0
+    }
+   },
+   "DNp10": {
+    "share": 0.363,
+    "top1": true,
+    "category": [
+     "anterior",
+     "wing"
+    ],
+    "profile": {
+     "FrontLeg": 0.00224,
+     "MidLeg": 0.00192,
+     "HindLeg": 0.00148,
+     "Wing": 3e-05,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 0.00056,
+     "Proboscis": 0.0
+    }
+   },
+   "DNp01": {
+    "share": 0.736,
+    "top1": false,
+    "category": [
+     "takeoff"
+    ],
+    "profile": {
+     "FrontLeg": 3e-05,
+     "MidLeg": 0.0001,
+     "HindLeg": 3e-05,
+     "Wing": 0.00011,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 1e-05,
+     "Proboscis": 0.0
+    }
+   },
+   "DNp29": {
+    "share": 0.337,
+    "top1": false,
+    "category": [
+     "abdomen_grooming"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 0.0,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.0,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   },
+   "DNg14": {
+    "share": 0.222,
+    "top1": false,
+    "category": [
+     "abdomen"
+    ],
+    "profile": {
+     "FrontLeg": 2e-05,
+     "MidLeg": 1e-05,
+     "HindLeg": 0.00103,
+     "Wing": 0.0,
+     "Neck": 1e-05,
+     "Abdomen": 0.00031,
+     "Haltere": 0.0,
+     "Proboscis": 1e-05
+    }
+   },
+   "oviDN": {
+    "share": 0.948,
+    "top1": true,
+    "category": [
+     "abdomen"
+    ],
+    "profile": {
+     "FrontLeg": 0.0,
+     "MidLeg": 0.0,
+     "HindLeg": 1e-05,
+     "Wing": 0.0,
+     "Neck": 0.0,
+     "Abdomen": 0.00028,
+     "Haltere": 0.0,
+     "Proboscis": 0.0
+    }
+   }
+  }
+ },
+ "V2": {
+  "types": 393,
+  "mean_rho": 0.5475802142710792,
+  "null_mean": 0.010938316293692995,
+  "p": 0.0004997501249375312,
+  "confirmed": true,
+  "permutations": 2000
+ },
+ "V3": [
+  {
+   "dn": "DNa05",
+   "predicted": "Neck"
+  },
+  {
+   "dn": "DNa06",
+   "predicted": "Neck"
+  },
+  {
+   "dn": "DNa07",
+   "predicted": "Wing"
+  },
+  {
+   "dn": "DNa08",
+   "predicted": "Wing"
+  },
+  {
+   "dn": "DNa09",
+   "predicted": "Haltere"
+  },
+  {
+   "dn": "DNa14",
+   "predicted": "locomotion-like (all legs)"
+  },
+  {
+   "dn": "DNae002",
+   "predicted": "Haltere"
+  },
+  {
+   "dn": "DNae003",
+   "predicted": "Haltere"
+  },
+  {
+   "dn": "DNae005",
+   "predicted": "locomotion-like (all legs)"
+  },
+  {
+   "dn": "DNb03",
+   "predicted": "Neck"
+  },
+  {
+   "dn": "DNbe003",
+   "predicted": "locomotion-like (all legs)"
+  },
+  {
+   "dn": "DNbe004",
+   "predicted": "Haltere"
+  },
+  {
+   "dn": "DNbe005",
+   "predicted": "Haltere"
+  },
+  {
+   "dn": "DNde001",
+   "predicted": "Neck"
+  },
+  {
+   "dn": "DNde005",
+   "predicted": "Neck"
+  },
+  {
+   "dn": "DNg02_a",
+   "predicted": "Wing"
+  },
+  {
+   "dn": "DNg02_b",
+   "predicted": "Wing"
+  },
+  {
+   "dn": "DNg02_c",
+   "predicted": "Wing"
+  },
+  {
+   "dn": "DNg02_d",
+   "predicted": "Wing"
+  },
+  {
+   "dn": "DNg02_f",
+   "predicted": "Wing"
+  },
+  {
+   "dn": "DNg02_g",
+   "predicted": "Wing"
+  },
+  {
+   "dn": "DNg100",
+   "predicted": "locomotion-like (all legs)"
+  },
+  {
+   "dn": "DNg101",
+   "predicted": "FrontLeg"
+  },
+  {
+   "dn": "DNg107",
+   "predicted": "Neck"
+  },
+  {
+   "dn": "DNg110",
+   "predicted": "Wing"
+  },
+  {
+   "dn": "DNg18_b",
+   "predicted": "Neck"
+  },
+  {
+   "dn": "DNg24",
+   "predicted": "locomotion-like (all legs)"
+  },
+  {
+   "dn": "DNg36_b",
+   "predicted": "Haltere"
+  },
+  {
+   "dn": "DNg44",
+   "predicted": "Proboscis"
+  },
+  {
+   "dn": "DNg46",
+   "predicted": "Haltere"
+  },
+  {
+   "dn": "DNg47",
+   "predicted": "Proboscis"
+  },
+  {
+   "dn": "DNg51",
+   "predicted": "Haltere"
+  },
+  {
+   "dn": "DNg53",
+   "predicted": "Neck"
+  },
+  {
+   "dn": "DNg55",
+   "predicted": "locomotion-like (all legs)"
+  },
+  {
+   "dn": "DNg56",
+   "predicted": "locomotion-like (all legs)"
+  },
+  {
+   "dn": "DNg61",
+   "predicted": "Proboscis"
+  },
+  {
+   "dn": "DNg66",
+   "predicted": "Abdomen"
+  },
+  {
+   "dn": "DNg69",
+   "predicted": "locomotion-like (all legs)"
+  },
+  {
+   "dn": "DNg73",
+   "predicted": "Neck"
+  },
+  {
+   "dn": "DNg76",
+   "predicted": "Neck"
+  },
+  {
+   "dn": "DNg77",
+   "predicted": "locomotion-like (all legs)"
+  },
+  {
+   "dn": "DNg78",
+   "predicted": "Neck"
+  },
+  {
+   "dn": "DNg86",
+   "predicted": "Neck"
+  },
+  {
+   "dn": "DNg92_a",
+   "predicted": "Wing"
+  },
+  {
+   "dn": "DNg96",
+   "predicted": "Proboscis"
+  },
+  {
+   "dn": "DNg97",
+   "predicted": "FrontLeg"
+  },
+  {
+   "dn": "DNge001",
+   "predicted": "Proboscis"
+  },
+  {
+   "dn": "DNge002",
+   "predicted": "Neck"
+  },
+  {
+   "dn": "DNge006",
+   "predicted": "Neck"
+  },
+  {
+   "dn": "DNge009",
+   "predicted": "FrontLeg"
+  },
+  {
+   "dn": "DNge011",
+   "predicted": "Neck"
+  },
+  {
+   "dn": "DNge014",
+   "predicted": "Wing"
+  },
+  {
+   "dn": "DNge016",
+   "predicted": "Wing"
+  },
+  {
+   "dn": "DNge018",
+   "predicted": "Neck"
+  },
+  {
+   "dn": "DNge019",
+   "predicted": "Neck"
+  },
+  {
+   "dn": "DNge028",
+   "predicted": "Proboscis"
+  },
+  {
+   "dn": "DNge030",
+   "predicted": "Wing"
+  },
+  {
+   "dn": "DNge035",
+   "predicted": "locomotion-like (all legs)"
+  },
+  {
+   "dn": "DNge036",
+   "predicted": "Proboscis"
+  },
+  {
+   "dn": "DNge039",
+   "predicted": "FrontLeg"
+  },
+  {
+   "dn": "DNge040",
+   "predicted": "Proboscis"
+  },
+  {
+   "dn": "DNge042",
+   "predicted": "Proboscis"
+  },
+  {
+   "dn": "DNge053",
+   "predicted": "Wing"
+  },
+  {
+   "dn": "DNge054",
+   "predicted": "Neck"
+  },
+  {
+   "dn": "DNge057",
+   "predicted": "Proboscis"
+  },
+  {
+   "dn": "DNge061",
+   "predicted": "FrontLeg"
+  },
+  {
+   "dn": "DNge062",
+   "predicted": "Proboscis"
+  },
+  {
+   "dn": "DNge065",
+   "predicted": "Neck"
+  },
+  {
+   "dn": "DNge070",
+   "predicted": "Wing"
+  },
+  {
+   "dn": "DNge073",
+   "predicted": "locomotion-like (all legs)"
+  },
+  {
+   "dn": "DNge075",
+   "predicted": "Wing"
+  },
+  {
+   "dn": "DNge078",
+   "predicted": "FrontLeg"
+  },
+  {
+   "dn": "DNge080",
+   "predicted": "Proboscis"
+  },
+  {
+   "dn": "DNge084",
+   "predicted": "FrontLeg"
+  },
+  {
+   "dn": "DNge085",
+   "predicted": "Haltere"
+  },
+  {
+   "dn": "DNge087",
+   "predicted": "HindLeg"
+  },
+  {
+   "dn": "DNge092",
+   "predicted": "Neck"
+  },
+  {
+   "dn": "DNge113",
+   "predicted": "Neck"
+  },
+  {
+   "dn": "DNge114",
+   "predicted": "Haltere"
+  },
+  {
+   "dn": "DNge116",
+   "predicted": "Neck"
+  },
+  {
+   "dn": "DNge125",
+   "predicted": "Neck"
+  },
+  {
+   "dn": "DNge131",
+   "predicted": "Abdomen"
+  },
+  {
+   "dn": "DNge134",
+   "predicted": "Haltere"
+  },
+  {
+   "dn": "DNge139",
+   "predicted": "Haltere"
+  },
+  {
+   "dn": "DNge144",
+   "predicted": "locomotion-like (all legs)"
+  },
+  {
+   "dn": "DNge145",
+   "predicted": "Neck"
+  },
+  {
+   "dn": "DNge147",
+   "predicted": "FrontLeg"
+  },
+  {
+   "dn": "DNge172",
+   "predicted": "Abdomen"
+  },
+  {
+   "dn": "DNge173",
+   "predicted": "Proboscis"
+  },
+  {
+   "dn": "DNge175",
+   "predicted": "Wing"
+  },
+  {
+   "dn": "DNp03",
+   "predicted": "Wing"
+  },
+  {
+   "dn": "DNp102",
+   "predicted": "Haltere"
+  },
+  {
+   "dn": "DNp15",
+   "predicted": "Neck"
+  },
+  {
+   "dn": "DNp17",
+   "predicted": "Neck"
+  },
+  {
+   "dn": "DNp19",
+   "predicted": "Haltere"
+  },
+  {
+   "dn": "DNp25",
+   "predicted": "Proboscis"
+  },
+  {
+   "dn": "DNp28",
+   "predicted": "Haltere"
+  },
+  {
+   "dn": "DNp31",
+   "predicted": "Wing"
+  },
+  {
+   "dn": "DNp33",
+   "predicted": "Haltere"
+  },
+  {
+   "dn": "DNp44",
+   "predicted": "Abdomen"
+  },
+  {
+   "dn": "DNp53",
+   "predicted": "Haltere"
+  },
+  {
+   "dn": "DNp54",
+   "predicted": "Haltere"
+  },
+  {
+   "dn": "DNp58",
+   "predicted": "Abdomen"
+  },
+  {
+   "dn": "DNpe006",
+   "predicted": "Haltere"
+  },
+  {
+   "dn": "DNpe008",
+   "predicted": "Neck"
+  },
+  {
+   "dn": "DNpe009",
+   "predicted": "Neck"
+  },
+  {
+   "dn": "DNpe013",
+   "predicted": "Neck"
+  },
+  {
+   "dn": "DNpe020",
+   "predicted": "Neck"
+  },
+  {
+   "dn": "DNpe034",
+   "predicted": "Abdomen"
+  },
+  {
+   "dn": "DNpe035",
+   "predicted": "Abdomen"
+  },
+  {
+   "dn": "DNpe036",
+   "predicted": "Abdomen"
+  },
+  {
+   "dn": "DNpe041",
+   "predicted": "Proboscis"
+  },
+  {
+   "dn": "DNpe055",
+   "predicted": "Wing"
+  }
+ ]
+}
