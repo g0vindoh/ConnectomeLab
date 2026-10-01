@@ -1,0 +1,8 @@
+[guard] 132 protected files unchanged; demo cache key 878888a2
+[guard] WARNING: on battery -- plug in the charger for long runs
+BANC x1.0: 717 motor neurons in pools FrontLeg 139, MidLeg 126, HindLeg 128, Wing 60, Neck 36, Abdomen 172, Haltere 21, Proboscis 35
+  DNp01 (2 neurons): FrontLeg 1.3  MidLeg 0.0  HindLeg 0.0  Wing 2.5  Neck 0.0  Abdomen 0.0  Haltere 0.0  Proboscis 0.0   [46s]
+  MDN (4 neurons): FrontLeg 0.4  MidLeg 0.0  HindLeg 0.3  Wing 0.0  Neck 0.0  Abdomen 0.0  Haltere 0.0  Proboscis 0.0   [47s]
+  random central pairs: median total motor rate 0.00  | pipeline check PASS
+[guard] 132 protected files unchanged; demo cache key 878888a2
+[guard] finished: nothing protected was touched

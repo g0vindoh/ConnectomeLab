@@ -1,0 +1,53 @@
+{
+ "DNp01": {
+  "n": 2,
+  "profile": {
+   "FrontLeg": 1.3029576338928859,
+   "MidLeg": 0.026455026455026457,
+   "HindLeg": 0.0,
+   "Wing": 2.5,
+   "Neck": 0.0,
+   "Abdomen": 0.0,
+   "Haltere": 0.0,
+   "Proboscis": 0.0
+  },
+  "seconds": 46
+ },
+ "MDN": {
+  "n": 4,
+  "profile": {
+   "FrontLeg": 0.4396482813749001,
+   "MidLeg": 0.0,
+   "HindLeg": 0.2951388888888889,
+   "Wing": 0.0,
+   "Neck": 0.0,
+   "Abdomen": 0.0,
+   "Haltere": 0.0,
+   "Proboscis": 0.0
+  },
+  "seconds": 47
+ },
+ "random_central_pairs_total_motor_rate": [
+  0.0,
+  0.0,
+  0.0,
+  0.3703703703703704,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  122.82394138675771,
+  0.0,
+  0.0,
+  0.0,
+  61.48709468195101,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "pipeline_check_pass": true
+}

@@ -273,3 +273,17 @@ Every hypothesis, confirmed or not; every excluded instance and why; the discove
   known targets) and MDN the leg pools, in both animals; if not, the pipeline is fixed before anything else is run.
   *Negative control:* 20 draws of the same number of random central-brain neurons (seed 0) must drive a lower median
   total motor rate than the DNs.
+- **1 Oct 2026, amendment to the DN screen, before any wiring-based number was computed.** The pipeline checks failed
+  their purpose: in the nerve cord the LIF model either goes silent (male × 0.556, BANC × 1) or spreads activity
+  non-specifically (BANC × 1.815: DNp01 and MDN give the same profile; male × 1: MDN drives the wing pool most). The
+  model was validated for the brain only; nerve-cord motor control relies on rhythm generators, gap junctions and
+  neuromodulation that it lacks. Check outputs are kept in `results/dn_screen/`. (Seen so far: the simulated profiles
+  of DNp01 and MDN only — 2 of the 20 ground-truth types.) **The DN screen therefore uses wiring, not simulation:**
+  *Influence matrix:* A[i, j] = signed synapse count from i to j / total synapse count onto j (input fraction; signs as
+  in the model: GABA and glutamate negative). Raw counts, so no weight scale is involved. *DN influence on a neuron* =
+  1-step + 2-step influence, E = a + a·A, where a = sum of A's rows over the DN type's neurons. *Pool score* = mean of E
+  over the pool's motor neurons; *profile* = positive part of the 8 pool scores (net excitation). Everything else —
+  ground truth, pools, category → expected pools, V1 (mean share in expected pools vs 10,000 label shuffles, plus top-1
+  accuracy), V2 (male vs BANC Spearman of profiles vs random re-pairing), V3 (≥ 60 % predictions in both animals) —
+  is unchanged; V1 is confirmed in an animal if p < 0.05. Secondary (reported, not used for confirmation): direct
+  (1-step) only, and 1-to-3-step influence.
