@@ -179,4 +179,29 @@ cc.set_xticks(range(4), [l for _, l in order], fontsize=7.3); cc.set_ylim(0, 1.3
 cc.set_ylabel("rank correlation with baseline cost"); cc.grid(axis="x", visible=False)
 cc.set_title("Other model settings"); panel(cc, "C")
 save(fig, "fig7_robustness")
+
+
+# ---------------------------------------------------------------- Fig 8: descending-neuron wiring screen (appended 1 Oct)
+def fig8():
+    DV = json.load(open(os.path.join(R, "dn_wiring", "dn_validation.json"))); DX = json.load(open(os.path.join(R, "dn_wiring", "dn_explore.json")))
+    fig, (a, b) = plt.subplots(1, 2, figsize=(7.4, 3.6), gridspec_kw=dict(width_ratios=[1.5, 1], wspace=0.45))
+    pm, pb = DV["V1_e12_male"]["per_dn"], DV["V1_e12_BANC"]["per_dn"]
+    order = sorted(pm, key=lambda d: -(pm[d]["share"] + pb.get(d, {"share": 0})["share"]))
+    y = np.arange(len(order))
+    a.barh(y - 0.2, [pm[d]["share"] for d in order], 0.38, color=FLY["male"], label=LABEL["male"])
+    a.barh(y + 0.2, [pb[d]["share"] for d in order], 0.38, color=FLY["BANC"], label=LABEL["BANC"])
+    a.set_yticks(y, [f"{d} ({'/'.join(pm[d]['category'])})" for d in order], fontsize=6.6); a.invert_yaxis()
+    a.set_xlabel("share of influence on the expected motor pools"); a.set_xlim(0, 1); a.grid(axis="y", visible=False)
+    a.axvline(DV["V1_e12_male"]["null_mean"], color=INK2, lw=1, ls=(0, (3, 3))); a.text(DV["V1_e12_male"]["null_mean"] + 0.01, -0.9, "chance", fontsize=6.8, color=INK2)
+    a.legend(loc="lower right", fontsize=6.8); a.set_title("Published phenotypes vs wiring"); panel(a, "A")
+    e1 = DX["E1"]; vals = [e1["top1"] * 100, e1["chance_top1"] * 100, e1["top5"] * 100, e1["chance_top5"] * 100]
+    bars = b.bar([0, 0.8, 2, 2.8], vals, width=0.7, color=[SEQ[5], SEQ[1], SEQ[5], SEQ[1]], edgecolor=SURF, linewidth=2)
+    for r_, v in zip(bars, vals): b.text(r_.get_x() + r_.get_width() / 2, v + 0.6, f"{v:.1f}%", ha="center", fontsize=7.2)
+    b.set_xticks([0, 0.8, 2, 2.8], ["top-1", "chance", "top-5", "chance"], fontsize=7.3); b.set_ylabel(f"male DN types matched in BANC (%, n = {e1['types']})")
+    b.grid(axis="x", visible=False); b.set_ylim(0, max(vals) * 1.25)
+    b.set_title(f"Same wiring in both animals (ρ = {DV['V2']['mean_rho']:.2f})"); panel(b, "B")
+    save(fig, "fig8_dn_screen")
+
+
+fig8()
 finish()

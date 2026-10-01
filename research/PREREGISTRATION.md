@@ -287,3 +287,8 @@ Every hypothesis, confirmed or not; every excluded instance and why; the discove
   accuracy), V2 (male vs BANC Spearman of profiles vs random re-pairing), V3 (≥ 60 % predictions in both animals) —
   is unchanged; V1 is confirmed in an animal if p < 0.05. Secondary (reported, not used for confirmation): direct
   (1-step) only, and 1-to-3-step influence.
+- **1 Oct 2026, after the DN-screen results (so EXPLORATORY, reported as such): three follow-ups.** E1 *identification*:
+  for each DN type present in both animals, rank all BANC DN types by Spearman similarity of their 8-pool profiles to
+  the male profile; report top-1 / top-5 accuracy of finding the same type vs chance. E2 *sign sensitivity*: V1 with
+  unsigned influence (|synapse counts|), in case nerve-cord glutamate is not inhibitory. E3 *mapping*: V1 with
+  "anterior" mapped to FrontLeg + Neck (head grooming also moves the head). None of these changes the confirmatory V1/V2.
