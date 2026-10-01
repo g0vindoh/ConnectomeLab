@@ -1,0 +1,38 @@
+{
+ "note": "Published phenotypes of optogenetic activation of descending neurons (DNs). Built 1 Oct 2026 from full texts fetched via the Europe PMC REST API, BEFORE any DN-screen simulation. 'quote' is the wording returned for the source text; 'match' = connectome type names used (prefix rule: DNg12 = every DNg12_* subtype). Categories map to motor pools as pre-registered in PREREGISTRATION.md (DN screen entry).",
+ "sources": {
+  "Cande2018": "J. Cande et al., 'Optogenetic dissection of descending behavioral control in Drosophila', eLife 7:e34275 (2018), PMC6031430",
+  "Braun2024": "J. Braun et al., 'Descending networks transform command signals into population motor control', Nature (2024), PMC11186778",
+  "Hampel2015": "S. Hampel et al., 'A neural command circuit for grooming movement control', eLife 4:e08758 (2015), PMC4599031",
+  "Shiu2024": "P. K. Shiu et al., Nature 634 (2024): model notebook identifies aDN1 as FlyWire DNg62 (used in research/instances.py)"
+ },
+ "entries": [
+  {"dn": "DNg07", "match": ["DNg07"], "category": ["anterior"], "quote": "groomed their heads", "source": "Cande2018"},
+  {"dn": "DNg08", "match": ["DNg08"], "category": ["anterior"], "quote": "groomed their heads", "source": "Cande2018"},
+  {"dn": "DNg12", "match": ["DNg12_*"], "category": ["anterior"], "quote": "head grooming", "source": "Cande2018"},
+  {"dn": "DNg10", "match": ["DNg10"], "category": ["anterior"], "quote": "different types of anterior reaching movements", "source": "Cande2018"},
+  {"dn": "DNg13", "match": ["DNg13"], "category": ["anterior"], "quote": "different types of anterior reaching movements", "source": "Cande2018"},
+  {"dn": "DNb01", "match": ["DNb01"], "category": ["anterior"], "quote": "flies produced an anteriorly directed twitch of the front legs when the red light was turned on", "source": "Cande2018"},
+  {"dn": "DNg11", "match": ["DNg11"], "category": ["anterior"], "quote": "DNg11 neurons have four downstream partners and trigger foreleg rubbing", "source": "Braun2024"},
+  {"dn": "aDN1", "match": ["DNg62"], "category": ["anterior"], "quote": "aDN1 has monosynaptic connections to 26 other DNs and triggers grooming in intact animals", "source": "Braun2024; aDN1 = DNg62 per Shiu2024; antennal grooming per Hampel2015"},
+  {"dn": "DNa01", "match": ["DNa01"], "category": ["locomotion"], "quote": "DNa01 has monosynaptic connections to 25 other DNs and triggers in place turning", "source": "Braun2024; Cande2018 'global increase in locomotor activity'"},
+  {"dn": "DNa02", "match": ["DNa02"], "category": ["locomotion"], "quote": "DNp09 neurons driving forwards walking have direct excitatory connections with both DNa02 and DNb02 (Extended Data Fig. 8b), which, when optogenetically activated, elicit turning", "source": "Braun2024; Cande2018 'DNa01, DNa02 and DNp26, seemed to produce a global increase in locomotor activity'"},
+  {"dn": "DNp26", "match": ["DNp26"], "category": ["locomotion"], "quote": "seemed to produce a global increase in locomotor activity", "source": "Cande2018"},
+  {"dn": "DNb02", "match": ["DNb02"], "category": ["locomotion"], "quote": "DNb02 has monosynaptic connections to 20 other DNs and weakly triggers turning", "source": "Braun2024"},
+  {"dn": "DNp09", "match": ["DNp09"], "category": ["locomotion"], "quote": "DNp09-spGAL4 flies (from ref. 3) were used to drive forwards walking", "source": "Braun2024; Cande2018 'repeatedly ran and then paused'"},
+  {"dn": "MDN", "match": ["MDN"], "category": ["locomotion"], "quote": "MDN-spGAL4 flies (also known as MDN3 from ref. 2) were used to drive backwards walking", "source": "Braun2024"},
+  {"dn": "DNp42", "match": ["DNp42"], "category": ["locomotion"], "quote": "DNp42 has monosyaptic connections to 29 other DNs and triggers backing up in intact animals", "source": "Braun2024"},
+  {"dn": "DNp10", "match": ["DNp10"], "category": ["anterior", "wing"], "quote": "induced anterior reaching movements and wing flicking", "source": "Cande2018"},
+  {"dn": "DNp01", "match": ["DNp01"], "category": ["takeoff"], "quote": "elicit a rapid escape response initiated by a jump", "source": "Cande2018"},
+  {"dn": "DNp29", "match": ["DNp29"], "category": ["abdomen_grooming"], "quote": "abdomen grooming", "source": "Cande2018"},
+  {"dn": "DNg14", "match": ["DNg14"], "category": ["abdomen"], "quote": "DNg14 has no monosynaptic connections to other DNs and triggers abdominal dipping and vibration", "source": "Braun2024"},
+  {"dn": "oviDN", "match": ["oviDNb"], "category": ["abdomen"], "quote": "oviDNs have four direct downstream partners and trigger curling of the abdomen", "source": "Braun2024", "only": "BANC"}
+ ],
+ "excluded": [
+  {"dn": "DNg25", "reason": "no type of this name in MaleCNS or BANC", "quote": "induced a short-lived rapid running phenotype"},
+  {"dn": "DNd02, DNp02", "reason": "ambiguous phenotype ('different types of slow movements')"},
+  {"dn": "DNa05", "reason": "phenotype only described in combination with DNd02"},
+  {"dn": "aDN2", "reason": "no connectome name given in the fetched texts"},
+  {"dn": "Mute", "reason": "no connectome name given in the fetched texts"}
+ ]
+}

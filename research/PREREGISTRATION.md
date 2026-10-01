@@ -245,3 +245,31 @@ Every hypothesis, confirmed or not; every excluded instance and why; the discove
   the inclusion test is always met (0 Hz in all 87 screen runs); inclusion effectively rests on the ON condition.
   H1's "pooled" Spearman was implemented as the mean of the three per-fly values (with the within-fly permutation
   test), and "budget + 1" as a rank above every found cost; both are rank-equivalent to the wording.
+- **1 Oct 2026, before any simulation of it: in-silico activation screen of descending neurons (DN screen),
+  validated against published optogenetic experiments.** Data: MaleCNS (male, brain + nerve cord) and BANC (female,
+  brain + nerve cord). *Ground truth* (frozen, committed with this entry): `research/dn_ground_truth.json` — 20 DN types
+  with a published activation phenotype, each with a verbatim quote checked against the full text (Cande et al. 2018;
+  Braun et al. 2024; Hampel et al. 2015); unmatched / ambiguous ones listed as excluded.
+  *Motor pools:* FrontLeg (MaleCNS subclass `fl`; BANC `front_leg_motor_neuron`), MidLeg (`ml`; `middle_leg_motor_neuron`),
+  HindLeg (`hl`; `hind_leg_motor_neuron`), Wing (`wm`; `wing_power/steering/tension_motor_neuron`), Neck (`nm`; `neck_*`),
+  Abdomen (`ad`; class `abdomen_motor_neuron`), Haltere (`hm`; `haltere_power/steering_neuron`), Proboscis (`pm`; class
+  `proboscis_motor_neuron`). *Category → expected pools:* anterior → FrontLeg; locomotion → FrontLeg + MidLeg + HindLeg;
+  wing → Wing; takeoff → MidLeg + Wing; abdomen → Abdomen; abdomen_grooming → HindLeg + Abdomen; a DN with two
+  categories is scored against the union.
+  *Stimulation:* all neurons of one DN type (both sides; DNg12 = all DNg12_* subtypes) at 150 Hz for 300 ms, seeds 1–3,
+  whole network (`depth=99, min_syn=1`), unchanged simulator. Every DN type in each data set is screened. Scales:
+  FlyWire-equivalent (male × 0.556, BANC × 1.815) and raw × 1. *Pool profile:* mean firing rate over the pool's neurons,
+  averaged over seeds. *Share in expected pools* = sum of the expected pools' rates / sum over all 8 pools (0 if the DN
+  drives no motor neuron at all).
+  **V1 (validation):** statistic = mean share in expected pools over ground-truth DNs; null = 10,000 shuffles of the
+  category labels among those DNs; confirmed in an animal if one-sided p < 0.05 at both scales. Also reported: top-1
+  accuracy (predicted category = the category whose expected pools have the highest mean rate relative to the mean over
+  all pools) against the same shuffles.
+  **V2 (replication across animals):** for DN types screened in both, Spearman correlation of their 8-pool profiles
+  between male and BANC; statistic = mean over types; null = random re-pairing of types (10,000); confirmed if p < 0.05.
+  **V3 (predictions):** DN types without a published phenotype whose motor activity is ≥ 60 % in one pool (or ≥ 60 % in
+  the three leg pools with each ≥ 15 %: locomotion-like) in both animals are listed as predictions.
+  *Pipeline checks, run first, before the full screen:* DNp01 must drive the MidLeg and Wing pools (the giant fibre's
+  known targets) and MDN the leg pools, in both animals; if not, the pipeline is fixed before anything else is run.
+  *Negative control:* 20 draws of the same number of random central-brain neurons (seed 0) must drive a lower median
+  total motor rate than the DNs.
