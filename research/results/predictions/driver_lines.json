@@ -1,0 +1,1849 @@
+{
+ "source": "Meissner et al. 2025, eLife 13:RP98405, Figure 1-source data 1",
+ "weak_spots": [
+  {
+   "pathway": "LLPC3 -> DNa10|L",
+   "cell_type": "IB117",
+   "n_flies": 3,
+   "move": [
+    "activate"
+   ],
+   "names_searched": [
+    "IB117"
+   ],
+   "lines": []
+  },
+  {
+   "pathway": "LC10a -> DNae002|L",
+   "cell_type": "PLP029",
+   "n_flies": 3,
+   "move": [
+    "activate"
+   ],
+   "names_searched": [
+    "PLP029"
+   ],
+   "lines": []
+  },
+  {
+   "pathway": "LPC1 -> DNae002|R",
+   "cell_type": "PLP230",
+   "n_flies": 3,
+   "move": [
+    "silence"
+   ],
+   "names_searched": [
+    "PLP230"
+   ],
+   "lines": [
+    {
+     "line": "SS76588",
+     "quality": "1",
+     "cell_types": "PLP230",
+     "cite": "Meissner; 2024",
+     "doi": "10.1101/2024.01.09.574419"
+    },
+    {
+     "line": "SS87906",
+     "quality": "1",
+     "cell_types": "PLP230",
+     "cite": "Meissner; 2024",
+     "doi": "10.1101/2024.01.09.574419"
+    }
+   ]
+  },
+  {
+   "pathway": "BM_Taste -> DNge036|L",
+   "cell_type": "CB0600",
+   "n_flies": 3,
+   "move": [
+    "activate"
+   ],
+   "names_searched": [
+    "CB0600",
+    "GNG181"
+   ],
+   "lines": []
+  },
+  {
+   "pathway": "LC31a -> DNp09|L",
+   "cell_type": "PLP018",
+   "n_flies": 3,
+   "move": [
+    "activate"
+   ],
+   "names_searched": [
+    "PLP018"
+   ],
+   "lines": [
+    {
+     "line": "SS57179",
+     "quality": "2",
+     "cell_types": "PLP018",
+     "cite": "Meissner; 2024",
+     "doi": "10.1101/2024.01.09.574419"
+    },
+    {
+     "line": "SS87995",
+     "quality": "2",
+     "cell_types": "PLP018",
+     "cite": "Meissner; 2024",
+     "doi": "10.1101/2024.01.09.574419"
+    }
+   ]
+  },
+  {
+   "pathway": "LC31a -> DNp09|L",
+   "cell_type": "PVLP020",
+   "n_flies": 3,
+   "move": [
+    "activate"
+   ],
+   "names_searched": [
+    "PVLP020"
+   ],
+   "lines": []
+  },
+  {
+   "pathway": "LC22 -> DNp26|L",
+   "cell_type": "CB0025",
+   "n_flies": 3,
+   "move": [
+    "activate"
+   ],
+   "names_searched": [
+    "CB0025",
+    "GNG312"
+   ],
+   "lines": []
+  },
+  {
+   "pathway": "LC22 -> DNp26|L",
+   "cell_type": "PLP034",
+   "n_flies": 3,
+   "move": [
+    "activate"
+   ],
+   "names_searched": [
+    "PLP034"
+   ],
+   "lines": []
+  },
+  {
+   "pathway": "LC22 -> DNp26|L",
+   "cell_type": "PLP035",
+   "n_flies": 3,
+   "move": [
+    "activate"
+   ],
+   "names_searched": [
+    "PLP035"
+   ],
+   "lines": [
+    {
+     "line": "SS69011",
+     "quality": "1",
+     "cell_types": "PLP035, PLP038?, WED039",
+     "cite": "Meissner; 2024",
+     "doi": "10.1101/2024.01.09.574419"
+    }
+   ]
+  },
+  {
+   "pathway": "LPC2 -> DNp31|L",
+   "cell_type": "IB008",
+   "n_flies": 3,
+   "move": [
+    "activate"
+   ],
+   "names_searched": [
+    "IB008"
+   ],
+   "lines": []
+  },
+  {
+   "pathway": "LC10d -> DNa02|L",
+   "cell_type": "CB0757",
+   "n_flies": 2,
+   "move": [
+    "activate"
+   ],
+   "names_searched": [
+    "CB0757",
+    "LAL083"
+   ],
+   "lines": []
+  },
+  {
+   "pathway": "LPC1 -> DNa06|L",
+   "cell_type": "CB0564",
+   "n_flies": 2,
+   "move": [
+    "activate",
+    "silence"
+   ],
+   "names_searched": [
+    "CB0564",
+    "PS322"
+   ],
+   "lines": []
+  },
+  {
+   "pathway": "LLPC3 -> DNa10|L",
+   "cell_type": "AOTU063a",
+   "n_flies": 2,
+   "move": [
+    "activate"
+   ],
+   "names_searched": [
+    "AOTU063",
+    "AOTU063a"
+   ],
+   "lines": []
+  },
+  {
+   "pathway": "LLPC3 -> DNa10|L",
+   "cell_type": "AOTU063b",
+   "n_flies": 2,
+   "move": [
+    "activate"
+   ],
+   "names_searched": [
+    "AOTU063",
+    "AOTU063b"
+   ],
+   "lines": []
+  },
+  {
+   "pathway": "LLPC3 -> DNa10|L",
+   "cell_type": "CB0309",
+   "n_flies": 2,
+   "move": [
+    "activate"
+   ],
+   "names_searched": [
+    "CB0309",
+    "PS355"
+   ],
+   "lines": []
+  },
+  {
+   "pathway": "LLPC3 -> DNa10|L",
+   "cell_type": "PLP213",
+   "n_flies": 2,
+   "move": [
+    "activate"
+   ],
+   "names_searched": [
+    "PLP213"
+   ],
+   "lines": []
+  },
+  {
+   "pathway": "LC10a -> DNae002|L",
+   "cell_type": "LAL046",
+   "n_flies": 2,
+   "move": [
+    "activate"
+   ],
+   "names_searched": [
+    "LAL046"
+   ],
+   "lines": []
+  },
+  {
+   "pathway": "LC10a -> DNae002|L",
+   "cell_type": "LAL074,LAL084",
+   "n_flies": 2,
+   "move": [
+    "activate"
+   ],
+   "names_searched": [
+    "LAL074",
+    "LAL084"
+   ],
+   "lines": []
+  },
+  {
+   "pathway": "LLPC1 -> DNbe001|L",
+   "cell_type": "CB0442",
+   "n_flies": 2,
+   "move": [
+    "activate"
+   ],
+   "names_searched": [
+    "CB0442",
+    "GNG302"
+   ],
+   "lines": []
+  },
+  {
+   "pathway": "LLPC1 -> DNbe001|L",
+   "cell_type": "CB0607",
+   "n_flies": 2,
+   "move": [
+    "activate"
+   ],
+   "names_searched": [
+    "CB0607"
+   ],
+   "lines": []
+  },
+  {
+   "pathway": "LLPC1 -> DNbe001|L",
+   "cell_type": "PLP035",
+   "n_flies": 2,
+   "move": [
+    "activate"
+   ],
+   "names_searched": [
+    "PLP035"
+   ],
+   "lines": [
+    {
+     "line": "SS69011",
+     "quality": "1",
+     "cell_types": "PLP035, PLP038?, WED039",
+     "cite": "Meissner; 2024",
+     "doi": "10.1101/2024.01.09.574419"
+    }
+   ]
+  },
+  {
+   "pathway": "LLPC1 -> DNbe001|L",
+   "cell_type": "PS057",
+   "n_flies": 2,
+   "move": [
+    "activate"
+   ],
+   "names_searched": [
+    "PS057"
+   ],
+   "lines": []
+  },
+  {
+   "pathway": "LLPC1 -> DNbe001|L",
+   "cell_type": "PS112",
+   "n_flies": 2,
+   "move": [
+    "activate"
+   ],
+   "names_searched": [
+    "PS112"
+   ],
+   "lines": []
+  },
+  {
+   "pathway": "JO-mz -> DNg84|L",
+   "cell_type": "CB0591",
+   "n_flies": 2,
+   "move": [
+    "silence"
+   ],
+   "names_searched": [
+    "CB0591"
+   ],
+   "lines": []
+  },
+  {
+   "pathway": "BM_Taste -> DNge036|L",
+   "cell_type": "CB0484",
+   "n_flies": 2,
+   "move": [
+    "activate"
+   ],
+   "names_searched": [
+    "CB0484",
+    "GNG041"
+   ],
+   "lines": []
+  },
+  {
+   "pathway": "BM_Taste -> DNge036|L",
+   "cell_type": "CB0733",
+   "n_flies": 2,
+   "move": [
+    "activate"
+   ],
+   "names_searched": [
+    "CB0733",
+    "GNG473"
+   ],
+   "lines": []
+  },
+  {
+   "pathway": "BM_Taste -> DNge036|L",
+   "cell_type": "CB0847",
+   "n_flies": 2,
+   "move": [
+    "activate"
+   ],
+   "names_searched": [
+    "CB0847",
+    "GNG069"
+   ],
+   "lines": []
+  },
+  {
+   "pathway": "BM_Taste -> DNge036|L",
+   "cell_type": "CB0851",
+   "n_flies": 2,
+   "move": [
+    "activate"
+   ],
+   "names_searched": [
+    "CB0851",
+    "GNG028"
+   ],
+   "lines": []
+  },
+  {
+   "pathway": "LPLC2 -> DNp01|L",
+   "cell_type": "CB3707",
+   "n_flies": 2,
+   "move": [
+    "activate"
+   ],
+   "names_searched": [
+    "CB3707",
+    "SAD073"
+   ],
+   "lines": []
+  },
+  {
+   "pathway": "LPLC2 -> DNp01|L",
+   "cell_type": "LHAD1g1",
+   "n_flies": 2,
+   "move": [
+    "activate"
+   ],
+   "names_searched": [
+    "LHAD1g1"
+   ],
+   "lines": []
+  },
+  {
+   "pathway": "LC15 -> DNp01|R",
+   "cell_type": "PVLP010",
+   "n_flies": 2,
+   "move": [
+    "activate"
+   ],
+   "names_searched": [
+    "PVLP010"
+   ],
+   "lines": []
+  },
+  {
+   "pathway": "LC31a -> DNp09|L",
+   "cell_type": "CB0580",
+   "n_flies": 2,
+   "move": [
+    "activate"
+   ],
+   "names_searched": [
+    "CB0580",
+    "CL366"
+   ],
+   "lines": []
+  },
+  {
+   "pathway": "LC31a -> DNp09|L",
+   "cell_type": "PVLP004,PVLP005",
+   "n_flies": 2,
+   "move": [
+    "activate"
+   ],
+   "names_searched": [
+    "PVLP004",
+    "PVLP005"
+   ],
+   "lines": [
+    {
+     "line": "SS12089",
+     "quality": "1",
+     "cell_types": "PVLP004, PVLP007, PVLP008_a",
+     "cite": "Shuai; 2024",
+     "doi": "10.7554/eLife.94168"
+    },
+    {
+     "line": "SS48834",
+     "quality": "1",
+     "cell_types": "PVLP004",
+     "cite": "Shuai; 2024",
+     "doi": "10.7554/eLife.94168"
+    },
+    {
+     "line": "SS48866",
+     "quality": "2",
+     "cell_types": "PVLP004, PVLP006",
+     "cite": "Shuai; 2024",
+     "doi": "10.7554/eLife.94168"
+    }
+   ]
+  },
+  {
+   "pathway": "LC6 -> DNp103|L",
+   "cell_type": "AVLP080",
+   "n_flies": 2,
+   "move": [
+    "activate"
+   ],
+   "names_searched": [
+    "AVLP080"
+   ],
+   "lines": []
+  },
+  {
+   "pathway": "LC6 -> DNp103|L",
+   "cell_type": "CB0563",
+   "n_flies": 2,
+   "move": [
+    "activate"
+   ],
+   "names_searched": [
+    "CB0563",
+    "CL367"
+   ],
+   "lines": []
+  },
+  {
+   "pathway": "LC6 -> DNp103|L",
+   "cell_type": "LHAD1g1",
+   "n_flies": 2,
+   "move": [
+    "activate"
+   ],
+   "names_searched": [
+    "LHAD1g1"
+   ],
+   "lines": []
+  },
+  {
+   "pathway": "LPC2 -> DNp31|L",
+   "cell_type": "PS117b",
+   "n_flies": 2,
+   "move": [
+    "activate"
+   ],
+   "names_searched": [
+    "PS117",
+    "PS117_b",
+    "PS117b"
+   ],
+   "lines": []
+  },
+  {
+   "pathway": "LC16 -> DNp43|L",
+   "cell_type": "CB0580",
+   "n_flies": 2,
+   "move": [
+    "activate",
+    "silence"
+   ],
+   "names_searched": [
+    "CB0580",
+    "CL366"
+   ],
+   "lines": []
+  },
+  {
+   "pathway": "LC6 -> DNp70|L",
+   "cell_type": "AVLP093",
+   "n_flies": 2,
+   "move": [
+    "activate"
+   ],
+   "names_searched": [
+    "AVLP093"
+   ],
+   "lines": []
+  },
+  {
+   "pathway": "LC6 -> DNp70|L",
+   "cell_type": "AVLP094",
+   "n_flies": 2,
+   "move": [
+    "activate"
+   ],
+   "names_searched": [
+    "AVLP094"
+   ],
+   "lines": []
+  },
+  {
+   "pathway": "LC6 -> DNp70|L",
+   "cell_type": "CB3879",
+   "n_flies": 2,
+   "move": [
+    "activate"
+   ],
+   "names_searched": [
+    "CB3879"
+   ],
+   "lines": []
+  },
+  {
+   "pathway": "MeTu1 -> DNpe017|L",
+   "cell_type": "IB009",
+   "n_flies": 2,
+   "move": [
+    "activate",
+    "silence"
+   ],
+   "names_searched": [
+    "IB009"
+   ],
+   "lines": [
+    {
+     "line": "SS72883",
+     "quality": "2",
+     "cell_types": "IB009, similar IB010",
+     "cite": "Meissner; 2024",
+     "doi": "10.1101/2024.01.09.574419"
+    }
+   ]
+  },
+  {
+   "pathway": "LC36 -> DNpe055|L",
+   "cell_type": "IB008",
+   "n_flies": 2,
+   "move": [
+    "activate"
+   ],
+   "names_searched": [
+    "IB008"
+   ],
+   "lines": []
+  },
+  {
+   "pathway": "LC36 -> DNpe055|L",
+   "cell_type": "IB097",
+   "n_flies": 2,
+   "move": [
+    "activate"
+   ],
+   "names_searched": [
+    "IB097"
+   ],
+   "lines": [
+    {
+     "line": "SS39271",
+     "quality": "1",
+     "cell_types": "IB097, No Name: 1314351013, 1405991898, IB101 and similar types?",
+     "cite": "Meissner; 2024",
+     "doi": "10.1101/2024.01.09.574419"
+    }
+   ]
+  }
+ ],
+ "dn_predictions": [
+  {
+   "dn": "DNa05",
+   "predicted": "Neck",
+   "names_searched": [
+    "DNa05",
+    "PS028"
+   ],
+   "lines": [
+    {
+     "line": "SS95335",
+     "quality": "1",
+     "cell_types": "DNa05",
+     "cite": "Meissner; 2024",
+     "doi": "10.1101/2024.01.09.574419"
+    },
+    {
+     "line": "SS02536",
+     "quality": "1",
+     "cell_types": "DNa05",
+     "cite": "Namiki; 2018",
+     "doi": "10.7554/eLife.34272"
+    }
+   ]
+  },
+  {
+   "dn": "DNa06",
+   "predicted": "Neck",
+   "names_searched": [
+    "DNa06",
+    "PS039"
+   ],
+   "lines": [
+    {
+     "line": "SS65544",
+     "quality": "2",
+     "cell_types": "DNa06",
+     "cite": "Meissner; 2024",
+     "doi": "10.1101/2024.01.09.574419"
+    }
+   ]
+  },
+  {
+   "dn": "DNa07",
+   "predicted": "Wing",
+   "names_searched": [
+    "DNa07"
+   ],
+   "lines": [
+    {
+     "line": "SS01542",
+     "quality": "1",
+     "cell_types": "DNa07",
+     "cite": "Namiki; 2018",
+     "doi": "10.7554/eLife.34272"
+    },
+    {
+     "line": "SS01560",
+     "quality": "1",
+     "cell_types": "DNa07",
+     "cite": "Namiki; 2018",
+     "doi": "10.7554/eLife.34272"
+    },
+    {
+     "line": "SS01571",
+     "quality": "1",
+     "cell_types": "DNa07",
+     "cite": "Namiki; 2018",
+     "doi": "10.7554/eLife.34272"
+    }
+   ]
+  },
+  {
+   "dn": "DNa08",
+   "predicted": "Wing",
+   "names_searched": [
+    "DNa08"
+   ],
+   "lines": [
+    {
+     "line": "SS02393",
+     "quality": "1",
+     "cell_types": "DNa08",
+     "cite": "Namiki; 2018",
+     "doi": "10.7554/eLife.34272"
+    }
+   ]
+  },
+  {
+   "dn": "DNa09",
+   "predicted": "Haltere",
+   "names_searched": [
+    "DNa09"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNa14",
+   "predicted": "locomotion-like (all legs)",
+   "names_searched": [
+    "CL052",
+    "DNa14"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNae002",
+   "predicted": "Haltere",
+   "names_searched": [
+    "DNa04",
+    "DNae002"
+   ],
+   "lines": [
+    {
+     "line": "SS55587",
+     "quality": "1",
+     "cell_types": "DNa04 (subtype?)",
+     "cite": "Meissner; 2024",
+     "doi": "10.1101/2024.01.09.574419"
+    }
+   ]
+  },
+  {
+   "dn": "DNae003",
+   "predicted": "Haltere",
+   "names_searched": [
+    "DNae003",
+    "PS040"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNae005",
+   "predicted": "locomotion-like (all legs)",
+   "names_searched": [
+    "DNae005",
+    "VES009"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNb03",
+   "predicted": "Neck",
+   "names_searched": [
+    "DNb03"
+   ],
+   "lines": [
+    {
+     "line": "SS02370",
+     "quality": "1",
+     "cell_types": "DNb03",
+     "cite": "Namiki; 2018",
+     "doi": "10.7554/eLife.34272"
+    }
+   ]
+  },
+  {
+   "dn": "DNbe003",
+   "predicted": "locomotion-like (all legs)",
+   "names_searched": [
+    "DNbe003",
+    "hb5813024933"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNbe004",
+   "predicted": "Haltere",
+   "names_searched": [
+    "DNbe004",
+    "PS066"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNbe005",
+   "predicted": "Haltere",
+   "names_searched": [
+    "DNbe005",
+    "PS069"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNde001",
+   "predicted": "Neck",
+   "names_searched": [
+    "DNde001",
+    "SAD041"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNde005",
+   "predicted": "Neck",
+   "names_searched": [
+    "DNde005",
+    "VES028"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNg02_a",
+   "predicted": "Wing",
+   "names_searched": [
+    "DNg02_a"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNg02_b",
+   "predicted": "Wing",
+   "names_searched": [
+    "DNg02_b"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNg02_c",
+   "predicted": "Wing",
+   "names_searched": [
+    "DNg02_c"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNg02_d",
+   "predicted": "Wing",
+   "names_searched": [
+    "DNg02_d"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNg02_f",
+   "predicted": "Wing",
+   "names_searched": [
+    "DNg02_f"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNg02_g",
+   "predicted": "Wing",
+   "names_searched": [
+    "DNg02_g"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNg100",
+   "predicted": "locomotion-like (all legs)",
+   "names_searched": [
+    "DNg100"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNg101",
+   "predicted": "FrontLeg",
+   "names_searched": [
+    "DNg101"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNg107",
+   "predicted": "Neck",
+   "names_searched": [
+    "DNg107"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNg110",
+   "predicted": "Wing",
+   "names_searched": [
+    "DNg110"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNg18_b",
+   "predicted": "Neck",
+   "names_searched": [
+    "DNg18_b"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNg24",
+   "predicted": "locomotion-like (all legs)",
+   "names_searched": [
+    "DNg24"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNg36_b",
+   "predicted": "Haltere",
+   "names_searched": [
+    "DNg36_b"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNg44",
+   "predicted": "Proboscis",
+   "names_searched": [
+    "DNg44"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNg46",
+   "predicted": "Haltere",
+   "names_searched": [
+    "DNg46"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNg47",
+   "predicted": "Proboscis",
+   "names_searched": [
+    "DNg47"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNg51",
+   "predicted": "Haltere",
+   "names_searched": [
+    "DNg51"
+   ],
+   "lines": [
+    {
+     "line": "SS83497",
+     "quality": "1",
+     "cell_types": "DNg51",
+     "cite": "Meissner; 2024",
+     "doi": "10.1101/2024.01.09.574419"
+    },
+    {
+     "line": "SS83634",
+     "quality": "1",
+     "cell_types": "DNg51",
+     "cite": "Meissner; 2024",
+     "doi": "10.1101/2024.01.09.574419"
+    }
+   ]
+  },
+  {
+   "dn": "DNg53",
+   "predicted": "Neck",
+   "names_searched": [
+    "DNg53"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNg55",
+   "predicted": "locomotion-like (all legs)",
+   "names_searched": [
+    "DNg55"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNg56",
+   "predicted": "locomotion-like (all legs)",
+   "names_searched": [
+    "DNg56"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNg61",
+   "predicted": "Proboscis",
+   "names_searched": [
+    "DNg61"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNg66",
+   "predicted": "Abdomen",
+   "names_searched": [
+    "DNg66"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNg69",
+   "predicted": "locomotion-like (all legs)",
+   "names_searched": [
+    "DNg69"
+   ],
+   "lines": [
+    {
+     "line": "SS85917",
+     "quality": "1",
+     "cell_types": "DNg69",
+     "cite": "Cheong, Eichler, Stuerner; 2023",
+     "doi": "10.1101/2023.06.07.543976"
+    },
+    {
+     "line": "SS92658",
+     "quality": "1",
+     "cell_types": "DNg69",
+     "cite": "Meissner; 2024",
+     "doi": "10.1101/2024.01.09.574419"
+    }
+   ]
+  },
+  {
+   "dn": "DNg73",
+   "predicted": "Neck",
+   "names_searched": [
+    "DNg73"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNg76",
+   "predicted": "Neck",
+   "names_searched": [
+    "DNg76"
+   ],
+   "lines": [
+    {
+     "line": "SS67217",
+     "quality": "1",
+     "cell_types": "DNg76",
+     "cite": "Meissner; 2024",
+     "doi": "10.1101/2024.01.09.574419"
+    }
+   ]
+  },
+  {
+   "dn": "DNg77",
+   "predicted": "locomotion-like (all legs)",
+   "names_searched": [
+    "DNg77"
+   ],
+   "lines": [
+    {
+     "line": "SS86249",
+     "quality": "1",
+     "cell_types": "DNg77",
+     "cite": "Meissner; 2024",
+     "doi": "10.1101/2024.01.09.574419"
+    },
+    {
+     "line": "SS93646",
+     "quality": "1",
+     "cell_types": "DNg77",
+     "cite": "Meissner; 2024",
+     "doi": "10.1101/2024.01.09.574419"
+    }
+   ]
+  },
+  {
+   "dn": "DNg78",
+   "predicted": "Neck",
+   "names_searched": [
+    "DNg78"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNg86",
+   "predicted": "Neck",
+   "names_searched": [
+    "DNg86"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNg92_a",
+   "predicted": "Wing",
+   "names_searched": [
+    "DNg92_a"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNg96",
+   "predicted": "Proboscis",
+   "names_searched": [
+    "DNg96"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNg97",
+   "predicted": "FrontLeg",
+   "names_searched": [
+    "DNg97"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge001",
+   "predicted": "Proboscis",
+   "names_searched": [
+    "DNge001"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge002",
+   "predicted": "Neck",
+   "names_searched": [
+    "DNge002"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge006",
+   "predicted": "Neck",
+   "names_searched": [
+    "DNge006"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge009",
+   "predicted": "FrontLeg",
+   "names_searched": [
+    "DNge009"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge011",
+   "predicted": "Neck",
+   "names_searched": [
+    "DNge011"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge014",
+   "predicted": "Wing",
+   "names_searched": [
+    "DNge014"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge016",
+   "predicted": "Wing",
+   "names_searched": [
+    "DNge016"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge018",
+   "predicted": "Neck",
+   "names_searched": [
+    "DNge018"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge019",
+   "predicted": "Neck",
+   "names_searched": [
+    "DNg12_c",
+    "DNge019"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge028",
+   "predicted": "Proboscis",
+   "names_searched": [
+    "DNge028"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge030",
+   "predicted": "Wing",
+   "names_searched": [
+    "DNge030"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge035",
+   "predicted": "locomotion-like (all legs)",
+   "names_searched": [
+    "DNge035"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge036",
+   "predicted": "Proboscis",
+   "names_searched": [
+    "DNge036"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge039",
+   "predicted": "FrontLeg",
+   "names_searched": [
+    "DNge039"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge040",
+   "predicted": "Proboscis",
+   "names_searched": [
+    "DNge040"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge042",
+   "predicted": "Proboscis",
+   "names_searched": [
+    "DNge042"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge053",
+   "predicted": "Wing",
+   "names_searched": [
+    "DNge053"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge054",
+   "predicted": "Neck",
+   "names_searched": [
+    "DNge054"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge057",
+   "predicted": "Proboscis",
+   "names_searched": [
+    "DNge057"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge061",
+   "predicted": "FrontLeg",
+   "names_searched": [
+    "DNge061"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge062",
+   "predicted": "Proboscis",
+   "names_searched": [
+    "DNge062"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge065",
+   "predicted": "Neck",
+   "names_searched": [
+    "DNge065"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge070",
+   "predicted": "Wing",
+   "names_searched": [
+    "DNb06",
+    "DNge070"
+   ],
+   "lines": [
+    {
+     "line": "SS02631",
+     "quality": "1",
+     "cell_types": "DNb06",
+     "cite": "Namiki; 2018",
+     "doi": "10.7554/eLife.34272"
+    }
+   ]
+  },
+  {
+   "dn": "DNge073",
+   "predicted": "locomotion-like (all legs)",
+   "names_searched": [
+    "DNge073"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge075",
+   "predicted": "Wing",
+   "names_searched": [
+    "DNge075"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge078",
+   "predicted": "FrontLeg",
+   "names_searched": [
+    "DNge078"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge080",
+   "predicted": "Proboscis",
+   "names_searched": [
+    "DNge080"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge084",
+   "predicted": "FrontLeg",
+   "names_searched": [
+    "DNge084"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge085",
+   "predicted": "Haltere",
+   "names_searched": [
+    "DNge085"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge087",
+   "predicted": "HindLeg",
+   "names_searched": [
+    "DNge087"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge092",
+   "predicted": "Neck",
+   "names_searched": [
+    "DNge092"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge113",
+   "predicted": "Neck",
+   "names_searched": [
+    "DNge113",
+    "DNge184"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge114",
+   "predicted": "Haltere",
+   "names_searched": [
+    "DNg36_b",
+    "DNge114"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge116",
+   "predicted": "Neck",
+   "names_searched": [
+    "DNge116"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge125",
+   "predicted": "Neck",
+   "names_searched": [
+    "DNge125"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge131",
+   "predicted": "Abdomen",
+   "names_searched": [
+    "DNge131"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge134",
+   "predicted": "Haltere",
+   "names_searched": [
+    "DNge134"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge139",
+   "predicted": "Haltere",
+   "names_searched": [
+    "DNge139"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge144",
+   "predicted": "locomotion-like (all legs)",
+   "names_searched": [
+    "DNge144"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge145",
+   "predicted": "Neck",
+   "names_searched": [
+    "DNge145"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge147",
+   "predicted": "FrontLeg",
+   "names_searched": [
+    "DNge147"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge172",
+   "predicted": "Abdomen",
+   "names_searched": [
+    "DNge172"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge173",
+   "predicted": "Proboscis",
+   "names_searched": [
+    "DNge173"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNge175",
+   "predicted": "Wing",
+   "names_searched": [
+    "DNge175"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNp03",
+   "predicted": "Wing",
+   "names_searched": [
+    "DNp03"
+   ],
+   "lines": [
+    {
+     "line": "SS56230",
+     "quality": "1",
+     "cell_types": "DNp03",
+     "cite": "Meissner; 2024",
+     "doi": "10.1101/2024.01.09.574419"
+    },
+    {
+     "line": "SS01596",
+     "quality": "1",
+     "cell_types": "DNp03",
+     "cite": "Namiki; 2018",
+     "doi": "10.7554/eLife.34272"
+    }
+   ]
+  },
+  {
+   "dn": "DNp102",
+   "predicted": "Haltere",
+   "names_searched": [
+    "DNp102",
+    "PS212"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNp15",
+   "predicted": "Neck",
+   "names_searched": [
+    "DNp15"
+   ],
+   "lines": [
+    {
+     "line": "SS12653",
+     "quality": "2",
+     "cell_types": "DNp15, DNp19",
+     "cite": "Meissner; 2024",
+     "doi": "10.1101/2024.01.09.574419"
+    },
+    {
+     "line": "SS01556",
+     "quality": "2",
+     "cell_types": "DNp15",
+     "cite": "Namiki; 2018",
+     "doi": "10.7554/eLife.34272"
+    }
+   ]
+  },
+  {
+   "dn": "DNp17",
+   "predicted": "Neck",
+   "names_searched": [
+    "DNp16/17",
+    "DNp17"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNp19",
+   "predicted": "Haltere",
+   "names_searched": [
+    "DNp19"
+   ],
+   "lines": [
+    {
+     "line": "SS12653",
+     "quality": "2",
+     "cell_types": "DNp15, DNp19",
+     "cite": "Meissner; 2024",
+     "doi": "10.1101/2024.01.09.574419"
+    },
+    {
+     "line": "SS81965",
+     "quality": "1",
+     "cell_types": "DNp19",
+     "cite": "Meissner; 2024",
+     "doi": "10.1101/2024.01.09.574419"
+    }
+   ]
+  },
+  {
+   "dn": "DNp25",
+   "predicted": "Proboscis",
+   "names_searched": [
+    "DNp25"
+   ],
+   "lines": [
+    {
+     "line": "SS01052",
+     "quality": "1",
+     "cell_types": "DNp25",
+     "cite": "Namiki; 2018",
+     "doi": "10.7554/eLife.34272"
+    },
+    {
+     "line": "SS01059",
+     "quality": "1",
+     "cell_types": "DNp25",
+     "cite": "Namiki; 2018",
+     "doi": "10.7554/eLife.34272"
+    }
+   ]
+  },
+  {
+   "dn": "DNp28",
+   "predicted": "Haltere",
+   "names_searched": [
+    "DNp28"
+   ],
+   "lines": [
+    {
+     "line": "SS01589",
+     "quality": "1",
+     "cell_types": "DNp28",
+     "cite": "Namiki; 2018",
+     "doi": "10.7554/eLife.34272"
+    },
+    {
+     "line": "SS01590",
+     "quality": "2",
+     "cell_types": "DNp28",
+     "cite": "Namiki; 2018",
+     "doi": "10.7554/eLife.34272"
+    }
+   ]
+  },
+  {
+   "dn": "DNp31",
+   "predicted": "Wing",
+   "names_searched": [
+    "DNp31"
+   ],
+   "lines": [
+    {
+     "line": "SS95362",
+     "quality": "1",
+     "cell_types": "DNp31",
+     "cite": "Meissner; 2024",
+     "doi": "10.1101/2024.01.09.574419"
+    },
+    {
+     "line": "SS95510",
+     "quality": "1",
+     "cell_types": "DNp31",
+     "cite": "Meissner; 2024",
+     "doi": "10.1101/2024.01.09.574419"
+    }
+   ]
+  },
+  {
+   "dn": "DNp33",
+   "predicted": "Haltere",
+   "names_searched": [
+    "DNp33",
+    "SAD095"
+   ],
+   "lines": [
+    {
+     "line": "SS55961",
+     "quality": "1",
+     "cell_types": "DNp33",
+     "cite": "Cheong, Eichler, Stuerner; 2023",
+     "doi": "10.1101/2023.06.07.543976"
+    },
+    {
+     "line": "SS55960",
+     "quality": "2",
+     "cell_types": "DNp33",
+     "cite": "Meissner; 2024",
+     "doi": "10.1101/2024.01.09.574419"
+    }
+   ]
+  },
+  {
+   "dn": "DNp44",
+   "predicted": "Abdomen",
+   "names_searched": [
+    "DNp44"
+   ],
+   "lines": [
+    {
+     "line": "SS64688",
+     "quality": "2",
+     "cell_types": "DNp44",
+     "cite": "Cheong, Eichler, Stuerner; 2023",
+     "doi": "10.1101/2023.06.07.543976"
+    },
+    {
+     "line": "SS66153",
+     "quality": "1",
+     "cell_types": "DNp44",
+     "cite": "Meissner; 2024",
+     "doi": "10.1101/2024.01.09.574419"
+    }
+   ]
+  },
+  {
+   "dn": "DNp53",
+   "predicted": "Haltere",
+   "names_searched": [
+    "DNp53",
+    "PS126",
+    "PS169"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNp54",
+   "predicted": "Haltere",
+   "names_searched": [
+    "DNp54",
+    "PS163"
+   ],
+   "lines": [
+    {
+     "line": "SS96091",
+     "quality": "2",
+     "cell_types": "DNp54",
+     "cite": "Cheong, Boone, Bennett; 2024",
+     "doi": "10.1016/j.cub.2024.01.071"
+    }
+   ]
+  },
+  {
+   "dn": "DNp58",
+   "predicted": "Abdomen",
+   "names_searched": [
+    "DNp58",
+    "hb1791391565"
+   ],
+   "lines": [
+    {
+     "line": "SS95004",
+     "quality": "1",
+     "cell_types": "DNp58",
+     "cite": "Meissner; 2024",
+     "doi": "10.1101/2024.01.09.574419"
+    }
+   ]
+  },
+  {
+   "dn": "DNpe006",
+   "predicted": "Haltere",
+   "names_searched": [
+    "CL330",
+    "DNpe006"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNpe008",
+   "predicted": "Neck",
+   "names_searched": [
+    "DNp16/17",
+    "DNpe008",
+    "PS224",
+    "PS225",
+    "PS226"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNpe009",
+   "predicted": "Neck",
+   "names_searched": [
+    "DNpe009",
+    "DNpe057",
+    "PS222",
+    "PS222,PS226",
+    "PS226"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNpe013",
+   "predicted": "Neck",
+   "names_searched": [
+    "DNpe013",
+    "PS168"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNpe020",
+   "predicted": "Neck",
+   "names_searched": [
+    "DNpe020",
+    "PS133"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNpe034",
+   "predicted": "Abdomen",
+   "names_searched": [
+    "DNpe034",
+    "SMP486_b"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNpe035",
+   "predicted": "Abdomen",
+   "names_searched": [
+    "DNpe035",
+    "SMP601"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNpe036",
+   "predicted": "Abdomen",
+   "names_searched": [
+    "DNpe036"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNpe041",
+   "predicted": "Proboscis",
+   "names_searched": [
+    "DNpe041",
+    "SMP290"
+   ],
+   "lines": []
+  },
+  {
+   "dn": "DNpe055",
+   "predicted": "Wing",
+   "names_searched": [
+    "DNpe055",
+    "PS167"
+   ],
+   "lines": []
+  }
+ ]
+}

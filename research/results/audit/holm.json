@@ -1,0 +1,45 @@
+{
+ "family_size": 8,
+ "tests": {
+  "H3 repair > attack": {
+   "p": 2.68915905507483e-06,
+   "p_holm": 2.151327244059864e-05,
+   "significant_holm": true
+  },
+  "H5 overlap": {
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0006999300069993001,
+   "significant_holm": true
+  },
+  "DN V2 (10,000 permutations)": {
+   "p": 9.999000099990002e-05,
+   "p_holm": 0.0006999300069993001,
+   "significant_holm": true
+  },
+  "H1 R1 vs attack cost": {
+   "p": 0.0001,
+   "p_holm": 0.0006999300069993001,
+   "significant_holm": true
+  },
+  "H1 R2 vs lesion cost": {
+   "p": 0.0192,
+   "p_holm": 0.0768,
+   "significant_holm": false
+  },
+  "DN V1 BANC": {
+   "p": 0.16128387161283872,
+   "p_holm": 0.48385161483851613,
+   "significant_holm": false
+  },
+  "DN V1 male": {
+   "p": 0.19008099190080993,
+   "p_holm": 0.48385161483851613,
+   "significant_holm": false
+  },
+  "Scaling: BANC x1 vs FlyWire": {
+   "p": 0.42937349529544533,
+   "p_holm": 0.48385161483851613,
+   "significant_holm": false
+  }
+ }
+}

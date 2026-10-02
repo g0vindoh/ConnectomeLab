@@ -1,0 +1,10 @@
+{
+ "types": 393,
+ "mean_rho": 0.5475802142710792,
+ "null_mean": 0.01095475123857908,
+ "null_max": 0.0825049395584408,
+ "p": 9.999000099990002e-05,
+ "permutations": 10000,
+ "confirmed": true,
+ "parity_with_2000_run": true
+}
