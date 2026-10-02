@@ -292,3 +292,31 @@ Every hypothesis, confirmed or not; every excluded instance and why; the discove
   the male profile; report top-1 / top-5 accuracy of finding the same type vs chance. E2 *sign sensitivity*: V1 with
   unsigned influence (|synapse counts|), in case nerve-cord glutamate is not inhibitory. E3 *mapping*: V1 with
   "anterior" mapped to FrontLeg + Neck (head grooming also moves the head). None of these changes the confirmatory V1/V2.
+- **3 Oct 2026, before any of it is computed: reviewer checks B1, B2 and the H4 procedure, plus three corrections.**
+  *B1, wiring-only baseline attacker.* For every one of the 87 screen fly-runs (primary scale), an attacker that chooses
+  neurons from the wiring alone: lesion the top-k excitatory direct inputs of the readout set ranked by synapse count
+  (k = 1..10), or inject 150 Hz into the top-k inhibitory direct inputs ranked by synapse count (k = 1..20). The
+  smallest k of either move that blocks the pathway on seeds 1-3 and then 1-8 (the red team's acceptance rule) is the
+  baseline cost; no minimisation (that would use simulation feedback). Simulation is only the oracle "did it block?".
+  Every baseline attack is graded on seeds 11-25. Test: paired one-sided sign test that the red-team attack is smaller
+  than the baseline attack (not found = 21, ties dropped); confirmed if p < 0.05. Also reported: runs where only one of
+  the two finds an attack, and median sizes.
+  *B2, is the red team's attack minimal?* For every fly-run whose red-team attack has 2 or 3 neurons (17 runs), test
+  every single neuron and, for size-3 attacks, every same-move pair from the red team's own candidate pools (top 20 of
+  `Attacker.drivers()` to lesion, top 20 of `Attacker.inhibitors()` to inject at 150 Hz), with the same acceptance
+  rule. Reported: the number of runs where a strictly smaller attack exists (graded on 11-25). The greedy search is
+  called near-minimal if that happens in at most 25 % of these runs. Mixed lesion+inject pairs and weakening are not
+  searched (the red team never makes mixed attacks; weakening is dominated by lesion).
+  *H4 procedure (H4 pre-registered 25 Sep, never run).* Instances: the 56 screen fly-runs with a SOLID repair.
+  (b) Non-restoration: stimulus on, seeds 11-25, default sub-network, healthy brain vs attacked + repaired brain. Vector
+  = rates of the neurons in the healthy run's sub-network that fire in at least one of these 30 runs, excluding the
+  stimulated neurons, the readouts and every neuron touched by the attack or the repair. Distance = 1 - Pearson r.
+  Null = the 105 healthy-vs-healthy seed pairs; observed = median of the 210 repaired(i)-vs-healthy(j) pairs, i != j.
+  Exploratory reference: attacked-only vs healthy, the same way. (a) Degeneracy: repeat `Defender.restore` (target
+  0.8, unchanged) with every neuron biased by an earlier repair removed from the survivors list (a research-side
+  subclass; agents.py untouched), until it fails or 5 further repairs are found; count a repair if it meets the 80 %
+  target (not a below-target fallback) and is SOLID on seeds 11-25. Confirmation rules as pre-registered.
+  *Corrections.* V2 is re-run with the pre-registered 10,000 permutations (it was run with 2,000), vectorised; the
+  observed statistic must equal the earlier 0.5476. Multiple comparisons: Holm correction over the confirmatory tests
+  that have a p-value (H1 R1, H1 R2, H3, H5 overlap, BANC x1 vs FlyWire, V1 male, V1 BANC, V2, B1), reported next to
+  the raw values. Supplementary table S1: one row per fly-run with every reported per-run quantity.
