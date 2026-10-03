@@ -1,0 +1,5 @@
+[guard] 132 protected files unchanged; demo cache key 878888a2
+[guard] WARNING: on battery -- plug in the charger for long runs
+s_28_male block: start distance 0.161 (healthy 95th 0.012) | state restored with 6 neurons at 1.5 mV -> verified True (distance 0.014 vs 0.015, output 15/15) | 755s
+[guard] 132 protected files unchanged; demo cache key 878888a2
+[guard] finished: nothing protected was touched

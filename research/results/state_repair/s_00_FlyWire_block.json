@@ -1,0 +1,23 @@
+{
+ "instance": "s_00_FlyWire",
+ "healthy_hz": 162.5,
+ "start_distance_search": 0.04925439419811234,
+ "null_p95_search": 0.007530373618867907,
+ "candidates": [
+  110751,
+  112031,
+  11177,
+  51555,
+  27398,
+  69226,
+  89032,
+  29030,
+  69630,
+  30122,
+  25725,
+  68263
+ ],
+ "tried": 28,
+ "state_repair": null,
+ "seconds": 996
+}

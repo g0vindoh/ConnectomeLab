@@ -1,0 +1,23 @@
+{
+ "instance": "s_02_BANC",
+ "healthy_hz": 285.0,
+ "start_distance_search": 0.0360183795572358,
+ "null_p95_search": 0.0045068827758815095,
+ "candidates": [
+  43869,
+  3349,
+  11482,
+  10190,
+  18082,
+  1050,
+  16382,
+  23432,
+  11452,
+  14985,
+  18537,
+  107473
+ ],
+ "tried": 28,
+ "state_repair": null,
+ "seconds": 5096
+}

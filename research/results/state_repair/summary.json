@@ -1,0 +1,31 @@
+{
+ "runs": 39,
+ "found_on_search": 8,
+ "verified": 4,
+ "share": 0.10256410256410256,
+ "confirmed": false,
+ "verified_runs": {
+  "s_02_male": {
+   "k": 1,
+   "mv": 1.5
+  },
+  "s_12_FlyWire": {
+   "k": 1,
+   "mv": 1.5
+  },
+  "s_26_FlyWire": {
+   "k": 8,
+   "mv": 1.5
+  },
+  "s_28_male": {
+   "k": 6,
+   "mv": 1.5
+  }
+ },
+ "found_but_not_verified": [
+  "s_02_FlyWire",
+  "s_18_FlyWire",
+  "s_24_male",
+  "s_32_male"
+ ]
+}

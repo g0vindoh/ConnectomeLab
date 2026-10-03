@@ -1,0 +1,33 @@
+{
+ "instance": "s_28_male",
+ "healthy_hz": 77.5,
+ "start_distance_search": 0.1614209711959133,
+ "null_p95_search": 0.011548788939214832,
+ "candidates": [
+  410,
+  994,
+  144510,
+  144555,
+  138,
+  238,
+  125584,
+  1713,
+  935,
+  14464,
+  2,
+  785
+ ],
+ "tried": 17,
+ "state_repair": {
+  "k": 6,
+  "mv": 1.5,
+  "search_distance": 0.014183648276378746,
+  "search_null_p95": 0.014957601527347313,
+  "verify_distance": 0.013532427351644671,
+  "verify_null_p95": 0.015141173873628788,
+  "verify_output_seeds_ok": 15,
+  "cheats": false,
+  "verified": true
+ },
+ "seconds": 755
+}

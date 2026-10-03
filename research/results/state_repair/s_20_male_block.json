@@ -1,0 +1,23 @@
+{
+ "instance": "s_20_male",
+ "healthy_hz": 106.25,
+ "start_distance_search": 0.06127287244613122,
+ "null_p95_search": 0.02621094224219361,
+ "candidates": [
+  898,
+  129096,
+  1962,
+  2074,
+  1375,
+  2038,
+  143154,
+  186,
+  1755,
+  2837,
+  184,
+  473
+ ],
+ "tried": 28,
+ "state_repair": null,
+ "seconds": 3623
+}

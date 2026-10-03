@@ -1,0 +1,33 @@
+{
+ "instance": "s_26_FlyWire",
+ "healthy_hz": 156.66666666666669,
+ "start_distance_search": 0.039086879128246765,
+ "null_p95_search": 0.020248200966224726,
+ "candidates": [
+  86439,
+  133019,
+  42146,
+  115562,
+  87747,
+  79993,
+  125781,
+  114492,
+  44191,
+  115968,
+  98337,
+  79271
+ ],
+ "tried": 21,
+ "state_repair": {
+  "k": 8,
+  "mv": 1.5,
+  "search_distance": 0.01904814062097232,
+  "search_null_p95": 0.01949247974493192,
+  "verify_distance": 0.018787176980519626,
+  "verify_null_p95": 0.023218673990251546,
+  "verify_output_seeds_ok": 15,
+  "cheats": false,
+  "verified": true
+ },
+ "seconds": 1178
+}
