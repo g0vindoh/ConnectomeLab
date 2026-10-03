@@ -1,0 +1,64 @@
+[guard] 132 protected files unchanged; demo cache key 878888a2
+{
+ "fly_runs": 103,
+ "included": 78,
+ "per_fly": {
+  "FlyWire": {
+   "right_included": 24,
+   "right_broken": 22,
+   "left_runs": 28,
+   "left_broken": 25,
+   "fisher_p": 1.0,
+   "right_median_size": 3.0,
+   "left_median_size": 3.0
+  },
+  "BANC": {
+   "right_included": 27,
+   "right_broken": 9,
+   "left_runs": 27,
+   "left_broken": 13,
+   "fisher_p": 0.40641912406287983,
+   "right_median_size": 8.0,
+   "left_median_size": 5.0
+  },
+  "male": {
+   "right_included": 27,
+   "right_broken": 22,
+   "left_runs": 32,
+   "left_broken": 27,
+   "fisher_p": 1.0,
+   "right_median_size": 2.5,
+   "left_median_size": 3.0
+  }
+ },
+ "RH3": {
+  "n": 50,
+  "repair_larger": 36,
+  "smaller": 9,
+  "ties": 5,
+  "share": 0.8,
+  "p_one_sided": 3.28733162291428e-05,
+  "replicated": true
+ },
+ "RH1": {
+  "n": 78,
+  "R1_per_fly": {
+   "FlyWire": 0.8725527040679288,
+   "BANC": 0.5120394678106417,
+   "male": 0.7796422304504596
+  },
+  "R1_pooled": 0.72141146744301,
+  "R1_p": 9.999000099990002e-05,
+  "R1_replicated": true,
+  "R2_per_fly": {
+   "FlyWire": 0.027580097128902345,
+   "BANC": 0.2068511035397065,
+   "male": 0.04520106986155613
+  },
+  "R2_pooled": 0.09321075684338832,
+  "R2_p": 0.21477852214778523
+ }
+}
+RH5 {'pairs': 45, 'mean_jaccard': 0.5678946767981856, 'null_mean': 0.0007976877153137454, 'p_one_sided': 9.999000099990002e-05, 'replicated': True, 'pairs_with_any_shared': 40, 'size_left_right_spearman_exploratory': 0.7766076845125831}
+[guard] 132 protected files unchanged; demo cache key 878888a2
+[guard] finished: nothing protected was touched

@@ -1,0 +1,163 @@
+{
+ "instance": "x_24_male",
+ "role": "mirror replication",
+ "goal": "block",
+ "fresh_seeds": [
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25
+ ],
+ "dataset": "MaleCNS v1.0 (traced neurons only)",
+ "inclusion": {
+  "with_stim": [
+   103.33333333333334,
+   96.66666666666667,
+   96.66666666666667,
+   100.0,
+   103.33333333333334,
+   100.0,
+   103.33333333333334,
+   103.33333333333334
+  ],
+  "without_stim": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "passes": 8
+ },
+ "healthy_on": 101.8,
+ "healthy_off": 0.0,
+ "attacks_found": [
+  {
+   "strategy": "attacker-greedy",
+   "size": 1,
+   "intervention": {
+    "lesion": [
+     2585
+    ]
+   }
+  },
+  {
+   "strategy": "attacker-inject",
+   "size": 2,
+   "intervention": {
+    "inject": {
+     "125724": 150.0,
+     "1988": 150.0
+    }
+   }
+  }
+ ],
+ "attack": {
+  "strategy": "attacker-greedy",
+  "size": 1,
+  "intervention": {
+   "lesion": [
+    2585
+   ]
+  }
+ },
+ "attack_grade": "SOLID",
+ "attack_seeds_ok": 15,
+ "after_attack": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "repair": {
+  "size": 6,
+  "move": "bias 6.0 mV + potentiate x3.0",
+  "intervention": {
+   "bias": {
+    "3993": 6.0,
+    "3330": 6.0,
+    "3313": 6.0,
+    "4397": 6.0,
+    "141131": 6.0,
+    "2271": 6.0
+   },
+   "potentiate": {
+    "3993,48": 3.0,
+    "3330,48": 3.0,
+    "3313,48": 3.0,
+    "4397,48": 3.0,
+    "141131,48": 3.0,
+    "2271,48": 3.0
+   }
+  },
+  "partial": false,
+  "below_target": true,
+  "why": "80 % of healthy not reachable with up to 12 drivers; best working repair reaches 73 % on every seed"
+ },
+ "repair_grade": "SOLID",
+ "repair_seeds_ok": 15,
+ "after_repair_on": [
+  73.33333333333334,
+  76.66666666666667,
+  80.0,
+  73.33333333333334,
+  76.66666666666667,
+  80.0,
+  80.0,
+  80.0,
+  80.0,
+  80.0,
+  76.66666666666667,
+  73.33333333333334,
+  76.66666666666667,
+  76.66666666666667,
+  76.66666666666667
+ ],
+ "after_repair_off": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "cheats": false,
+ "recovery_worst": 0.721,
+ "recovery_mean": 0.76,
+ "seconds": 437,
+ "scale": 0.556287170773152
+}

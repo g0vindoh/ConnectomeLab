@@ -187,5 +187,243 @@
   "R2_subgraph_neurons": 345,
   "n_stimulus": 130,
   "readouts": 1
+ },
+ "x_00_BANC": {
+  "R1_strong_drivers": 77,
+  "R2_vertex_cut": 43,
+  "R2_subgraph_neurons": 477,
+  "n_stimulus": 111,
+  "readouts": 1
+ },
+ "x_01_BANC": {
+  "R1_strong_drivers": 24,
+  "R2_vertex_cut": 21,
+  "R2_subgraph_neurons": 249,
+  "n_stimulus": 120,
+  "readouts": 1
+ },
+ "x_02_BANC": {
+  "R1_strong_drivers": 53,
+  "R2_vertex_cut": 32,
+  "R2_subgraph_neurons": 238,
+  "n_stimulus": 63,
+  "readouts": 1
+ },
+ "x_03_BANC": {
+  "R1_strong_drivers": 78,
+  "R2_vertex_cut": 54,
+  "R2_subgraph_neurons": 527,
+  "n_stimulus": 126,
+  "readouts": 1
+ },
+ "x_04_BANC": {
+  "R1_strong_drivers": 64,
+  "R2_vertex_cut": 34,
+  "R2_subgraph_neurons": 412,
+  "n_stimulus": 120,
+  "readouts": 1
+ },
+ "x_05_BANC": {
+  "R1_strong_drivers": 75,
+  "R2_vertex_cut": 11,
+  "R2_subgraph_neurons": 560,
+  "n_stimulus": 11,
+  "readouts": 1
+ },
+ "x_06_BANC": {
+  "R1_strong_drivers": 74,
+  "R2_vertex_cut": 2,
+  "R2_subgraph_neurons": 152,
+  "n_stimulus": 2,
+  "readouts": 1
+ },
+ "x_07_BANC": {
+  "R1_strong_drivers": 83,
+  "R2_vertex_cut": 73,
+  "R2_subgraph_neurons": 507,
+  "n_stimulus": 131,
+  "readouts": 1
+ },
+ "x_08_BANC": {
+  "R1_strong_drivers": 75,
+  "R2_vertex_cut": 22,
+  "R2_subgraph_neurons": 215,
+  "n_stimulus": 49,
+  "readouts": 1
+ },
+ "x_09_BANC": {
+  "R1_strong_drivers": 30,
+  "R2_vertex_cut": 45,
+  "R2_subgraph_neurons": 354,
+  "n_stimulus": 76,
+  "readouts": 1
+ },
+ "x_10_BANC": {
+  "R1_strong_drivers": 25,
+  "R2_vertex_cut": 19,
+  "R2_subgraph_neurons": 436,
+  "n_stimulus": 232,
+  "readouts": 1
+ },
+ "x_11_BANC": {
+  "R1_strong_drivers": 8,
+  "R2_vertex_cut": 12,
+  "R2_subgraph_neurons": 163,
+  "n_stimulus": 23,
+  "readouts": 1
+ },
+ "x_12_BANC": {
+  "R1_strong_drivers": 2,
+  "R2_vertex_cut": 2,
+  "R2_subgraph_neurons": 25,
+  "n_stimulus": 18,
+  "readouts": 1
+ },
+ "x_13_BANC": {
+  "R1_strong_drivers": 0,
+  "R2_vertex_cut": 0,
+  "R2_subgraph_neurons": 0,
+  "n_stimulus": 3,
+  "readouts": 1
+ },
+ "x_14_BANC": {
+  "R1_strong_drivers": 27,
+  "R2_vertex_cut": 38,
+  "R2_subgraph_neurons": 93,
+  "n_stimulus": 65,
+  "readouts": 1
+ },
+ "x_15_BANC": {
+  "R1_strong_drivers": 54,
+  "R2_vertex_cut": 58,
+  "R2_subgraph_neurons": 387,
+  "n_stimulus": 65,
+  "readouts": 1
+ },
+ "x_16_BANC": {
+  "R1_strong_drivers": 19,
+  "R2_vertex_cut": 48,
+  "R2_subgraph_neurons": 293,
+  "n_stimulus": 91,
+  "readouts": 1
+ },
+ "x_17_BANC": {
+  "R1_strong_drivers": 11,
+  "R2_vertex_cut": 15,
+  "R2_subgraph_neurons": 150,
+  "n_stimulus": 58,
+  "readouts": 1
+ },
+ "x_18_BANC": {
+  "R1_strong_drivers": 20,
+  "R2_vertex_cut": 46,
+  "R2_subgraph_neurons": 251,
+  "n_stimulus": 67,
+  "readouts": 1
+ },
+ "x_19_BANC": {
+  "R1_strong_drivers": 18,
+  "R2_vertex_cut": 24,
+  "R2_subgraph_neurons": 59,
+  "n_stimulus": 62,
+  "readouts": 1
+ },
+ "x_20_BANC": {
+  "R1_strong_drivers": 44,
+  "R2_vertex_cut": 23,
+  "R2_subgraph_neurons": 219,
+  "n_stimulus": 23,
+  "readouts": 1
+ },
+ "x_21_BANC": {
+  "R1_strong_drivers": 121,
+  "R2_vertex_cut": 21,
+  "R2_subgraph_neurons": 419,
+  "n_stimulus": 66,
+  "readouts": 1
+ },
+ "x_22_BANC": {
+  "R1_strong_drivers": 88,
+  "R2_vertex_cut": 31,
+  "R2_subgraph_neurons": 618,
+  "n_stimulus": 91,
+  "readouts": 1
+ },
+ "x_23_BANC": {
+  "R1_strong_drivers": 32,
+  "R2_vertex_cut": 35,
+  "R2_subgraph_neurons": 391,
+  "n_stimulus": 76,
+  "readouts": 1
+ },
+ "x_24_BANC": {
+  "R1_strong_drivers": 7,
+  "R2_vertex_cut": 5,
+  "R2_subgraph_neurons": 49,
+  "n_stimulus": 97,
+  "readouts": 1
+ },
+ "x_25_BANC": {
+  "R1_strong_drivers": 48,
+  "R2_vertex_cut": 37,
+  "R2_subgraph_neurons": 227,
+  "n_stimulus": 45,
+  "readouts": 1
+ },
+ "x_26_BANC": {
+  "R1_strong_drivers": 83,
+  "R2_vertex_cut": 33,
+  "R2_subgraph_neurons": 316,
+  "n_stimulus": 50,
+  "readouts": 1
+ },
+ "x_27_BANC": {
+  "R1_strong_drivers": 21,
+  "R2_vertex_cut": 7,
+  "R2_subgraph_neurons": 78,
+  "n_stimulus": 47,
+  "readouts": 1
+ },
+ "x_29_BANC": {
+  "R1_strong_drivers": 30,
+  "R2_vertex_cut": 12,
+  "R2_subgraph_neurons": 139,
+  "n_stimulus": 100,
+  "readouts": 1
+ },
+ "x_30_BANC": {
+  "R1_strong_drivers": 10,
+  "R2_vertex_cut": 15,
+  "R2_subgraph_neurons": 194,
+  "n_stimulus": 66,
+  "readouts": 1
+ },
+ "x_31_BANC": {
+  "R1_strong_drivers": 40,
+  "R2_vertex_cut": 16,
+  "R2_subgraph_neurons": 168,
+  "n_stimulus": 97,
+  "readouts": 1
+ },
+ "x_32_BANC": {
+  "R1_strong_drivers": 1,
+  "R2_vertex_cut": 5,
+  "R2_subgraph_neurons": 88,
+  "n_stimulus": 98,
+  "readouts": 1
+ },
+ "x_33_BANC": {
+  "R1_strong_drivers": 44,
+  "R2_vertex_cut": 25,
+  "R2_subgraph_neurons": 448,
+  "n_stimulus": 200,
+  "readouts": 1
+ },
+ "x_34_BANC": {
+  "R1_strong_drivers": 16,
+  "R2_vertex_cut": 13,
+  "R2_subgraph_neurons": 127,
+  "n_stimulus": 17,
+  "readouts": 2
  }
 }
