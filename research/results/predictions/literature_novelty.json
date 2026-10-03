@@ -1,0 +1,290 @@
+{
+ "date": "2026-10-03",
+ "source": "Europe PMC REST search (full text + abstracts)",
+ "types": 40,
+ "zero_hits": 31,
+ "at_most_2": 38,
+ "failed_queries": 0,
+ "rows": [
+  {
+   "cell_type": "IB117",
+   "n_flies": 3,
+   "query": "(\"IB117\") AND Drosophila",
+   "hits": 1,
+   "has_line": false
+  },
+  {
+   "cell_type": "PLP029",
+   "n_flies": 3,
+   "query": "(\"PLP029\") AND Drosophila",
+   "hits": 0,
+   "has_line": false
+  },
+  {
+   "cell_type": "PLP230",
+   "n_flies": 3,
+   "query": "(\"PLP230\") AND Drosophila",
+   "hits": 0,
+   "has_line": true
+  },
+  {
+   "cell_type": "CB0600",
+   "n_flies": 3,
+   "query": "(\"CB0600\" OR \"GNG181\") AND Drosophila",
+   "hits": 0,
+   "has_line": false
+  },
+  {
+   "cell_type": "PLP018",
+   "n_flies": 3,
+   "query": "(\"PLP018\") AND Drosophila",
+   "hits": 0,
+   "has_line": true
+  },
+  {
+   "cell_type": "PVLP020",
+   "n_flies": 3,
+   "query": "(\"PVLP020\") AND Drosophila",
+   "hits": 0,
+   "has_line": false
+  },
+  {
+   "cell_type": "CB0025",
+   "n_flies": 3,
+   "query": "(\"CB0025\" OR \"GNG312\") AND Drosophila",
+   "hits": 0,
+   "has_line": false
+  },
+  {
+   "cell_type": "PLP034",
+   "n_flies": 3,
+   "query": "(\"PLP034\") AND Drosophila",
+   "hits": 0,
+   "has_line": false
+  },
+  {
+   "cell_type": "PLP035",
+   "n_flies": 3,
+   "query": "(\"PLP035\") AND Drosophila",
+   "hits": 0,
+   "has_line": true
+  },
+  {
+   "cell_type": "IB008",
+   "n_flies": 3,
+   "query": "(\"IB008\") AND Drosophila",
+   "hits": 0,
+   "has_line": false
+  },
+  {
+   "cell_type": "CB0757",
+   "n_flies": 2,
+   "query": "(\"CB0757\" OR \"LAL083\") AND Drosophila",
+   "hits": 0,
+   "has_line": false
+  },
+  {
+   "cell_type": "CB0564",
+   "n_flies": 2,
+   "query": "(\"CB0564\" OR \"PS322\") AND Drosophila",
+   "hits": 1,
+   "has_line": false
+  },
+  {
+   "cell_type": "AOTU063a",
+   "n_flies": 2,
+   "query": "(\"AOTU063\" OR \"AOTU063a\") AND Drosophila",
+   "hits": 2,
+   "has_line": false
+  },
+  {
+   "cell_type": "AOTU063b",
+   "n_flies": 2,
+   "query": "(\"AOTU063\" OR \"AOTU063b\") AND Drosophila",
+   "hits": 2,
+   "has_line": false
+  },
+  {
+   "cell_type": "CB0309",
+   "n_flies": 2,
+   "query": "(\"CB0309\" OR \"PS355\") AND Drosophila",
+   "hits": 0,
+   "has_line": false
+  },
+  {
+   "cell_type": "PLP213",
+   "n_flies": 2,
+   "query": "(\"PLP213\") AND Drosophila",
+   "hits": 0,
+   "has_line": false
+  },
+  {
+   "cell_type": "LAL046",
+   "n_flies": 2,
+   "query": "(\"LAL046\") AND Drosophila",
+   "hits": 0,
+   "has_line": false
+  },
+  {
+   "cell_type": "LAL074,LAL084",
+   "n_flies": 2,
+   "query": "(\"LAL074\" OR \"LAL084\") AND Drosophila",
+   "hits": 0,
+   "has_line": false
+  },
+  {
+   "cell_type": "CB0442",
+   "n_flies": 2,
+   "query": "(\"CB0442\" OR \"GNG302\") AND Drosophila",
+   "hits": 0,
+   "has_line": false
+  },
+  {
+   "cell_type": "CB0607",
+   "n_flies": 2,
+   "query": "(\"CB0607\") AND Drosophila",
+   "hits": 0,
+   "has_line": false
+  },
+  {
+   "cell_type": "PS057",
+   "n_flies": 2,
+   "query": "(\"PS057\") AND Drosophila",
+   "hits": 1,
+   "has_line": false
+  },
+  {
+   "cell_type": "PS112",
+   "n_flies": 2,
+   "query": "(\"PS112\") AND Drosophila",
+   "hits": 13,
+   "has_line": false
+  },
+  {
+   "cell_type": "CB0591",
+   "n_flies": 2,
+   "query": "(\"CB0591\") AND Drosophila",
+   "hits": 0,
+   "has_line": false
+  },
+  {
+   "cell_type": "CB0484",
+   "n_flies": 2,
+   "query": "(\"CB0484\" OR \"GNG041\") AND Drosophila",
+   "hits": 0,
+   "has_line": false
+  },
+  {
+   "cell_type": "CB0733",
+   "n_flies": 2,
+   "query": "(\"CB0733\" OR \"GNG473\") AND Drosophila",
+   "hits": 0,
+   "has_line": false
+  },
+  {
+   "cell_type": "CB0847",
+   "n_flies": 2,
+   "query": "(\"CB0847\" OR \"GNG069\") AND Drosophila",
+   "hits": 0,
+   "has_line": false
+  },
+  {
+   "cell_type": "CB0851",
+   "n_flies": 2,
+   "query": "(\"CB0851\" OR \"GNG028\") AND Drosophila",
+   "hits": 0,
+   "has_line": false
+  },
+  {
+   "cell_type": "CB3707",
+   "n_flies": 2,
+   "query": "(\"CB3707\" OR \"SAD073\") AND Drosophila",
+   "hits": 0,
+   "has_line": false
+  },
+  {
+   "cell_type": "LHAD1g1",
+   "n_flies": 2,
+   "query": "(\"LHAD1g1\") AND Drosophila",
+   "hits": 1,
+   "has_line": false
+  },
+  {
+   "cell_type": "PVLP010",
+   "n_flies": 2,
+   "query": "(\"PVLP010\") AND Drosophila",
+   "hits": 0,
+   "has_line": false
+  },
+  {
+   "cell_type": "CB0580",
+   "n_flies": 2,
+   "query": "(\"CB0580\" OR \"CL366\") AND Drosophila",
+   "hits": 0,
+   "has_line": false
+  },
+  {
+   "cell_type": "PVLP004,PVLP005",
+   "n_flies": 2,
+   "query": "(\"PVLP004\" OR \"PVLP005\") AND Drosophila",
+   "hits": 2,
+   "has_line": true
+  },
+  {
+   "cell_type": "AVLP080",
+   "n_flies": 2,
+   "query": "(\"AVLP080\") AND Drosophila",
+   "hits": 0,
+   "has_line": false
+  },
+  {
+   "cell_type": "CB0563",
+   "n_flies": 2,
+   "query": "(\"CB0563\" OR \"CL367\") AND Drosophila",
+   "hits": 0,
+   "has_line": false
+  },
+  {
+   "cell_type": "PS117b",
+   "n_flies": 2,
+   "query": "(\"PS117\" OR \"PS117_b\" OR \"PS117b\") AND Drosophila",
+   "hits": 7,
+   "has_line": false
+  },
+  {
+   "cell_type": "AVLP093",
+   "n_flies": 2,
+   "query": "(\"AVLP093\") AND Drosophila",
+   "hits": 0,
+   "has_line": false
+  },
+  {
+   "cell_type": "AVLP094",
+   "n_flies": 2,
+   "query": "(\"AVLP094\") AND Drosophila",
+   "hits": 0,
+   "has_line": false
+  },
+  {
+   "cell_type": "CB3879",
+   "n_flies": 2,
+   "query": "(\"CB3879\") AND Drosophila",
+   "hits": 0,
+   "has_line": false
+  },
+  {
+   "cell_type": "IB009",
+   "n_flies": 2,
+   "query": "(\"IB009\") AND Drosophila",
+   "hits": 0,
+   "has_line": true
+  },
+  {
+   "cell_type": "IB097",
+   "n_flies": 2,
+   "query": "(\"IB097\") AND Drosophila",
+   "hits": 0,
+   "has_line": true
+  }
+ ]
+}
