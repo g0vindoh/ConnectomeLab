@@ -320,3 +320,16 @@ Every hypothesis, confirmed or not; every excluded instance and why; the discove
   observed statistic must equal the earlier 0.5476. Multiple comparisons: Holm correction over the confirmatory tests
   that have a p-value (H1 R1, H1 R2, H3, H5 overlap, BANC x1 vs FlyWire, V1 male, V1 BANC, V2, B1), reported next to
   the raw values. Supplementary table S1: one row per fly-run with every reported per-run quantity.
+- **3 Oct 2026, before any of it is run: mirror replication and a literature-novelty count.** *Mirror fly-runs:* each of
+  the 35 frozen screen groups on the other side of the brain -- the same input type's RIGHT neurons, into the same output
+  type on the opposite side -- in all three flies at the pre-registered scales ("x_" instances; `instances.mirror_jobs`).
+  Two cannot be built because a side has no neurons of the type (x_28_BANC, x_13_male), leaving 103. A fly-run is
+  included if it passes the 8-seed two-condition test; attack, repair and 15-seed verification are run exactly as for
+  the screen (`run_instance.py`, unchanged for "s_" runs: parity re-run of s_12_FlyWire identical). R1/R2 from
+  `h1_wiring.py --mirror`. *Replication tests* (`mirror_analysis.py`, written before any mirror result): RH3 -- repair
+  larger than attack in >= 75 % of non-tied runs with one-sided sign-test p < 0.05; RH1 -- R1 vs attack cost, mean of
+  per-fly Spearman >= 0.6 with within-fly permutation p < 0.05 (R2 reported); RH5 -- for pathways attacked on both
+  sides of the same fly, mean Jaccard of attack cell types vs types drawn from within two steps upstream of each side's
+  readout, p < 0.05. Descriptive: break rate and median size per fly, left vs right (Fisher, two-sided). H2, B1, B2, H4
+  and the controls are not repeated. *Literature novelty* (descriptive): Europe PMC full-text hit count for each
+  weak-spot cell type name with "Drosophila", recorded with the query date; no ground truth is claimed from it.

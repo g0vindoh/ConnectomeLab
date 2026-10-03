@@ -156,3 +156,35 @@ def screen_brain(fly, scale=None):
     if fly == "male":
         from malecns import MaleBrain; return MaleBrain(scale=scale or sf("male"))
     from brain import Brain; return Brain("female")
+
+
+# ---------------------------------------------------------------- mirror replication ("x_" instances, pre-registration
+# log 3 Oct 2026): each frozen screen pathway on the other side of the brain -- the same input type on the RIGHT, into the
+# same output type on the opposite side -- in all three flies; a fly-run is attacked only if it passes the 8-seed check.
+def mirror_jobs():
+    """[(instance name, fly, input type, output 'type|side')] for the 35 frozen groups x 3 flies, mirrored"""
+    flip = {"L": "R", "R": "L"}
+    out = []
+    for name, f, inp, outp in screen_jobs():
+        k = int(name.split("_")[1]); otyp, oside = outp.split("|")
+        out.append((k, inp, f"{otyp}|{flip.get(oside, oside)}"))
+    seen, jobs = set(), []
+    for k, inp, outp in out:
+        if k in seen: continue
+        seen.add(k); jobs += [(f"x_{k:02d}_{f}", f, inp, outp) for f in SCREEN_FLIES]
+    return jobs
+
+
+def register_mirror(brain, fly):
+    import numpy as np
+    names = screen_names(brain, fly); sides = brain.types["side"].astype(str).values; out = []
+    for name, f, inp, outp in mirror_jobs():
+        if f != fly: continue
+        otyp, oside = outp.split("|")
+        stim = np.flatnonzero((names == inp) & (sides == "R")); ro = np.flatnonzero((names == otyp) & (sides == oside))
+        if len(stim) == 0 or len(ro) == 0: continue
+        BEHAVIOURS[brain.sex][name] = dict(stimulus=[int(brain.ids[i]) for i in stim], readout=[int(brain.ids[i]) for i in ro],
+                                           on_threshold=40.0, off_threshold=10.0,
+                                           description=f"mirror: {inp} (right) -> {outp} [{fly}]")
+        out.append(name)
+    return out

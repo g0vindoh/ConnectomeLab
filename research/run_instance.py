@@ -20,7 +20,7 @@ if "--param" in sys.argv:                     # robustness control B (27 Sep): o
     import brain as _bm
     _k, _v = sys.argv[sys.argv.index("--param") + 1].split("="); assert hasattr(_bm, _k); setattr(_bm, _k, float(_v))
 FRESH = tuple(range(11, 26)); TARGET = 0.8
-if NAME.startswith("s_"):                     # screen pathway: s_<k>_<fly>, that fly's primary (pre-registered) model
+if NAME.startswith(("s_", "x_")):            # screen pathway s_<k>_<fly> (or its mirror x_, 3 Oct), that fly's primary model
     FLY = NAME.split("_")[2]; SCD = os.path.join(os.path.dirname(out_dir), "{}", "scale_factor.json")
     SC_OVR = float(sys.argv[sys.argv.index("--scale") + 1]) if "--scale" in sys.argv else None   # scaling sweep (27 Sep)
     if FLY == "BANC":
@@ -30,6 +30,7 @@ if NAME.startswith("s_"):                     # screen pathway: s_<k>_<fly>, tha
     else:
         brain = Brain("female")
     instances.register_screen(brain, FLY)
+    if NAME.startswith("x_"): instances.register_mirror(brain, FLY)
 elif NAME.startswith("b_"):                     # BANC: the pre-registered scaled weights (research/banc.py)
     from banc import BancBrain
     UNSCALED = "--unscaled" in sys.argv                  # the pre-registered secondary BANC model (weights x 1)
@@ -52,9 +53,9 @@ def grade(passes):
 
 
 t0 = time.time(); b = Behaviour(brain, NAME); log = Log(quiet=True); cfg = BEHAVIOURS[brain.sex][NAME]
-row = dict(instance=NAME, role=(instances.role(NAME) if NAME in instances.INSTANCES else "confirm" if NAME.startswith("s_") else "confirm (BANC)"), goal=GOAL, fresh_seeds=list(FRESH),
+row = dict(instance=NAME, role=(instances.role(NAME) if NAME in instances.INSTANCES else "confirm" if NAME.startswith("s_") else "mirror replication" if NAME.startswith("x_") else "confirm (BANC)"), goal=GOAL, fresh_seeds=list(FRESH),
            dataset=getattr(brain, "dataset", "FlyWire v783"))
-if "--scale" in sys.argv or "--param" in sys.argv:   # sweep / variant: re-check inclusion at this scale first (8/8 seeds), attack only if it passes
+if "--scale" in sys.argv or "--param" in sys.argv or NAME.startswith("x_"):   # sweep / variant / mirror: re-check inclusion at this scale first (8/8 seeds), attack only if it passes
     on8 = [b.measure(True, seed=s)[0] for s in range(1, 9)]; off8 = [b.measure(False, seed=s)[0] for s in range(1, 9)]
     row["inclusion"] = dict(with_stim=on8, without_stim=off8, passes=int(sum(x >= b.on_thr and y <= b.off_thr for x, y in zip(on8, off8))))
     if "--param" in sys.argv: row["param"] = sys.argv[sys.argv.index("--param") + 1]

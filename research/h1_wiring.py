@@ -31,6 +31,7 @@ if SCREEN:                                             # the screen attack set (
     else:
         from brain import Brain; brain = Brain("female")
     names = args or instances.register_screen(brain, SCREEN); instances.register_screen(brain, SCREEN)
+    if "--mirror" in sys.argv: names = args or instances.register_mirror(brain, SCREEN); instances.register_mirror(brain, SCREEN)   # 3 Oct
 elif BANC:
     from banc import BancBrain
     brain = BancBrain(scale=json.load(open(os.path.join(os.path.dirname(out), "banc", "scale_factor.json")))["median_ratio"])

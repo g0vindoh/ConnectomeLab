@@ -13,7 +13,7 @@ W = int(a[a.index("--workers") + 1]); SCRIPT = a[a.index("--script") + 1] if "--
 if "--screen" in a:
     sys.path.insert(0, HERE); import instances
     fl = a[a.index("--fly") + 1] if "--fly" in a else None
-    jobs = [(n, "block", False) for n, f, *_ in instances.screen_jobs() if fl in (None, f)]
+    jobs = [(n, "block", False) for n, f, *_ in (instances.mirror_jobs() if "--mirror" in a else instances.screen_jobs()) if fl in (None, f)]
     if "--subset" in a:                        # control B: the pre-registered random 16 of the attacked fly-runs
         jobs = [j for j in jobs if j[0] in json.load(open(os.path.join(HERE, "results", "robust", "subset_B.json")))]
     if "--only-attacked" in a:                 # H2: only fly-runs where the baseline found an attack
