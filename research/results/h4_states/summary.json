@@ -1,0 +1,10 @@
+{
+ "runs": 56,
+ "non_restored": 39,
+ "share": 0.6964285714285714,
+ "b_confirmed": false,
+ "median_null_p95": 0.00971312120641955,
+ "median_repaired": 0.04037752558371674,
+ "median_attacked": 0.04150665549954202,
+ "repair_closer_than_attack": 45
+}

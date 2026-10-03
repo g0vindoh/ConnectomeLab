@@ -1,0 +1,15 @@
+{
+ "instance": "s_28_male",
+ "red_team_size": 3,
+ "red_team_strategy": "attacker-inject",
+ "attack_in_pools": true,
+ "pool_sizes": [
+  14,
+  20
+ ],
+ "candidates": 315,
+ "tested": 315,
+ "smaller": null,
+ "simulations": 945,
+ "seconds": 431
+}

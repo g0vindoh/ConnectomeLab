@@ -1,0 +1,39 @@
+{
+ "instance": "s_29_FlyWire",
+ "n_exc": 10,
+ "n_inh": 20,
+ "scale": 1.0,
+ "lesion": null,
+ "inject": {
+  "size": 2,
+  "intervention": {
+   "inject": {
+    "33912": 150.0,
+    "60699": 150.0
+   }
+  },
+  "seeds_ok": 15,
+  "grade": "SOLID",
+  "fresh_hz": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   3.3333333333333335,
+   0.0,
+   3.3333333333333335,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "baseline_size": 2,
+ "baseline_grade": "SOLID",
+ "simulations": 41,
+ "seconds": 68
+}

@@ -1,0 +1,12 @@
+{
+ "instance": "s_06_male",
+ "n_exc": 10,
+ "n_inh": 20,
+ "scale": 0.556287170773152,
+ "lesion": null,
+ "inject": null,
+ "baseline_size": null,
+ "baseline_grade": null,
+ "simulations": 90,
+ "seconds": 94
+}

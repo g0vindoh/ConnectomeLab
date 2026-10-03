@@ -29,6 +29,14 @@ def one(job):
     n, g, uns = job; tag = f"{n}_{g}{'_unscaled' if uns else ''}"
     done = os.path.join(logdir, tag + (("_x" + a[a.index("--scale") + 1]) if "--scale" in a and SCRIPT != "run_instance.py" else "") + ".json")
     if os.path.exists(done): return f"{tag}: already done, skipped"
+    lock = os.path.join(logdir, tag + ".running")         # a second launcher may share the job list: never run a job twice
+    try: fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY); os.close(fd)
+    except FileExistsError: return f"{tag}: running in another launcher, skipped"
+    try: return _run(job, n, g, uns, tag, done)
+    finally: os.remove(lock)
+
+
+def _run(job, n, g, uns, tag, done):
     cmd = [sys.executable, os.path.join(HERE, SCRIPT), n, g] + (["--outdir", OUT] if SCRIPT == "run_instance.py" else []) + (["--unscaled"] if uns else []) + (["--scale", a[a.index("--scale") + 1]] if "--scale" in a else []) + (["--param", a[a.index("--param") + 1]] if "--param" in a else [])
     t0 = time.time()
     tag += ("_x" + a[a.index("--scale") + 1]) if "--scale" in a and SCRIPT != "run_instance.py" else ""

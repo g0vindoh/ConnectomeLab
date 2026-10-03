@@ -1,0 +1,70 @@
+{
+ "instance": "s_11_male",
+ "n_exc": 10,
+ "n_inh": 20,
+ "scale": 0.556287170773152,
+ "lesion": {
+  "size": 6,
+  "intervention": {
+   "lesion": [
+    3106,
+    19778,
+    3849,
+    42546,
+    3971,
+    213
+   ]
+  },
+  "seeds_ok": 15,
+  "grade": "SOLID",
+  "fresh_hz": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "inject": {
+  "size": 2,
+  "intervention": {
+   "inject": {
+    "1387": 150.0,
+    "950": 150.0
+   }
+  },
+  "seeds_ok": 15,
+  "grade": "SOLID",
+  "fresh_hz": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "baseline_size": 2,
+ "baseline_grade": "SOLID",
+ "simulations": 34,
+ "seconds": 60
+}

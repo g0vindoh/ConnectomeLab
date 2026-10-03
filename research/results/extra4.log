@@ -1,0 +1,59 @@
+56 jobs, 3 at a time -> results/h4_degen/
+[1/56 3386s] s_34_male_block: s_34_male block: further repairs 5 (SOLID, SOLID, SOLID, SOLID, SOLID) -> distinct SOLID 6 | 3380s  [3386s]
+[2/56 3386s] s_34_FlyWire_block: s_34_FlyWire block: further repairs 5 (SOLID, SOLID, SOLID, SOLID, SOLID) -> distinct SOLID 6 | 2221s  [2227s]
+[3/56 3386s] s_32_male_block: s_32_male block: further repairs 1 (SOLID) -> distinct SOLID 2 | 2958s  [2965s]
+[4/56 9111s] s_32_BANC_block: s_32_BANC block: further repairs 4 (SOLID, SOLID, SOLID, SOLID) -> distinct SOLID 5 | 6867s  [6883s]
+[5/56 9111s] s_31_male_block: s_31_male block: further repairs 5 (SOLID, SOLID, SOLID, SOLID, SOLID) -> distinct SOLID 6 | 1249s  [1253s]
+[6/56 9111s] s_31_FlyWire_block: s_31_FlyWire block: further repairs 5 (SOLID, SOLID, SOLID, SOLID, SOLID) -> distinct SOLID 6 | 2076s  [2081s]
+[7/56 9111s] s_31_BANC_block: s_31_BANC block: further repairs 1 (SOLID) -> distinct SOLID 2 | 2794s  [2804s]
+[8/56 15555s] s_30_male_block: s_30_male block: further repairs 5 (SOLID, SOLID, SOLID, SOLID, SOLID) -> distinct SOLID 6 | 10084s  [10088s]
+[9/56 15555s] s_30_FlyWire_block: s_30_FlyWire block: further repairs 5 (SOLID, SOLID, SOLID, SOLID, SOLID) -> distinct SOLID 6 | 6389s  [6394s]
+[10/56 15555s] s_30_BANC_block: s_30_BANC block: further repairs 0 (-) -> distinct SOLID 1 | 1368s  [1379s]
+[11/56 15555s] s_29_BANC_block: s_29_BANC block: further repairs 1 (SOLID) -> distinct SOLID 2 | 2063s  [2074s]
+[12/56 15555s] s_28_male_block: s_28_male block: further repairs 5 (SOLID, SOLID, SOLID, SOLID, SOLID) -> distinct SOLID 6 | 1356s  [1361s]
+[13/56 15555s] s_27_male_block: s_27_male block: further repairs 5 (SOLID, SOLID, SOLID, SOLID, MARGINAL) -> distinct SOLID 5 | 765s  [770s]
+[14/56 15555s] s_27_FlyWire_block: s_27_FlyWire block: further repairs 0 (-) -> distinct SOLID 1 | 494s  [499s]
+[15/56 15555s] s_26_male_block: s_26_male block: further repairs 5 (SOLID, SOLID, SOLID, SOLID, SOLID) -> distinct SOLID 6 | 1231s  [1237s]
+[16/56 16026s] s_26_FlyWire_block: s_26_FlyWire block: further repairs 5 (SOLID, SOLID, SOLID, SOLID, SOLID) -> distinct SOLID 6 | 1597s  [1602s]
+[17/56 23147s] s_25_male_block: s_25_male block: further repairs 5 (SOLID, SOLID, SOLID, SOLID, SOLID) -> distinct SOLID 6 | 7719s  [7725s]
+[18/56 23147s] s_25_FlyWire_block: s_25_FlyWire block: further repairs 5 (SOLID, SOLID, SOLID, SOLID, SOLID) -> distinct SOLID 6 | 5968s  [5973s]
+[19/56 23147s] s_24_male_block: s_24_male block: further repairs 0 (-) -> distinct SOLID 1 | 193s  [199s]
+[20/56 23147s] s_24_BANC_block: s_24_BANC block: further repairs 2 (SOLID, SOLID) -> distinct SOLID 3 | 6491s  [6501s]
+[21/56 23276s] s_22_male_block: s_22_male block: further repairs 2 (SOLID, SOLID) -> distinct SOLID 3 | 1743s  [1747s]
+[22/56 31189s] s_21_male_block: s_21_male block: further repairs 5 (SOLID, SOLID, SOLID, SOLID, SOLID) -> distinct SOLID 6 | 8459s  [8463s]
+[23/56 31189s] s_21_FlyWire_block: s_21_FlyWire block: further repairs 5 (SOLID, SOLID, SOLID, SOLID, SOLID) -> distinct SOLID 6 | 7291s  [7296s]
+[24/56 31189s] s_20_male_block: running in another launcher, skipped
+[25/56 31189s] s_20_FlyWire_block: running in another launcher, skipped
+[26/56 31189s] s_20_BANC_block: running in another launcher, skipped
+[27/56 31189s] s_18_FlyWire_block: running in another launcher, skipped
+[28/56 31189s] s_17_male_block: already done, skipped
+[29/56 31189s] s_17_FlyWire_block: already done, skipped
+[30/56 31189s] s_17_BANC_block: running in another launcher, skipped
+[31/56 31189s] s_16_FlyWire_block: running in another launcher, skipped
+[32/56 31189s] s_15_male_block: already done, skipped
+[33/56 31189s] s_15_FlyWire_block: already done, skipped
+[34/56 31189s] s_15_BANC_block: already done, skipped
+[35/56 31189s] s_14_male_block: already done, skipped
+[36/56 31189s] s_12_male_block: already done, skipped
+[37/56 31189s] s_12_FlyWire_block: already done, skipped
+[38/56 31189s] s_11_male_block: already done, skipped
+[39/56 31189s] s_11_BANC_block: already done, skipped
+[40/56 31189s] s_10_FlyWire_block: already done, skipped
+[41/56 31189s] s_09_male_block: already done, skipped
+[42/56 31189s] s_09_BANC_block: already done, skipped
+[43/56 31189s] s_08_FlyWire_block: already done, skipped
+[44/56 31189s] s_07_male_block: already done, skipped
+[45/56 31189s] s_07_FlyWire_block: already done, skipped
+[46/56 31189s] s_06_FlyWire_block: already done, skipped
+[47/56 31189s] s_04_male_block: already done, skipped
+[48/56 31189s] s_03_male_block: already done, skipped
+[49/56 31189s] s_03_FlyWire_block: already done, skipped
+[50/56 31189s] s_02_male_block: already done, skipped
+[51/56 31189s] s_02_FlyWire_block: already done, skipped
+[52/56 31189s] s_02_BANC_block: already done, skipped
+[53/56 31189s] s_01_male_block: already done, skipped
+[54/56 31189s] s_01_BANC_block: already done, skipped
+[55/56 31189s] s_00_male_block: already done, skipped
+[56/56 31189s] s_00_FlyWire_block: already done, skipped
+all done
+EXTRA4 DONE

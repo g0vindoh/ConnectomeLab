@@ -1,0 +1,9 @@
+{
+ "instance": "s_01_BANC",
+ "mode": "degen",
+ "stopped": "80 % of healthy not reachable with up to 12 drivers; best working repair reaches 42 % on every seed",
+ "original_size": 12,
+ "further": [],
+ "distinct_solid": 1,
+ "seconds": 1825
+}

@@ -1,0 +1,12 @@
+{
+ "instance": "s_06_BANC",
+ "n_exc": 10,
+ "n_inh": 20,
+ "scale": 1.8148104642341483,
+ "lesion": null,
+ "inject": null,
+ "baseline_size": null,
+ "baseline_grade": null,
+ "simulations": 90,
+ "seconds": 113
+}

@@ -1,0 +1,15 @@
+{
+ "instance": "s_28_FlyWire",
+ "red_team_size": 2,
+ "red_team_strategy": "attacker-greedy",
+ "attack_in_pools": true,
+ "pool_sizes": [
+  5,
+  20
+ ],
+ "candidates": 25,
+ "tested": 25,
+ "smaller": null,
+ "simulations": 75,
+ "seconds": 35
+}

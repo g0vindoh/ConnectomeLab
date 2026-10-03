@@ -1,0 +1,4 @@
+[guard] 132 protected files unchanged; demo cache key 878888a2
+s_07_FlyWire block: healthy-vs-healthy median 0.019 (95th 0.118) | repaired 0.050 | attacked 0.048 | non-restored False | 109s
+[guard] 132 protected files unchanged; demo cache key 878888a2
+[guard] finished: nothing protected was touched

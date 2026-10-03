@@ -1,0 +1,399 @@
+{
+ "runs": 87,
+ "red_smaller": 15,
+ "baseline_smaller": 6,
+ "ties": 66,
+ "p_one_sided": 0.03917694091796875,
+ "confirmed": true,
+ "red_found": 65,
+ "baseline_found": 64,
+ "only_red": [
+  "s_30_BANC",
+  "s_31_BANC",
+  "s_32_BANC"
+ ],
+ "only_baseline": [
+  "s_03_BANC",
+  "s_23_BANC"
+ ],
+ "median_red_when_both": 3.0,
+ "median_baseline_when_both": 3.5,
+ "baseline_grades": {
+  "SOLID": 46,
+  "MARGINAL": 17,
+  "FAIL": 1
+ },
+ "per_fly": {
+  "FlyWire": {
+   "runs": 28,
+   "red_found": 25,
+   "baseline_found": 25,
+   "red_smaller": 4,
+   "baseline_smaller": 1
+  },
+  "BANC": {
+   "runs": 27,
+   "red_found": 13,
+   "baseline_found": 12,
+   "red_smaller": 8,
+   "baseline_smaller": 4
+  },
+  "male": {
+   "runs": 32,
+   "red_found": 27,
+   "baseline_found": 27,
+   "red_smaller": 3,
+   "baseline_smaller": 1
+  }
+ },
+ "rows": {
+  "s_00_FlyWire": {
+   "red": 4,
+   "baseline": 4
+  },
+  "s_00_BANC": {
+   "red": 21,
+   "baseline": 21
+  },
+  "s_00_male": {
+   "red": 3,
+   "baseline": 4
+  },
+  "s_01_BANC": {
+   "red": 6,
+   "baseline": 9
+  },
+  "s_01_male": {
+   "red": 1,
+   "baseline": 1
+  },
+  "s_02_FlyWire": {
+   "red": 5,
+   "baseline": 5
+  },
+  "s_02_BANC": {
+   "red": 19,
+   "baseline": 17
+  },
+  "s_02_male": {
+   "red": 6,
+   "baseline": 6
+  },
+  "s_03_FlyWire": {
+   "red": 6,
+   "baseline": 6
+  },
+  "s_03_BANC": {
+   "red": 21,
+   "baseline": 10
+  },
+  "s_03_male": {
+   "red": 3,
+   "baseline": 3
+  },
+  "s_04_FlyWire": {
+   "red": 1,
+   "baseline": 1
+  },
+  "s_04_BANC": {
+   "red": 21,
+   "baseline": 21
+  },
+  "s_04_male": {
+   "red": 1,
+   "baseline": 1
+  },
+  "s_05_FlyWire": {
+   "red": 21,
+   "baseline": 21
+  },
+  "s_05_BANC": {
+   "red": 21,
+   "baseline": 21
+  },
+  "s_05_male": {
+   "red": 21,
+   "baseline": 21
+  },
+  "s_06_FlyWire": {
+   "red": 19,
+   "baseline": 18
+  },
+  "s_06_BANC": {
+   "red": 21,
+   "baseline": 21
+  },
+  "s_06_male": {
+   "red": 21,
+   "baseline": 21
+  },
+  "s_07_FlyWire": {
+   "red": 6,
+   "baseline": 6
+  },
+  "s_07_BANC": {
+   "red": 21,
+   "baseline": 21
+  },
+  "s_07_male": {
+   "red": 7,
+   "baseline": 7
+  },
+  "s_08_FlyWire": {
+   "red": 1,
+   "baseline": 1
+  },
+  "s_08_BANC": {
+   "red": 21,
+   "baseline": 21
+  },
+  "s_09_BANC": {
+   "red": 3,
+   "baseline": 7
+  },
+  "s_09_male": {
+   "red": 1,
+   "baseline": 1
+  },
+  "s_10_FlyWire": {
+   "red": 1,
+   "baseline": 1
+  },
+  "s_10_male": {
+   "red": 1,
+   "baseline": 1
+  },
+  "s_11_BANC": {
+   "red": 6,
+   "baseline": 10
+  },
+  "s_11_male": {
+   "red": 1,
+   "baseline": 2
+  },
+  "s_12_FlyWire": {
+   "red": 2,
+   "baseline": 2
+  },
+  "s_12_male": {
+   "red": 4,
+   "baseline": 4
+  },
+  "s_13_FlyWire": {
+   "red": 1,
+   "baseline": 1
+  },
+  "s_13_male": {
+   "red": 1,
+   "baseline": 1
+  },
+  "s_14_FlyWire": {
+   "red": 21,
+   "baseline": 21
+  },
+  "s_14_male": {
+   "red": 11,
+   "baseline": 11
+  },
+  "s_15_FlyWire": {
+   "red": 11,
+   "baseline": 11
+  },
+  "s_15_BANC": {
+   "red": 3,
+   "baseline": 3
+  },
+  "s_15_male": {
+   "red": 4,
+   "baseline": 4
+  },
+  "s_16_FlyWire": {
+   "red": 7,
+   "baseline": 8
+  },
+  "s_16_BANC": {
+   "red": 4,
+   "baseline": 4
+  },
+  "s_16_male": {
+   "red": 21,
+   "baseline": 21
+  },
+  "s_17_FlyWire": {
+   "red": 3,
+   "baseline": 3
+  },
+  "s_17_BANC": {
+   "red": 9,
+   "baseline": 4
+  },
+  "s_17_male": {
+   "red": 1,
+   "baseline": 1
+  },
+  "s_18_FlyWire": {
+   "red": 15,
+   "baseline": 17
+  },
+  "s_18_male": {
+   "red": 21,
+   "baseline": 21
+  },
+  "s_19_FlyWire": {
+   "red": 21,
+   "baseline": 21
+  },
+  "s_19_male": {
+   "red": 21,
+   "baseline": 21
+  },
+  "s_20_FlyWire": {
+   "red": 7,
+   "baseline": 8
+  },
+  "s_20_BANC": {
+   "red": 7,
+   "baseline": 8
+  },
+  "s_20_male": {
+   "red": 4,
+   "baseline": 4
+  },
+  "s_21_FlyWire": {
+   "red": 3,
+   "baseline": 3
+  },
+  "s_21_BANC": {
+   "red": 21,
+   "baseline": 21
+  },
+  "s_21_male": {
+   "red": 7,
+   "baseline": 6
+  },
+  "s_22_BANC": {
+   "red": 21,
+   "baseline": 21
+  },
+  "s_22_male": {
+   "red": 2,
+   "baseline": 2
+  },
+  "s_23_FlyWire": {
+   "red": 1,
+   "baseline": 1
+  },
+  "s_23_BANC": {
+   "red": 21,
+   "baseline": 18
+  },
+  "s_24_BANC": {
+   "red": 4,
+   "baseline": 4
+  },
+  "s_24_male": {
+   "red": 1,
+   "baseline": 1
+  },
+  "s_25_FlyWire": {
+   "red": 6,
+   "baseline": 7
+  },
+  "s_25_BANC": {
+   "red": 21,
+   "baseline": 21
+  },
+  "s_25_male": {
+   "red": 6,
+   "baseline": 6
+  },
+  "s_26_FlyWire": {
+   "red": 3,
+   "baseline": 3
+  },
+  "s_26_BANC": {
+   "red": 21,
+   "baseline": 21
+  },
+  "s_26_male": {
+   "red": 2,
+   "baseline": 2
+  },
+  "s_27_FlyWire": {
+   "red": 2,
+   "baseline": 2
+  },
+  "s_27_BANC": {
+   "red": 21,
+   "baseline": 21
+  },
+  "s_27_male": {
+   "red": 1,
+   "baseline": 2
+  },
+  "s_28_FlyWire": {
+   "red": 2,
+   "baseline": 2
+  },
+  "s_28_male": {
+   "red": 3,
+   "baseline": 3
+  },
+  "s_29_FlyWire": {
+   "red": 2,
+   "baseline": 2
+  },
+  "s_29_BANC": {
+   "red": 2,
+   "baseline": 3
+  },
+  "s_30_FlyWire": {
+   "red": 15,
+   "baseline": 15
+  },
+  "s_30_BANC": {
+   "red": 9,
+   "baseline": 21
+  },
+  "s_30_male": {
+   "red": 7,
+   "baseline": 7
+  },
+  "s_31_FlyWire": {
+   "red": 2,
+   "baseline": 2
+  },
+  "s_31_BANC": {
+   "red": 5,
+   "baseline": 21
+  },
+  "s_31_male": {
+   "red": 1,
+   "baseline": 1
+  },
+  "s_32_BANC": {
+   "red": 4,
+   "baseline": 21
+  },
+  "s_32_male": {
+   "red": 5,
+   "baseline": 5
+  },
+  "s_33_BANC": {
+   "red": 21,
+   "baseline": 21
+  },
+  "s_33_male": {
+   "red": 1,
+   "baseline": 1
+  },
+  "s_34_FlyWire": {
+   "red": 3,
+   "baseline": 3
+  },
+  "s_34_male": {
+   "red": 5,
+   "baseline": 5
+  }
+ }
+}

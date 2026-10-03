@@ -1,0 +1,4 @@
+[guard] 132 protected files unchanged; demo cache key 878888a2
+s_31_BANC block: healthy-vs-healthy median 0.003 (95th 0.010) | repaired 0.007 | attacked 0.008 | non-restored False | 121s
+[guard] 132 protected files unchanged; demo cache key 878888a2
+[guard] finished: nothing protected was touched

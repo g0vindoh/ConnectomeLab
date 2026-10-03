@@ -1,0 +1,65 @@
+{
+ "instance": "s_13_FlyWire",
+ "n_exc": 10,
+ "n_inh": 20,
+ "scale": 1.0,
+ "lesion": {
+  "size": 1,
+  "intervention": {
+   "lesion": [
+    135231
+   ]
+  },
+  "seeds_ok": 15,
+  "grade": "SOLID",
+  "fresh_hz": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "inject": {
+  "size": 2,
+  "intervention": {
+   "inject": {
+    "24441": 150.0,
+    "67016": 150.0
+   }
+  },
+  "seeds_ok": 15,
+  "grade": "SOLID",
+  "fresh_hz": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   6.666666666666667,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "baseline_size": 1,
+ "baseline_grade": "SOLID",
+ "simulations": 19,
+ "seconds": 25
+}

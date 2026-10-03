@@ -1,0 +1,47 @@
+{
+ "instance": "s_11_BANC",
+ "n_exc": 10,
+ "n_inh": 20,
+ "scale": 1.8148104642341483,
+ "lesion": {
+  "size": 10,
+  "intervention": {
+   "lesion": [
+    576,
+    1775,
+    2050,
+    7487,
+    336,
+    22025,
+    26765,
+    92116,
+    20439,
+    5885
+   ]
+  },
+  "seeds_ok": 15,
+  "grade": "SOLID",
+  "fresh_hz": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "inject": null,
+ "baseline_size": 10,
+ "baseline_grade": "SOLID",
+ "simulations": 95,
+ "seconds": 180
+}

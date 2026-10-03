@@ -1,0 +1,38 @@
+{
+ "instance": "s_01_male",
+ "n_exc": 10,
+ "n_inh": 20,
+ "scale": 0.556287170773152,
+ "lesion": null,
+ "inject": {
+  "size": 1,
+  "intervention": {
+   "inject": {
+    "133025": 150.0
+   }
+  },
+  "seeds_ok": 15,
+  "grade": "SOLID",
+  "fresh_hz": [
+   3.3333333333333335,
+   0.0,
+   0.0,
+   3.3333333333333335,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "baseline_size": 1,
+ "baseline_grade": "SOLID",
+ "simulations": 38,
+ "seconds": 77
+}

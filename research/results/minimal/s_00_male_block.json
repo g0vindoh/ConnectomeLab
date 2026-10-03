@@ -1,0 +1,15 @@
+{
+ "instance": "s_00_male",
+ "red_team_size": 3,
+ "red_team_strategy": "attacker-greedy",
+ "attack_in_pools": true,
+ "pool_sizes": [
+  20,
+  20
+ ],
+ "candidates": 420,
+ "tested": 420,
+ "smaller": null,
+ "simulations": 1260,
+ "seconds": 785
+}
