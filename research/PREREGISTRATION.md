@@ -333,3 +333,12 @@ Every hypothesis, confirmed or not; every excluded instance and why; the discove
   readout, p < 0.05. Descriptive: break rate and median size per fly, left vs right (Fisher, two-sided). H2, B1, B2, H4
   and the controls are not repeated. *Literature novelty* (descriptive): Europe PMC full-text hit count for each
   weak-spot cell type name with "Drosophila", recorded with the query date; no ground truth is claimed from it.
+- **3 Oct 2026: H6, can a small extra repair restore the network state?** Fly-runs: the 39 screen runs whose repaired
+  state was not restored in H4(b). Procedure (`state_repair.py`): on top of attack + original repair, bias up the
+  neurons most suppressed relative to healthy (top k by healthy - repaired mean rate, seeds 1-8; k = 1, 2, 3, 4, 6, 8,
+  12; 1.5 / 3 / 4.5 / 6 mV; never a neuron touched by the attack or the original repair); accept the smallest k (weakest
+  strength) with output 80-130 % of healthy and OFF <= bar on seeds 1-8 AND median state distance (H4(b) definition) <=
+  the healthy 95th percentile; verify on seeds 11-25 (output SOLID, distance <= that seed set's healthy 95th
+  percentile, no cheating). **H6 confirmed** if verified in >= 50 % of the 39. Reported: extra neurons and mV needed.
+  Disclosure: the script was smoke-tested on s_12_FlyWire before this entry (restored with 1 neuron at 1.5 mV,
+  verified); that run is kept as is and counted. H6 runs after the mirror replication.
