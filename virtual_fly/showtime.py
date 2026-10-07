@@ -132,3 +132,57 @@ PRESENTER = {
     ],
 }
 PRESENTER["full"] = PRESENTER["phase3"]
+
+
+# ------------------------------------------------------------------------------------------------ slow-motion wave
+def _wave_colours(n=16):
+    """purple (early) -> blue -> green -> yellow (late): matplotlib's viridis, so no red or blue-team colours"""
+    from matplotlib import colormaps
+    cm = colormaps["viridis"]; return [tuple(float(c) for c in cm(0.05 + 0.95 * k / (n - 1))[:3]) for k in range(n)]
+
+
+_WC = None
+
+
+def wave_frame(view, first_t, t_now, readouts, total_ms=300.0):
+    """Brain picture for the slow-motion replay: every neuron that has fired by t_now is lit in the colour of the moment
+    it FIRST fired (purple early ... yellow late), and stays lit; a clock and a colour bar are drawn on top."""
+    global _WC
+    if _WC is None: _WC = _wave_colours()
+    img = view.base.copy(); n = len(_WC)
+    done = np.flatnonzero(np.isfinite(first_t) & (first_t <= t_now) & view.vis)
+    if done.size:
+        b = np.minimum((first_t[done] / total_ms * n).astype(int), n - 1)
+        for k in range(n):
+            idx = done[b == k]
+            if idx.size: view._splat(img, idx, _WC[k], size=1.6)
+    im = Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8)); d = ImageDraw.Draw(im)
+    for r in readouts:
+        if view.vis[r]:
+            x, y = int(view.px[r]), int(view.py[r]); fired = bool(np.isfinite(first_t[r]) and first_t[r] <= t_now)
+            d.ellipse((x - 7, y - 7, x + 7, y + 7), fill=(51, 255, 77) if fired else None, outline=(51, 255, 77), width=2)
+    W, H = im.size; f = view.font
+    d.text((10, 8), f"SLOW MOTION  t = {t_now:5.1f} ms of {total_ms:.0f}", fill=(240, 240, 245), font=f)
+    d.text((10, 28), f"{done.size:,} neurons have fired so far", fill=(255, 217, 89), font=f)
+    x0, x1, y0 = 40, W - 40, H - 30                                      # colour bar: when each neuron first fired
+    for k, c in enumerate(_WC):
+        xa = x0 + (x1 - x0) * k / n; xb = x0 + (x1 - x0) * (k + 1) / n
+        d.rectangle((xa, y0, xb, y0 + 10), fill=tuple(int(255 * v) for v in c))
+    xt = x0 + (x1 - x0) * min(t_now / total_ms, 1.0); d.line((xt, y0 - 4, xt, y0 + 14), fill=(255, 255, 255), width=2)
+    d.text((x0, y0 - 20), "first spike: 0 ms", fill=(200, 200, 210), font=f)
+    lab = f"{total_ms:.0f} ms"; d.text((x1 - d.textlength(lab, font=f), y0 - 20), lab, fill=(200, 200, 210), font=f)
+    return np.asarray(im)
+
+
+# ------------------------------------------------------------------------------------------------ side by side
+def label_half(img, title, hz, bar, colour):
+    """title and output rate on one half of the side-by-side view"""
+    im = Image.fromarray(img); d = ImageDraw.Draw(im)
+    from PIL import ImageFont
+    try: f = ImageFont.truetype("arialbd.ttf", 17); f2 = ImageFont.truetype("arial.ttf", 15)
+    except Exception: f = f2 = ImageFont.load_default()
+    d.rectangle((0, 0, im.size[0], 30), fill=(14, 16, 24)); d.text((10, 6), title, fill=colour, font=f)
+    if hz is not None:
+        ok = hz >= bar; t = f"output {hz:.0f} Hz" + ("  (fires)" if ok else "  (silent)")
+        d.text((10, im.size[1] - 24), t, fill=(51, 255, 77) if ok else (235, 120, 120), font=f2)
+    return np.array(im)                                                   # a writable copy (the caller draws a divider)
