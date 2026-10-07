@@ -342,3 +342,26 @@ Every hypothesis, confirmed or not; every excluded instance and why; the discove
   percentile, no cheating). **H6 confirmed** if verified in >= 50 % of the 39. Reported: extra neurons and mV needed.
   Disclosure: the script was smoke-tested on s_12_FlyWire before this entry (restored with 1 neuron at 1.5 mV,
   verified); that run is kept as is and counted. H6 runs after the mirror replication.
+- **7 Oct 2026, before any of it is run: escape-circuit experiments E1-E5** (`escape_circuit.py`, results in
+  `results/escape_circuit/`). Circuit: looming detectors LC4 + LPLC2 of one eye -> giant fibre DNp01 on that side, in
+  FlyWire (unscaled), BANC and MaleCNS (pre-registered scaled weights; `instances.screen_brain`), left eye unless stated.
+  Unchanged simulator, default sub-network (depth 3, >= 5 synapses), 150 Hz input, 300 ms, ON bar 80 Hz, OFF bar 10 Hz.
+  *E1 dose-response:* drive a random fraction f = 0.1, 0.2 ... 1.0 of the left LC4+LPLC2 neurons (5 random subsets per
+  f, subset rng seed 0, sim seeds 1-3). Reported: mean DNp01 rate per f; threshold fraction = smallest f whose median
+  over subsets is >= 80 Hz. **EH1 (graded recruitment)** confirmed in a fly if Spearman rho(f, rate) >= 0.9 and the
+  rate at f = 0.1 is below the bar (escape needs a large looming object, not any visual flicker).
+  *E2 LC4 vs LPLC2:* LC4 alone, LPLC2 alone, both (seeds 1-8). Reported: rates and synergy = both - (LC4 + LPLC2).
+  **EH2** (both types contribute, cf. von Reyn 2017 / Ache 2019) confirmed in a fly if each type alone gives a lower
+  rate than both together (mean over seeds 1-8). Whether either alone crosses the bar is reported, not predicted.
+  *E3 single-input necessity:* every direct presynaptic partner of DNp01 (L) with >= 5 net excitatory synapses that
+  fires > 0 Hz in the healthy run (seeds 1-3), excluding the stimulated neurons, lesioned one at a time (seeds 1-3).
+  Reported: % drop per input, ranked, with cell type. **EH3 (robustness)** confirmed in a fly if no single lesion
+  brings DNp01 below the 80 Hz bar on the mean of seeds 1-3. Stimulated LC4/LPLC2 neurons are lesioned one at a time
+  too and reported separately (descriptive).
+  *E4 single inhibitory brakes:* every direct presynaptic partner of DNp01 (L) with >= 5 net inhibitory synapses, given
+  an extra 150 Hz Poisson drive one at a time, stimulus on (seeds 1-3). A neuron is a "veto" if the mean rate falls to
+  <= 10 Hz; "partial" if below 80 Hz. Descriptive: count and list (a testable prediction), no confirmation rule.
+  *E5 laterality:* left eye -> right DNp01 and right eye -> left DNp01 (seeds 1-8). **EH5** confirmed in a fly if the
+  cross-side rate is <= 10 Hz in both directions while the same-side rate is >= 80 Hz.
+  E1-E5 run in all three flies; a result is called replicated if it holds in all three. None of these are added to the
+  Holm family (separate, new family; reported with raw values).
