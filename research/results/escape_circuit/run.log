@@ -1,0 +1,28 @@
+[guard] 133 protected files unchanged; demo cache key 878888a2
+[FlyWire     37s] E5 same 233/269 Hz, cross 162.1/142.9 Hz
+[FlyWire    190s] E1 threshold fraction 0.3, rho 1.00
+[FlyWire    207s] E2 LC4 131, LPLC2 175, both 233 Hz
+[FlyWire    211s] inputs: 56 excitatory (21 active), 89 inhibitory; healthy 233 Hz
+[FlyWire    936s] E3 0/21 single input lesions drop below the bar; strongest DNp70
+[FlyWire   1326s] E4 0 veto, 0 partial of 89
+[guard] 133 protected files unchanged; demo cache key 878888a2
+[guard] finished: nothing protected was touched
+[guard] 133 protected files unchanged; demo cache key 878888a2
+[BANC     82s] E5 same 57/376 Hz, cross 352.9/43.8 Hz
+[BANC    413s] E1 threshold fraction None, rho 0.62
+[BANC    450s] E2 LC4 16, LPLC2 52, both 57 Hz
+[BANC    458s] inputs: 107 excitatory (40 active), 113 inhibitory; healthy 62 Hz
+[BANC   2858s] E3 40/40 single input lesions drop below the bar; strongest DNp01
+[BANC   6219s] E4 0 veto, 113 partial of 113
+[guard] 133 protected files unchanged; demo cache key 878888a2
+[guard] finished: nothing protected was touched
+[guard] 133 protected files unchanged; demo cache key 878888a2
+[guard] WARNING: on battery -- plug in the charger for long runs
+[male    132s] E5 same 385/367 Hz, cross 111.2/185.8 Hz
+[male    675s] E1 threshold fraction 0.1, rho 1.00
+[male    736s] E2 LC4 347, LPLC2 328, both 385 Hz
+[male    750s] inputs: 117 excitatory (34 active), 134 inhibitory; healthy 384 Hz
+[male   3658s] E3 0/34 single input lesions drop below the bar; strongest PVLP122
+[male   5157s] E4 0 veto, 0 partial of 134
+[guard] 133 protected files unchanged; demo cache key 878888a2
+[guard] finished: nothing protected was touched
