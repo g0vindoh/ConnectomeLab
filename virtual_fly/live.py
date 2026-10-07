@@ -25,6 +25,7 @@ from agents import Attacker, Defender, Log, merge_iv, size_of
 from body import FlyBody
 from brainview import BrainView
 from explain import explain_key, explain_result, score_lines, SHORT
+from showtime import BrainSound, signal_route, draw_route, PRESENTER     # sound, signal route, presenter mode
 from behaviours import MN9_ID
 
 ap = argparse.ArgumentParser()
@@ -231,6 +232,7 @@ if sys.platform == "win32":                     # see the screen's real pixels, 
         import ctypes; ctypes.windll.shcore.SetProcessDpiAwareness(2)
     except Exception: pass
 pygame.init()
+sound = BrainSound()                              # N toggles it
 pygame.display.set_caption("The fly and its brain" if args.mode == "phase2" else ("NeuroRedTeam -- PHASE 3: red team vs blue team" if args.mode == "phase3" else "NeuroRedTeam LIVE"))
 
 
@@ -372,6 +374,7 @@ state = dict(walking=False, steer=0.0, target=None, kind=None, tour=[], spots={}
              explain=("", "", ""), score=None, show_log=False,
              thumbs=None, t_healthy=False, t_att=False, t_rep=False, lost=False,
              info=False, click0=None)
+state.update(route=None, route_cache={}, show_route=True, present=False, caption=None)   # signal route (G), presenter mode (Y)
 state["try"] = None   # YOU TRY IT: dict(name, lesion, seed, last, hist) while it is on   # stepper: which tests have been done   # before / after pictures: dict(name, healthy=(img, hz), attack=(img, hz), repair=(img, hz) | "lost")   # explanation panel lines, red/blue scoreboard, TAB = technical log           # 3-D brain view: mouse-drag origin, auto-spin on/off   # counts: dict(fired, missing, silenced, stage) for the brain-panel line
 
 
@@ -687,6 +690,7 @@ def draw_keys():
                 [("FLY", [("W", "walk"), ("← →", "steer"), ("SPACE", "stop"), ("C", "arena"), ("E", "explore")]),
                  ("VIEW", [("O", "spin"), ("0", "front"), ("TAB", "log"), ("F11", "window")]),
                  ("PROOF", ([("P", "you try it")] if args.mode != "phase2" else []) + [("I", "data")]), ("", [("M", "sex"), ("Q", "quit")])]]
+        rows[0].append(("SHOW", [("Y", "presenter"), ("G", "route"), ("N", "sound")]))
     for ri, row in enumerate(rows):
         x = 16; y = KEYS_Y + 24 * ri
         for gname, keys in row:
@@ -759,6 +763,18 @@ def draw_info():
 
 
 
+def set_route(name, spike_t, spike_i, h_spike_t=None, h_spike_i=None):
+    """the signal route of this run, drawn against the HEALTHY route of the same behaviour (so a cut shows as a break)"""
+    b = worker.bhv[name]
+    if h_spike_t is not None: healthy = signal_route(worker.brain, b.stim, b.readouts, h_spike_t, h_spike_i)
+    elif not worker.iv: healthy = signal_route(worker.brain, b.stim, b.readouts, spike_t, spike_i)
+    else: healthy = state["route_cache"].get((worker.sex, name)) or signal_route(worker.brain, b.stim, b.readouts, spike_t, spike_i)
+    if not worker.iv or h_spike_t is not None: state["route_cache"][(worker.sex, name)] = healthy
+    fired = np.zeros(worker.brain.N, bool)
+    if len(spike_i): fired[np.asarray(spike_i)] = True
+    state["route"] = dict(name=name, edges=healthy[0], first=healthy[1], fired=fired)
+
+
 def draw_text(lines, x, y, col=(230, 230, 230)):
     for i, l in enumerate(lines): screen.blit(font.render(l, True, col), (x, y + 18 * i))
 
@@ -775,7 +791,9 @@ while running:
     if idle and t_loaded is None: t_loaded = time.time()
     if not idle: t_loaded = None
     if t_loaded is not None and script and time.time() - t_loaded >= script[0][0]:
-        _, key = script.pop(0); t_loaded = None
+        item = script.pop(0); key = item[1]; t_loaded = None
+        if len(item) > 2: state["caption"] = item[2]                    # presenter mode: the caption for this step
+        if state["present"] and not script: script.extend(PRESENTER[args.mode])   # loop the tour until Y is pressed
         if os.environ.get("LIVE_PROFILE"): print(f"script: pressing {key} at t={time.time()-t_start:.0f}s phase={state['phase']} msg={state['msg']!r}", flush=True)
         if key.startswith("TYPE_") and state["try"] is not None:      # scripted "right-click a neuron of this type" (tests / clips)
             T_ = worker.brain.types["type"].astype(str).str.upper().values
@@ -833,6 +851,12 @@ while running:
             # ---- PHASE 3 KEYS ONLY BELOW THIS LINE -------------------------------------------------------------
             # Phase 2 is the behaviour demo and must never attack or repair anything: every red/blue key is swallowed
             # here, BEFORE any of them is handled.
+            elif k == pygame.K_n: sound.on = not sound.on; state["msg"] = "sound " + ("on: you hear every spike" if sound.on else "off")
+            elif k == pygame.K_g: state["show_route"] = not state["show_route"]; state["msg"] = "signal route " + ("shown" if state["show_route"] else "hidden")
+            elif k == pygame.K_y:
+                state["present"] = not state["present"]; script.clear(); state["caption"] = None
+                if state["present"]: script.extend(PRESENTER[args.mode]); state["msg"] = "presenter mode: sit back -- press Y to stop"
+                else: state["msg"] = "presenter mode off"
             elif k == pygame.K_i: state["info"] = not state["info"]
             elif args.mode == "phase2" and k in (pygame.K_a, pygame.K_f, pygame.K_h, pygame.K_d, pygame.K_r, pygame.K_p):
                 pass                                # silently ignored: no Phase 3 wording ever appears in Phase 2
@@ -897,7 +921,7 @@ while running:
                 d = data; st = state
                 if d["with_stim"] or st["kind"] == "hijack":        # draw the stimulus run; the no-stimulus control is only logged
                     st["anim"] = dict(t0=time.time(), spike_t=d["spike_t"], spike_i=d["spike_i"], dur=3.0, fresh=True)
-                    st["counts"] = run_counts(d["spike_i"]); st["readout_hz"] = (d["name"], d["hz"])
+                    st["counts"] = run_counts(d["spike_i"]); st["readout_hz"] = (d["name"], d["hz"]); set_route(d["name"], d["spike_t"], d["spike_i"])
                     if not worker.iv: st["silenced"] = None
                 st["loglines"].append(f"brain run: {d['name']} {'WITH' if d['with_stim'] else 'without'} stimulus -> readout {d['hz']:.0f} Hz")
                 if d["name"] == "escape" and d["with_stim"]:
@@ -931,7 +955,7 @@ while running:
                     st["loglines"].append(f"   (control without stimulus: {d['hz']:.0f} Hz, must be <= {d['off_thr']:.0f})")
             elif kind == "threat":
                 d = data; st = state; st["anim"] = dict(t0=time.time(), spike_t=d["spike_t"], spike_i=d["spike_i"], dur=3.0, fresh=True)
-                st["counts"] = run_counts(d["spike_i"]); st["readout_hz"] = ("turn", d["dna_L"])
+                st["counts"] = run_counts(d["spike_i"]); st["readout_hz"] = ("turn", d["dna_L"]); set_route("turn", d["spike_t"], d["spike_i"])
                 if not worker.iv: st["silenced"] = None
                 diff = d["dna_L"] - d["dna_R"]                          # steering neurons fire asymmetrically -> a turn
                 if abs(diff) >= d["on_thr"]:
@@ -971,6 +995,7 @@ while running:
                 st["anim"] = dict(t0=time.time(), spike_t=d["spike_t"], spike_i=d["spike_i"], dur=3.0, fresh=True,
                                   snap=f"{d['name']}_after_{d['stage']}")
                 st["silenced"] = d["silenced"]; st["silenced_for"] = d["name"]; st["counts"] = run_counts(d["spike_i"])
+                set_route(d["name"], d["spike_t"], d["spike_i"], d.get("h_spike_t"), d.get("h_spike_i"))
                 st["readout_hz"] = (d["name"], d["hz"])
                 st["verdict"] = None                                   # the old badge described the brain BEFORE this change
                 hz_, on_, off_ = d["hz"], d["on_thr"], d["off_thr"]
@@ -1114,7 +1139,8 @@ while running:
             now_ = time.time(); v.rotate_by(0.35 * (now_ - st["t_spin"]) if st["t_spin"] else 0.0); st["t_spin"] = now_   # ~20 deg/s
         if anim is not None:
             if anim.get("fresh"): v.reset(); anim["fresh"] = False
-            frac = min((time.time() - anim["t0"]) / anim["dur"], 1.0); v.advance(300.0 * frac, anim["spike_t"], anim["spike_i"])
+            frac = min((time.time() - anim["t0"]) / anim["dur"], 1.0); t_prev_ = v.last_t; v.advance(300.0 * frac, anim["spike_t"], anim["spike_i"])
+            st["_snd"] = (t_prev_, 300.0 * frac, anim["spike_t"], anim["spike_i"]); st["_t_now"] = 300.0 * frac
             if frac >= 1.0:
                 if anim.get("snap"): st["snap_pending"] = anim["snap"]
                 st["anim"] = None
@@ -1122,6 +1148,9 @@ while running:
         cur_name = {"looming": "escape", "bitter": "refuse_bitter", "approach": "retreat", "threat": "turn", "water": "drink"}.get(st["kind"], "eat")
         if st["try"] is not None: cur_name = st["try"]["name"]
         cur = worker.bhv[cur_name]
+        if st.get("_snd") is not None:                                  # the brain made audible: this frame's spikes
+            a_, b_, T_, I_ = st.pop("_snd"); m_ = (T_ > a_) & (T_ <= b_)
+            sound.frame(int(m_.sum()), int(np.isin(I_[m_], cur.readouts).sum()), 1.0 / 30)
         stim_label, readout_label = LABELS[cur_name]
         att = neurons_of(worker.attack["intervention"]) if worker.attack else []
         rep = neurons_of(worker.repair["intervention"]) if worker.repair else []
@@ -1153,6 +1182,10 @@ while running:
                        title="", subtitle="", score=[],
                        stim_on=stim_on_, blink=blink_); st["bsig"] = sig_; st["bimg_"] = bimg
 
+    r_ = st["route"]
+    if bimg is not None and st["show_route"] and r_ is not None and worker.brain is not None and r_["name"] == cur_name and st["try"] is None:
+        t_now_ = st.get("_t_now", 300.0) if st["anim"] is not None else 300.0
+        bimg = draw_route(bimg, worker.view, r_["edges"], r_["first"], r_["fired"], t_now_, show_breaks=(args.mode != "phase2"))
     if st.get("snap_pending") and bimg is not None:
         if args.snapshots:
             os.makedirs(args.snapshots, exist_ok=True)
@@ -1180,6 +1213,7 @@ while running:
                 xr = pill(xr, 13, txt, INK, (58, 30, 32), dot=RED if not worker.repair else BLUE)
         xr = pill(xr, 13, f"{worker.sex} fly  \u00b7  {worker.brain.N:,} neurons", DIM, (30, 34, 46))
         if st["try"] is not None: xr = pill(xr, 13, "YOU TRY IT", (14, 14, 18), ACCENT)
+        if st["present"]: xr = pill(xr, 13, "PRESENTER  (Y to stop)", (14, 14, 18), (255, 200, 90))
     draw_strip(cur_name if worker.brain is not None else None)
     # the fly
     card(FLY_CARD, "The fly", right="FlyGym body  \u00b7  MuJoCo physics", accent=ACCENT)
@@ -1189,6 +1223,10 @@ while running:
         t = big.render(st["verdict"], True, (12, 12, 16)); w_ = t.get_width() + 32; bx = FLY_C.right - w_ - 14
         rrect(screen, (0, 0, 0), (bx + 2, FLY_C.y + 16, w_, t.get_height() + 10), r=12)
         rrect(screen, st["verdict_col"], (bx, FLY_C.y + 12, w_, t.get_height() + 10), r=12); screen.blit(t, (bx + 16, FLY_C.y + 16))
+    if st["present"] and st["caption"]:                                  # presenter mode: big caption over the fly
+        lines_ = wrap(st["caption"], head, PW - 40); hh = 30 * len(lines_) + 18
+        band = pygame.Surface((PW, hh), pygame.SRCALPHA); band.fill((10, 12, 20, 205)); screen.blit(band, (FLY_C.x, FLY_C.bottom - hh))
+        for j_, l_ in enumerate(lines_): screen.blit(head.render(l_, True, (245, 245, 250)), (FLY_C.x + 20, FLY_C.bottom - hh + 10 + 30 * j_))
     card_edge(FLY_CARD)
     # the brain
     card(BRAIN_CARD, "Its brain", right=("drag to turn  \u00b7  wheel to zoom" if worker.brain is not None else ""), accent=(120, 200, 255))
