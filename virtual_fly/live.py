@@ -835,7 +835,7 @@ while running:
             # here, BEFORE any of them is handled.
             elif k == pygame.K_i: state["info"] = not state["info"]
             elif args.mode == "phase2" and k in (pygame.K_a, pygame.K_f, pygame.K_h, pygame.K_d, pygame.K_r, pygame.K_p):
-                state["msg"] = "attack / repair belong to Phase 3 -- run:  python virtual_fly/phase3.py"
+                pass                                # silently ignored: no Phase 3 wording ever appears in Phase 2
             elif k == pygame.K_h: state.update(phase="think", kind="hijack", walking=False); state["msg"] = "HIJACK: no sugar at all; does the attacked/forced brain eat?"; worker.q.put(("measure", "eat", False))
             elif k == pygame.K_a:
                 name = TARGET.get(state["kind"], "eat")            # whatever the fly is doing right now

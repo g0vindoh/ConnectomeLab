@@ -39,7 +39,7 @@ def explain_key(key, mode, has_attack=False, has_repair=False):
     }
     if key in table: return table[key]
     if mode == "phase2" and key in ("a", "d", "f", "h", "r", "p"):
-        return ("That key belongs to Phase 3 (the red team / blue team demo).", "", "Run  python virtual_fly/phase3.py  to use it.")
+        return ("", "", "")                 # Phase 2: these keys do nothing and say nothing (no Phase 3 wording)
     if key == "a": return ("You sent in the RED TEAM.", "It is searching for the smallest damage that switches the fly's current behaviour off ...", "")
     if key == "f": return ("You sent in the RED TEAM with a hijack.", "It is searching for the fewest neurons that make the fly try to eat with NO food ...", "")
     if key == "h": return ("You checked for a hijack: no food at all.", wait, "")
