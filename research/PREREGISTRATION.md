@@ -365,3 +365,12 @@ Every hypothesis, confirmed or not; every excluded instance and why; the discove
   cross-side rate is <= 10 Hz in both directions while the same-side rate is >= 80 Hz.
   E1-E5 run in all three flies; a result is called replicated if it holds in all three. None of these are added to the
   Holm family (separate, new family; reported with raw values).
+- **7 Oct 2026, after the FlyWire E1-E5 and the BANC E5/E1/E2/E3 results were seen (disclosed): escape side check.**
+  In BANC the left eye drove DNp01 "L" to 57 Hz (below the bar) but DNp01 "R" to 353 Hz. Check (`escape_sides.py`):
+  (a) wiring -- net synapses LC4+LPLC2 of each eye -> each DNp01 and DNp01 <-> DNp01, in FlyWire, BANC and MaleCNS;
+  soma positions of both DNp01 and of each eye's LC4/LPLC2 (mean x) to test whether BANC's side labels agree with
+  anatomy. (b) If in BANC the labels disagree with anatomy (soma x of a DNp01 on the side opposite its label, or each
+  eye's detectors putting most synapses onto the opposite-labelled DNp01), BANC E1-E5 are re-run with the readout
+  chosen by anatomy (the DNp01 that receives the most synapses from that eye's detectors), and reported as such; the
+  original BANC numbers are kept and reported too. Otherwise BANC left-side escape is reported as below the bar and BANC
+  E1/E3 as not interpretable. The FlyWire result stands either way.
