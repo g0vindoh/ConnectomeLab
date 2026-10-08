@@ -1,0 +1,46 @@
+[neurons draw 1] channels: [12, 12, 12, 12, 12, 12, 12, 12]
+   real    : 9,845 neurons respond, pool 500, 200 trials in 552s
+   rewired : 149 neurons respond, pool 53, 200 trials in 638s
+[neurons draw 2] channels: [12, 12, 12, 12, 12, 12, 12, 12]
+   real    : 9,813 neurons respond, pool 500, 200 trials in 528s
+   rewired : 157 neurons respond, pool 61, 200 trials in 526s
+[neurons draw 3] channels: [12, 12, 12, 12, 12, 12, 12, 12]
+   real    : 10,098 neurons respond, pool 500, 200 trials in 382s
+   rewired : 218 neurons respond, pool 122, 200 trials in 653s
+[types draw 1] channels: [np.str_('ORN_VM2'), np.str_('ORN_VM7v'), np.str_('JO-B1_c'), np.str_('SA_DMT_ADMN_11'), np.str_('ORN_DC3'), np.str_('ORN_DL2d'), np.str_('ORN_VA4'), np.str_('SA_DMT_DMetaN_6')]
+   real    : 9,861 neurons respond, pool 500, 200 trials in 414s
+   rewired : 472 neurons respond, pool 278, 200 trials in 766s
+[types draw 2] channels: [np.str_('ORN_D'), np.str_('JO-CA2'), np.str_('ORN_DP1l'), np.str_('ORN_VL2p'), np.str_('ENS2'), np.str_('SA_DMT_ADMN_11'), np.str_('LB1c'), np.str_('ORN_VM6m')]
+   real    : 9,888 neurons respond, pool 500, 200 trials in 420s
+   rewired : 788 neurons respond, pool 500, 200 trials in 807s
+[types draw 3] channels: [np.str_('JO-B4_b'), np.str_('ENS2'), np.str_('LB2a-b'), np.str_('ORN_VM3'), np.str_('ORN_VM6v'), np.str_('JO-B3'), np.str_('ORN_DC4'), np.str_('SA_DMT_ADMN_11')]
+   real    : 10,024 neurons respond, pool 500, 200 trials in 445s
+   rewired : 640 neurons respond, pool 462, 200 trials in 783s
+
+=== inputs: neurons   (balanced accuracy on UNSEEN input patterns, mean +- sd over 3 draws; chance 0.50)
+task                   raw bits    real 300ms K10    rewi 300ms K10    real 300ms K25    rewi 300ms K25    real 300ms K50    rewi 300ms K50   real 1000ms K10   rewi 1000ms K10   real 1000ms K25   rewi 1000ms K25   real 1000ms K50   rewi 1000ms K50
+IDENTITY (bit 0)     1.00+-0.00        0.76+-0.18        0.99+-0.00        0.79+-0.21        0.99+-0.01        0.80+-0.22        0.99+-0.01        0.81+-0.24        1.00+-0.00        0.83+-0.23        1.00+-0.00        0.83+-0.24        1.00+-0.00
+AND (bits 0,1)       1.00+-0.00        0.61+-0.02        0.87+-0.12        0.70+-0.08        0.87+-0.13        0.75+-0.06        0.95+-0.02        0.66+-0.07        0.90+-0.14        0.72+-0.15        0.91+-0.12        0.76+-0.18        0.99+-0.00
+XOR (bits 0,1)       0.47+-0.03        0.49+-0.01        0.47+-0.03        0.50+-0.02        0.45+-0.02        0.50+-0.02        0.45+-0.04        0.51+-0.02        0.51+-0.04        0.50+-0.01        0.47+-0.03        0.50+-0.02        0.50+-0.03
+PARITY (bits 0,1,2)  0.46+-0.01        0.50+-0.03        0.43+-0.05        0.50+-0.03        0.45+-0.09        0.51+-0.03        0.48+-0.05        0.50+-0.03        0.43+-0.05        0.50+-0.02        0.43+-0.04        0.50+-0.03        0.45+-0.05
+
+=== inputs: types   (balanced accuracy on UNSEEN input patterns, mean +- sd over 3 draws; chance 0.50)
+task                   raw bits    real 300ms K10    rewi 300ms K10    real 300ms K25    rewi 300ms K25    real 300ms K50    rewi 300ms K50   real 1000ms K10   rewi 1000ms K10   real 1000ms K25   rewi 1000ms K25   real 1000ms K50   rewi 1000ms K50
+IDENTITY (bit 0)     1.00+-0.00        0.91+-0.12        0.99+-0.00        0.91+-0.12        0.99+-0.01        0.92+-0.12        0.99+-0.01        0.97+-0.05        1.00+-0.00        0.97+-0.04        1.00+-0.00        0.97+-0.04        1.00+-0.00
+AND (bits 0,1)       1.00+-0.00        0.72+-0.21        0.76+-0.13        0.71+-0.21        0.90+-0.03        0.70+-0.22        0.89+-0.04        0.71+-0.21        0.96+-0.03        0.70+-0.21        0.95+-0.02        0.73+-0.20        0.97+-0.03
+XOR (bits 0,1)       0.51+-0.06        0.48+-0.04        0.50+-0.08        0.48+-0.00        0.51+-0.08        0.47+-0.02        0.51+-0.07        0.47+-0.02        0.53+-0.07        0.47+-0.03        0.53+-0.04        0.44+-0.02        0.54+-0.04
+PARITY (bits 0,1,2)  0.48+-0.08        0.46+-0.08        0.44+-0.06        0.47+-0.07        0.45+-0.02        0.45+-0.08        0.42+-0.04        0.46+-0.08        0.43+-0.10        0.47+-0.05        0.46+-0.06        0.47+-0.05        0.44+-0.06
+  neurons  draw 1 real    : 9,845 neurons respond
+  neurons  draw 1 rewired : 149 neurons respond
+  neurons  draw 2 real    : 9,813 neurons respond
+  neurons  draw 2 rewired : 157 neurons respond
+  neurons  draw 3 real    : 10,098 neurons respond
+  neurons  draw 3 rewired : 218 neurons respond
+  types    draw 1 real    : 9,861 neurons respond
+  types    draw 1 rewired : 472 neurons respond
+  types    draw 2 real    : 9,888 neurons respond
+  types    draw 2 rewired : 788 neurons respond
+  types    draw 3 real    : 10,024 neurons respond
+  types    draw 3 rewired : 640 neurons respond
+
+total 7197s; saved atlas/female/ml/reservoir_fair.json

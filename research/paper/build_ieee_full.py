@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out"); os.makedirs(OUT, exist_ok=True)
 
 P = Paper(os.path.join(HERE, "ieee_figs"),
-          banner="NeuroRedTeam research paper — FULL VERSION (all results) — Draft v1, 3 Oct 2026 — for team and mentor review",
+          banner="NeuroRedTeam research paper — FULL VERSION (all results) — Draft v2, 8 Oct 2026 — for team and mentor review",
           banner_rgb=(0x1F, 0x3A, 0x68))
 P.page_numbers()
 
@@ -52,7 +52,7 @@ P.p("*Abstract*—Whole-brain connectomes make it possible to simulate the entir
     "against random attacks and under parameter changes. A wiring-based analysis of descending neurons did not recover "
     "published optogenetic phenotypes above chance, but showed that male and female nerve cords route the same "
     "descending neurons to the same motor pools (ρ = 0.55 vs 0.01). We release 44 conserved weak-spot cell types "
-    "and 113 descending-neuron motor predictions as testable hypotheses.", size=9, bold=True, indent=False, after=4)
+    "and 113 descending-neuron motor predictions as testable hypotheses. The main findings replicated on the mirror half of each brain, and the model's escape circuit reproduced published experiments.", size=9, bold=True, indent=False, after=4)
 P.p("*Index Terms*—connectome, *Drosophila*, red teaming, spiking neural network, robustness, adversarial "
     "testing, pre-registration, descending neurons.", size=9, bold=True, indent=False, after=6)
 
@@ -340,6 +340,46 @@ P.table("Table II. Weak-spot cell types found in all three connectomes", [
     ["LPC2 → DNp31", "IB008", "activate", "inhib."],
 ], [1.35, 0.7, 0.65, 0.55])
 
+P.h2("K. Mirror replication")
+# results/mirror/, mirror_analysis.py
+P.p("The whole pipeline was repeated on the opposite side of each brain (right-side inputs, mirrored outputs; 103 "
+    "fly-runs could be built, 78 passed the reliability test). Repairs were again larger than attacks (36 vs 9 non-tied "
+    "runs, p = 3 × 10^{−5}); strong drivers again predicted attack cost (ρ = 0.72, p = 10^{−4}) while the graph cut did "
+    "not (ρ = 0.09); and the cell types used on the two sides of the same fly overlapped far above chance (Jaccard 0.57 "
+    "vs 0.0008; 40 of 45 pathway pairs).")
+P.h2("L. Baselines, minimality and repaired network state")
+# results/baseline, results/minimal, results/h4_states, results/h4_degen, results/state_repair
+P.p("Against a wiring-only baseline that picks the same number of neurons from synapse counts alone (B1), the red team "
+    "found the smaller attack in 15 runs and the baseline in 6 (66 ties; sign test p = 0.039, Holm-corrected p = 0.16, "
+    "so not significant after correction). An exhaustive search over single neurons and same-move pairs (B2) found no "
+    "smaller attack than the greedy one in any of 17 runs, so the greedy attacks are near-minimal. Repairs were "
+    "degenerate: in 47 of 56 runs at least one further, disjoint repair also worked (H4a confirmed). The repaired "
+    "network's internal state differed from the healthy state in 39 of 56 runs (70%), short of the pre-registered 75% "
+    "(H4b not confirmed), and a small extra repair aimed at the most suppressed neurons restored the state in only 4 of "
+    "39 runs (H6 not confirmed): repairs restore the output, mostly not the whole network state.")
+P.h2("M. Testability and novelty of the predictions")
+# results/predictions/driver_lines.json, literature_novelty.json
+P.p("Published split-GAL4 driver lines [21] exist for 7 of the 44 conserved weak-spot cell types and for 21 of the 113 "
+    "descending-neuron predictions, so these can be tested directly. Of 40 weak-spot cell-type names searchable in the "
+    "literature, 31 had no full-text hit together with *Drosophila* in Europe PMC (query 3 Oct 2026). The DN V2 test was "
+    "re-run with the pre-registered 10,000 permutations (p = 10^{−4}).")
+P.h2("N. The escape circuit reproduces published experiments")
+# results/escape_circuit/{FlyWire,BANC,male,sides}.json
+P.p("Pre-registered experiments on the looming-escape circuit (LC4 and LPLC2 → giant fibre DNp01) [13], [14]: the "
+    "giant-fibre response grew monotonically with the fraction of looming detectors driven (FlyWire: threshold at 30%, "
+    "ρ = 1.00; male: ρ = 1.00, but 10% already exceeded the bar, so EH1 was confirmed only in FlyWire); LC4 and LPLC2 "
+    "each drove DNp01 less than both together (FlyWire 131 and 175 vs 233 Hz; male 347 and 328 vs 385 Hz), as in real "
+    "flies; and silencing any single active input never stopped escape (0/21 FlyWire, 0/34 male), nor did driving any "
+    "single inhibitory input (0/89, 0/134). Contrary to our prediction (EH5), one eye's looming also drove the other "
+    "side's giant fibre (FlyWire 162 Hz, male 111–186 Hz). The wiring showed no direct synapse between the two giant "
+    "fibres and no detector projecting to the opposite one; the crossover runs through interneurons shared by both "
+    "giant fibres—DNp70, PVLP062 and DNpe042—in all three connectomes, a testable prediction. In BANC the left "
+    "giant fibre reached only 57 Hz (side labels verified against the wiring), so BANC E1, E3 and E4 are not "
+    "interpretable.")
+WF("fig9_escape.png", "Fig. 9.", "Escape circuit (FlyWire, male). (A) Giant-fibre rate vs fraction of looming detectors "
+   "driven; dashed line, 80 Hz bar. (B) LC4 alone, LPLC2 alone and both. (C) Drop in giant-fibre rate when each active "
+   "input is silenced, ranked.", width=6.2)
+
 P.table("Table III. Summary of pre-registered tests", [
     ["Test", "Result", "Outcome"],
     ["H1 (R1 and R2 ≥ 0.6)", "R1 ρ 0.78; R2 ρ 0.23", "not confirmed"],
@@ -352,7 +392,15 @@ P.table("Table III. Summary of pre-registered tests", [
     ["Control B (ρ ≥ 0.7)", "ρ 0.97–1.00", "holds"],
     ["Control C (median ≤ 10%)", "median 0%", "holds"],
     ["DN V1 (p < 0.05)", "p = 0.19 / 0.16", "not confirmed"],
-    ["DN V2 (p < 0.05)", "ρ 0.55 vs 0.01", "confirmed"],
+    ["DN V2 (p < 0.05)", "ρ 0.55 vs 0.01, p = 10^{−4}", "confirmed"],
+    ["Mirror RH3 / RH1 / RH5", "36 vs 9; ρ 0.72; J 0.57", "confirmed"],
+    ["B1 baseline (Holm)", "15 vs 6, p = 0.16", "not significant"],
+    ["B2 minimality (≤ 25%)", "0/17 smaller", "confirmed"],
+    ["H4a degeneracy", "47/56", "confirmed"],
+    ["H4b non-restoration (≥ 75%)", "39/56 (70%)", "not confirmed"],
+    ["H6 state repair (≥ 50%)", "4/39", "not confirmed"],
+    ["Escape EH1 / EH2 / EH3", "FlyWire ✓✓✓; male –✓✓", "mostly confirmed"],
+    ["Escape EH5 (sides separate)", "crossover in 3/3 flies", "not confirmed"],
 ], [1.3, 1.3, 0.75])
 
 # ---------------------------------------------------------------- V. Discussion
@@ -438,6 +486,6 @@ P.references([
 ])
 
 P.two_columns()  # final continuous break: Word balances the last page
-path = os.path.join(OUT, "NeuroRedTeam_IEEE_FULL_AllResults.docx")
+path = os.path.join(OUT, "NeuroRedTeam_IEEE_FULL_AllResults_v2.docx")
 P.save(path)
 print("saved", path)
