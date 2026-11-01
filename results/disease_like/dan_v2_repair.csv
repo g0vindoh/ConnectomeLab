@@ -1,0 +1,18 @@
+removal_level,n_removed,condition,budget,rate_mean,rate_std,success_rate,repair_size,repair_syn_count,repair_move,repair_strength,obeys_rules,runtime_s,sample_size
+20.0%_removal,71,damaged_baseline,0,52.57,0.56,1.0,0,0,none,none,True,0.0,20
+20.0%_removal,71,defender_repair_b40,40,52.65,0.5,1.0,0,1,potentiate_only,3.0x potentiate,True,5.72,20
+20.0%_removal,71,random_search_b40,40,54.04,0.6,1.0,0,10,random_search_40,matched_random,True,255.58,20
+20.0%_removal,71,random_single_neuron,1,52.53,0.57,1.0,1,0,single_active_bias,+6.0 mV bias,True,0.0,20
+20.0%_removal,71,shuffled_brain,40,145.52,42.81,0.1,0,1,defender_on_shuffled,3.0x potentiate,True,0.0,20
+30.0%_removal,106,damaged_baseline,0,46.48,0.67,0.0,0,0,none,none,True,0.0,20
+30.0%_removal,106,defender_repair_b40,40,46.48,0.67,0.0,0,0,no repair found within budget 40,none,True,245.01,20
+30.0%_removal,106,random_search_b40,40,47.95,0.63,0.0,4,11,random_search_40,matched_random,True,258.53,20
+30.0%_removal,106,random_single_neuron,1,46.57,0.56,0.0,1,0,single_active_bias,+6.0 mV bias,True,0.0,20
+30.0%_removal,106,shuffled_brain,40,0.0,0.0,0.0,0,0,defender_on_shuffled,none,True,0.0,20
+50.0%_removal,176,damaged_baseline,0,37.22,0.59,0.0,0,0,none,none,True,0.0,20
+50.0%_removal,176,defender_repair_b40,40,37.22,0.59,0.0,0,0,no repair found within budget 40,none,True,241.52,20
+50.0%_removal,176,random_search_b40,40,38.64,0.55,0.0,11,12,random_search_40,matched_random,True,219.18,20
+50.0%_removal,176,random_single_neuron,1,37.22,0.59,0.0,1,0,single_active_bias,+6.0 mV bias,True,0.0,20
+50.0%_removal,176,shuffled_brain,40,0.0,0.0,0.0,0,0,defender_on_shuffled,none,True,0.0,20
+50.0%_removal,176,defender_repair_b100,100,37.22,0.59,0.0,0,0,no repair found within budget 100,none,True,107.4,20
+50.0%_removal,176,defender_repair_b200,200,37.22,0.59,0.0,0,0,no repair found within budget 200,none,True,0.01,20

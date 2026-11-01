@@ -1,0 +1,11 @@
+behaviour,perturbation,scale,hz_mean,hz_std,active_mean,passes,repeats
+eat,inhibition_scale,1.0,92.0,8.06,364.6,5,5
+eat,inhibition_scale,0.75,160.0,8.16,433.4,5,5
+eat,inhibition_scale,0.5,242.0,3.4,599.6,5,5
+eat,inhibition_scale,0.25,304.0,2.49,5216.6,5,5
+eat,inhibition_scale,0.0,353.33,3.65,6157.4,5,5
+escape,inhibition_scale,1.0,234.0,1.33,825.0,5,5
+escape,inhibition_scale,0.75,258.0,3.4,1521.8,5,5
+escape,inhibition_scale,0.5,282.0,1.63,3248.2,5,5
+escape,inhibition_scale,0.25,332.0,1.63,16398.2,5,5
+escape,inhibition_scale,0.0,363.33,0.0,26674.2,5,5

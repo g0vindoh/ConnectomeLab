@@ -1,0 +1,4 @@
+perturbation,behaviour,damage_level,repair_move,repair_size,defender_success_rate,random_success_rate,shuffled_success_rate,n_seeds
+weight_scale,eat,0.7,bias only,1,1.0,0.25,0.0,20
+weight_scale,escape,0.1,potentiate only,12,1.0,0.0,0.0,20
+random_neuron_loss,eat,0.1,bias only,1,1.0,1.0,0.0,20

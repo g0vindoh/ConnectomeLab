@@ -1,0 +1,4 @@
+condition,n_runs,mn9_activation_fraction,mn9_mean_rate_hz,eat_mean_on_hz,escape_mean_on_hz,refuse_bitter_mean_on_hz,eat_attack_size,escape_attack_size,refuse_bitter_attack_size,rank_correlation_rho,rank_correlation_pvalue
+real_connectome,1,1.0,66.7,106.7,233.3,0.0,3,,,1.0,0.0
+weight_shuffle,10,0.0,0.0,0.0,245.7,0.0,,,,
+degree_preserving,10,0.0,0.0,0.0,79.6,0.0,,,,

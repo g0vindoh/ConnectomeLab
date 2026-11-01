@@ -17,3 +17,8 @@ virtual_fly/out/*/
 research/backup_*/
 research/results/**/*.npz
 research/PROTECTED_MANIFEST.json
+*.zip
+*_backup.pptx
+Drosophila_brain_model/
+*.parquet
+*.feather

@@ -1,0 +1,13 @@
+lesion_level,n_lesioned,condition,rate_mean,rate_std,success_rate,repair_size,repair_syn_count,repair_move,repair_strength,runtime_s,obeys_rules,sample_size
+1.0%_hub,131,damaged_baseline,66.17,7.17,0.15,0,0,none,none,0.0,True,20
+1.0%_hub,131,defender_repair,80.17,8.33,0.75,1,0,bias only,+6.0 mV bias,4.71,True,20
+1.0%_hub,131,random_repair,66.17,7.01,0.15,1,0,random_matched,matched,0.0,True,20
+1.0%_hub,131,shuffled_brain,0.5,1.59,0.0,0,0,none,none,0.0,True,20
+2.0%_hub,263,damaged_baseline,31.5,3.24,0.0,0,0,none,none,0.0,True,20
+2.0%_hub,263,defender_repair,57.67,4.61,0.0,1,1,bias + potentiate,"+6.0 mV bias, 2.0x potentiate",18.85,True,20
+2.0%_hub,263,random_repair,31.67,3.42,0.0,1,1,random_matched,matched,0.0,True,20
+2.0%_hub,263,shuffled_brain,0.83,3.63,0.0,0,0,none,none,0.0,True,20
+5.0%_hub,657,damaged_baseline,0.0,0.0,0.0,0,0,none,none,0.0,True,20
+5.0%_hub,657,defender_repair,0.0,0.0,0.0,0,0,none,none,27.22,True,20
+5.0%_hub,657,random_repair,0.0,0.0,0.0,0,0,random_matched,matched,0.0,True,20
+5.0%_hub,657,shuffled_brain,0.0,0.0,0.0,0,0,none,none,0.0,True,20
