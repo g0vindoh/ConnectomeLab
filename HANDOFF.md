@@ -116,20 +116,39 @@ How the digital connectome controls the physical 3D fly body:
 
 ## 6. Neuro-Red Teaming & Plasticity Repair (`neuroredteam/`)
 
+> 📖 **Full Technical Deep-Dive**: For complete mathematical derivations, graph reach algorithms, and exact code mappings to `neuroredteam/agents.py`, see [RED_TEAM_AND_BLUE_TEAM_EXPLAINED.md](file:///c:/Users/hp/Desktop/ConnectomeLab/RED_TEAM_AND_BLUE_TEAM_EXPLAINED.md).
+
 Treats the biological connectome as a system under security analysis:
 * **Attacker Goals**:
   * `block`: Silence normal behavior under valid stimulus (MN9 $\le 10\text{ Hz}$).
   * `force`: Trigger motor behavior without sensory stimulus (MN9 $\ge 40\text{ Hz}$).
   * `corrupt`: Force feeding in response to a toxic bitter stimulus.
-* **Attacker Moves**:
-  * `lesion`: Silence targeted neurons (cuts all outgoing synapses).
-  * `weaken`: Scale down synaptic weights.
-  * `inject`: Drive false Poisson sensory spikes.
-  * `inject_inhibitors`: Drive MN9's own upstream GABAergic inputs (achieves complete block with **only 2 neurons** without any physical cuts).
-* **Defender Moves**:
-  * `bias`: Raise resting membrane potential of remaining active drivers ($+6\text{ mV}$).
-  * `potentiate`: Scale up synaptic weights along parallel intact pathways (biological plasticity).
-  * **Result**: Restores **52 ± 9%** of feeding activity using a minimal 3-neuron repair set.
+
+### 6.1 How the Red Team (Attacker) Knows What to Cut
+1. **Forbidden Targets**: May **never** touch the motor neuron or sensory inputs directly (`RULES["forbidden_targets"] = "motor_and_readout"`).
+2. **Transmission Influence Ranking**: Traces active neurons during healthy stimulation and computes:
+   $$\text{Transmission Score}[i] = \text{Firing Rate}[i] \times \text{Synaptic Weight onto MN9}[i]$$
+   Sorts active candidates in descending order of transmission current.
+3. **Greedy Accumulation & Minimization Pruning**:
+   * Tests single cuts. If insufficient, greedily accumulates the strongest upstream drivers (2-neuron, 3-neuron lesions) until MN9 drops $\le 10\text{ Hz}$.
+   * Runs a mathematical minimization pass, removing each neuron from the lesion set one by one to discard non-essential cuts, guaranteeing a **strictly minimal attack set**.
+4. **Inhibitor Injection**: Identifies upstream GABAergic interneurons and drives them at 150 Hz, clamping downstream motor targets into deep hyperpolarization without cutting physical wires (achieves complete block with **only 2 neurons**).
+
+### 6.2 On What Basis Does the Blue Team (Defender++) Repair?
+1. **Strict Biological Constraints**: Dead neurons **stay dead** (damage is permanent); the motor neuron itself cannot be directly touched; budget is capped at $\le 12$ neurons and $\le 12$ synapses.
+2. **Candidate Selection Basis**:
+   * **For Hypo-Active Failure (Case A & B)**: Identifies surviving active drivers and ranks them using **2-step indirect topological graph influence**:
+     $$\text{Influence}[i] = W_{i, \text{MN9}} + 0.5 \sum_k W_{i, k} \cdot W_{k, \text{MN9}}$$
+     This uncovers detour pathways routing excitation around the lesion core.
+     Applies biophysical **bias** (+6.0 mV resting potential depolarization) and **synaptic potentiation** (up to $3.0\times$).
+   * **For Hyper-Active Disinhibition (Case C Dopamine Loss)**: In dopamine loss, mushroom body output neurons fire at 180% of normal because inhibitory interneurons were lost. Defender++ applies **synaptic depression ($0.33\times$)** to runaway excitatory inputs, safely restoring firing to **97.9% of normal (58.3 Hz vs 59.6 Hz)**.
+3. **The Overshoot Rejection Ceiling**: If any candidate repair causes firing to exceed $1.3 \times \text{Healthy Baseline}$, it is **immediately rejected (score = -1e9)** to prevent simulated epileptic seizures / excitotoxicity.
+
+### 6.3 30-Second Defense Script for Evaluators
+> *"Professor, the Red Team and Blue Team operate under strict, biologically realistic rules:
+> * **Red Team (How we cut)**: The Attacker cannot touch the motor neuron directly. It traces active transmission, ranks upstream neurons by `(rate × synaptic weight)`, and uses greedy search to find the minimal 1- or 2-neuron transmission bottleneck that shuts down feeding.
+> * **Blue Team (How we repair)**: Dead neurons stay dead. The Defender inspects surviving, intact neurons and ranks them by 2-step topological influence. If the circuit is under-active (Case A), it applies homeostatic bias (+6 mV) and synaptic potentiation (3x) to surviving drivers to revive feeding. If the circuit is hyper-active due to disinhibition (Case C), it applies synaptic depression (0.33x) to runaway excitatory inputs to restore firing to 97.9% of normal. Crucially, any intervention that exceeds 130% of normal is automatically rejected to prevent seizure-like overshoots.
+> When we scramble the wiring, both attack and repair drop to 0.0 Hz, proving every decision operates strictly on real biological topology."*
 
 ---
 
