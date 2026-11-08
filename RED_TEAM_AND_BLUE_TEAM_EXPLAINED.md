@@ -165,3 +165,4 @@ $$\text{If } \text{Firing Rate} > 1.3 \times \text{Healthy Baseline} \implies \t
 > * **Blue Team (How we repair)**: *Dead neurons stay dead. The Defender inspects surviving, intact neurons and ranks them by 2-step topological influence. If the circuit is under-active (Case A), it applies homeostatic bias (+6 mV) and synaptic potentiation (3x) to surviving drivers to revive feeding. If the circuit is hyper-active due to disinhibition (Case C), it applies synaptic depression (0.33x) to runaway excitatory inputs to restore firing to 97.9% of normal. Crucially, any intervention that exceeds 130% of normal is automatically rejected to prevent seizure-like overshoots.*
 > 
 > *When we scramble the wiring, both attack and repair drop to 0.0 Hz, proving every decision operates strictly on real biological topology."*
+

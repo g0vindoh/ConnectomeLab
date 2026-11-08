@@ -285,6 +285,8 @@ All experiments were evaluated across **10 independent evaluation seeds** (seeds
 
 * **Why Dopamine Loss Increases Firing (Disinhibition)**: Dopamine neurons project to local inhibitory interneurons (like the giant GABAergic APL neuron). Losing dopamine removes the inhibitory brake, causing downstream mushroom body output neurons to fire faster (160%–181%). At 50% loss, general loss of excitation pulls firing back to 135%. Applying synaptic depression on excitatory drivers rescues the circuit to **97.9% of normal**.
 
+> 🩺 **Clinical Validation & Interview Guide**: See [DOCTOR_INTERVIEW_GUIDE.md](file:///c:/Users/hp/Desktop/ConnectomeLab/DOCTOR_INTERVIEW_GUIDE.md) for 8 doctor interview questions, clinician responses, and medical mappings linking ConnectomeLab to stroke rehabilitation, Parkinsonian disinhibition, Deep Brain Stimulation, and excitotoxicity safety.
+
 ---
 
 ## 10. Honest Scientific Boundaries: What We Claim vs. What We Do Not
