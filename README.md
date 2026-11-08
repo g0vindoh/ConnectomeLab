@@ -258,6 +258,8 @@ Proves analog rate-coding across sensory stimulus levels:
 
 ## 🌍 Real-World Applications
 
+> 🩺 **Clinical Validation & Interview Guide**: See [DOCTOR_INTERVIEW_GUIDE.md](file:///c:/Users/hp/Desktop/ConnectomeLab/DOCTOR_INTERVIEW_GUIDE.md) for complete questions, simplified plain-English answers, everyday analogies, and clinical mappings for interviewing a medical doctor or neurologist.
+
 Why does simulating a fruit fly matter to science and engineering?
 
 1. **Virtual Drug Screening (Replacing Animal Testing)**:

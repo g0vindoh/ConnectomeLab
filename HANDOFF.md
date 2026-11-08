@@ -167,6 +167,9 @@ When presenting to evaluators who reject jargon or overly complex AI hype:
 | *"Did you train a neural network?"* | Evaluator thinks it's a standard PyTorch project. | **"No ma'am. There is zero training.** This is the literal physical wiring of an animal scanned under an electron microscope. The behavior emerges naturally from biology." |
 | *"What did you build if the map is open-source?"* | Evaluator thinks you just downloaded someone's script. | **"The original authors took 30 minutes to simulate one bite.** We built the matrix simulation engine that made it run in **0.7 seconds** (300× faster), connected it to a 3D body, and built a system to break and repair damaged circuits." |
 | *"How do you know it's not a hardcoded animation?"* | Evaluator suspects a fake simulation. | **"We run the scrambled brain test.** When we randomize the connections while keeping the exact same weight distribution and chemistry, MN9 drops to **0.0 Hz**. The mouth stays retracted and the fly starves." |
+| *"How does this help medicine? A fly is not a human!"* | Evaluator doubts translational clinical relevance. | **"Flies share 75% of human disease genes and identical biophysics.** In adult stroke, dead cells never regrow; recovery relies on unmasking detour pathways (vicariation), exactly as our 2-step graph search finds. See [DOCTOR_INTERVIEW_GUIDE.md](file:///c:/Users/hp/Desktop/ConnectomeLab/DOCTOR_INTERVIEW_GUIDE.md)." |
+
+> 🩺 **Clinical Expert Validation Guide**: For full medical interview questions, simplified answers, everyday analogies, and clinical mappings (stroke vicariation, Parkinsonian disinhibition, DBS targets, and excitotoxicity safety), see [DOCTOR_INTERVIEW_GUIDE.md](file:///c:/Users/hp/Desktop/ConnectomeLab/DOCTOR_INTERVIEW_GUIDE.md).
 
 ---
 
