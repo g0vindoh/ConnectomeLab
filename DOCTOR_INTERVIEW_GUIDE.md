@@ -136,7 +136,47 @@ Below are **8 structured questions**, complete with the rationale your evaluator
 
 ---
 
-## 3. How to Conduct the Interview (Step-by-Step Practical Guide)
+## 3. Simplified Plain-English Cheat Sheet (Fast Memorization & Easy Speaking)
+
+If you feel anxious or stumble over medical words, use these **everyday analogies**. They convey the exact same scientific truth in simple, bulletproof terms that anyone can understand:
+
+```
+┌─────────────────────────────────┬───────────────────────────────┬──────────────────────────────────┐
+│ Clinical Topic                  │ Simple Everyday Analogy       │ 1-Sentence Punchline for Defense │
+├─────────────────────────────────┼───────────────────────────────┼──────────────────────────────────┤
+│ 1. Fruit Fly vs. Human          │ Small engine vs. big engine:  │ "Flies share 75% of human        │
+│    (Translational Value)        │ both run on the same spark    │ disease genes and identical brain│
+│                                 │ plugs and gasoline.           │ chemistry; it is our testbed."   │
+├─────────────────────────────────┼───────────────────────────────┼──────────────────────────────────┤
+│ 2. Stroke & Detour Rewiring     │ Blocked highway bridge: cars  │ "Dead neurons never regrow; real │
+│    (Case A & B Vicariation)     │ take side streets and service │ recovery relies on detours, which│
+│                                 │ roads to bypass the crash.    │ our 2-step graph search finds."  │
+├─────────────────────────────────┼───────────────────────────────┼──────────────────────────────────┤
+│ 3. Homeostatic Plasticity       │ Automatic room thermostat:    │ "When cells lose input, they turn│
+│    (Turrigiano 2008)            │ if it gets too cold, it cranks│ up their own volume and voltage  │
+│                                 │ up its own heat to stay warm. │ to stay alive and functional."   │
+├─────────────────────────────────┼───────────────────────────────┼──────────────────────────────────┤
+│ 4. Dopamine Disinhibition       │ Cutting the brake line on a   │ "Losing dopamine cuts the brakes,│
+│    (Case C Parkinsonian Tremor) │ car: the car rolls downhill at│ causing 180% shaking, which our  │
+│                                 │ 180% speed out of control.    │ synaptic depression cools down." │
+├─────────────────────────────────┼───────────────────────────────┼──────────────────────────────────┤
+│ 5. Deep Brain Stimulation (DBS) │ Flipping a single circuit     │ "Just like DBS places a tiny wire│
+│    (12-Neuron Budget)           │ breaker instead of rewiring   │ on a few cells, our 12-neuron    │
+│                                 │ the entire house.             │ budget finds the minimal switch."│
+├─────────────────────────────────┼───────────────────────────────┼──────────────────────────────────┤
+│ 6. Overshoot Ceiling (< 1.3x)   │ Preventing a blown fuse:      │ "Over-stimulating injured brain  │
+│    (Excitotoxicity & Seizures)  │ pushing too much voltage      │ cells causes epileptic seizures, │
+│                                 │ sparks an electrical fire.    │ so our 1.3x limit is safety."    │
+├─────────────────────────────────┼───────────────────────────────┼──────────────────────────────────┤
+│ 7. 0.78-Second Simulation Speed │ Computer crash-test simulator:│ "90% of brain drugs fail; our 0.7│
+│    (Preclinical In-Silico Test) │ test 1,000 car designs on PC  │ second speed lets us test 1,000  │
+│                                 │ before building real cars.    │ ideas before touching animals."  │
+└─────────────────────────────────┴───────────────────────────────┴──────────────────────────────────┘
+```
+
+---
+
+## 4. How to Conduct the Interview (Step-by-Step Practical Guide)
 
 ### Step 1: Who to Contact
 Reach out to any of the following professionals in your university, hospital, or local network:
@@ -183,3 +223,4 @@ Create an **Appendix Slide** or insert a callout card in your presentation deck 
   2. **Disinhibition Mechanics**: Validated that dopaminergic loss naturally induces hyperactive circuit disinhibition (as seen in Parkinsonian tremor), justifying our synaptic depression repair ($0.33\times$).
   3. **Excitotoxicity Guardrail**: Commended our $1.3\times$ overshoot ceiling as an essential clinical safety metric against post-injury seizures.
   4. **Preclinical Value**: Identified ConnectomeLab's 0.7s simulation engine as an in-silico screening tool for future Deep Brain Stimulation (DBS) and drug target discovery.
+
