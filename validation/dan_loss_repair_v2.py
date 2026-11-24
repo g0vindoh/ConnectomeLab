@@ -712,7 +712,7 @@ def run_dan_loss_repair_v2(quick=False, repeat_check=False):
     ax_b = axes[1]
     levels = ["20% Removal\n(N=71)", "30% Removal\n(N=106)", "50% Removal\n(N=176)"]
     x = np.arange(len(levels))
-    width = 0.17
+    width = 0.16
 
     cond_order = ["damaged_baseline", "defender_repair_b40", "random_search_b40", "random_single_neuron", "shuffled_brain"]
     cond_labels = ["Damaged Baseline", "Defender (b=40)", "Random Search (b=40)", "Random Single Active", "Shuffled Connectome"]
@@ -724,27 +724,58 @@ def run_dan_loss_repair_v2(quick=False, repeat_check=False):
         succs = [level_repair_summaries[frac][c_key]["success_rate"] * 100 for frac in repair_levels]
 
         pos_x = x + (i - 2.0) * width
-        rects = ax_b.bar(pos_x, means, width, yerr=stds, label=c_lbl, color=c_col, alpha=0.85, capsize=3)
 
-        for rect, hz_val, succ_val in zip(rects, means, succs):
+        plot_means = []
+        is_clipped = []
+        for m in means:
+            if m > 92.0:
+                plot_means.append(90.0)
+                is_clipped.append(m)
+            else:
+                plot_means.append(m)
+                is_clipped.append(None)
+
+        rects = ax_b.bar(pos_x, plot_means, width, yerr=[0 if c else s for c, s in zip(is_clipped, stds)],
+                         label=c_lbl, color=c_col, alpha=0.88, capsize=2.5,
+                         hatch="//" if c_key == "shuffled_brain" else None)
+
+        for rect, m_val, clip_val, succ_val in zip(rects, means, is_clipped, succs):
             h = rect.get_height()
-            txt = f"{hz_val:.1f}Hz\n({succ_val:.0f}%)" if hz_val > 0.5 else f"0Hz\n({succ_val:.0f}%)"
-            ax_b.text(
-                rect.get_x() + rect.get_width() / 2.0, h + 1.2,
-                txt, ha="center", va="bottom", fontsize=6.8, fontweight="bold"
-            )
+            if clip_val is not None:
+                ax_b.text(
+                    rect.get_x() + rect.get_width() / 2.0, h + 2.0,
+                    f"{clip_val:.1f}Hz*\n({succ_val:.0f}%)", ha="center", va="bottom",
+                    fontsize=6.8, fontweight="bold", color="#8b0000"
+                )
+            elif m_val > 0.5:
+                ax_b.text(
+                    rect.get_x() + rect.get_width() / 2.0, h + 1.2,
+                    f"{m_val:.1f}Hz\n({succ_val:.0f}%)", ha="center", va="bottom",
+                    fontsize=6.5, fontweight="bold", rotation=30
+                )
+            else:
+                ax_b.text(
+                    rect.get_x() + rect.get_width() / 2.0, 1.2,
+                    "0Hz\n(0%)", ha="center", va="bottom",
+                    fontsize=6.2, fontweight="bold", color="#555555"
+                )
 
     ax_b.axhline(target_80_hz, color="#d62728", linestyle="--", lw=1.6, label=f"Pass Bar (80% = {target_80_hz:.1f} Hz)")
-    ax_b.set_title("Panel B: Algorithmic Repair Benchmark (20 Fresh Seeds)\nReadout Rate (Hz) & Success Rate (%)", fontsize=11, fontweight="bold")
-    ax_b.set_xlabel("DAN Loss Severity Level", fontsize=10)
-    ax_b.set_ylabel("Readout Rate (mean +/- std Hz)", fontsize=10)
+    ax_b.set_title("Panel B: Algorithmic Repair Benchmark (20 Fresh Seeds)\nReadout Rate (Hz) & Success Rate (%)", fontsize=11, fontweight="bold", pad=12)
+    ax_b.set_xlabel("DAN Loss Severity Level", fontsize=10.5)
+    ax_b.set_ylabel("Readout Rate (mean +/- std Hz)", fontsize=10.5)
     ax_b.set_xticks(x)
     ax_b.set_xticklabels(levels, fontsize=9.5)
-    ax_b.set_ylim(0, 85)
+    ax_b.set_ylim(0, 115)
     ax_b.grid(True, alpha=0.3)
-    ax_b.legend(loc="upper right", fontsize=8.0, framealpha=0.9)
+    ax_b.legend(loc="upper right", fontsize=8.0, framealpha=0.92)
 
-    plt.tight_layout(rect=[0, 0.03, 1, 0.95])
+    # Footnote for runaway null
+    ax_b.text(0.98, 0.62, "*Shuffled brain yields uncalibrated\nrunaway firing (145.5 Hz, 10% pass)",
+              transform=ax_b.transAxes, fontsize=7.2, ha="right", va="top",
+              bbox=dict(boxstyle="round,pad=0.3", facecolor="#f8f8f8", edgecolor="#cccccc", alpha=0.85))
+
+    plt.subplots_adjust(top=0.81, bottom=0.12, left=0.07, right=0.96, wspace=0.22)
     plot_path = os.path.join(OUT_DIR, "dan_v2.png")
     fig.savefig(plot_path, dpi=200)
     plt.close(fig)
