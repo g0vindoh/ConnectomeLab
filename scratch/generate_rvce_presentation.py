@@ -63,7 +63,7 @@ def body_ph(slide):
 
 def title_box(slide):
     for sh in slide.shapes:
-        if sh.has_text_frame and not sh.is_placeholder and sh.top < Inches(1.3):
+        if sh.has_text_frame and not sh.is_placeholder and sh.top < Inches(1.3) and sh.text_frame.text.strip():
             return sh
     raise KeyError("No title box")
 
