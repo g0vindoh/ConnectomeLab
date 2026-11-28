@@ -48,6 +48,11 @@ from brain import Brain
 from behaviours import Behaviour
 from brainview import BrainView
 from shuffle_test import shuffle_weights
+from preclinical_safety_screen import (
+    prepare_contexts,
+    evaluate_candidate,
+    load_saved_screen_rows,
+)
 
 PORT = 8055
 
@@ -67,6 +72,7 @@ STATE = {
     "mbon_ro": None,
     "exc_drivers": None,
     "r_pd_h_active": None,
+    "screen_ctx": None,
     "last_render": {"stroke": None, "pd": None},
     "lock": threading.Lock(),
 }
@@ -134,6 +140,7 @@ def init_engine():
         "mbon_ro": ro,
         "exc_drivers": exc_drivers,
         "r_pd_h_active": set(int(x) for x in r_pd_h["active"]),
+        "screen_ctx": prepare_contexts(brain=b, W_shuf=W_shuf),
     })
     print(f"  [READY] Engine initialized in {time.time() - t0:.2f} s.")
 
@@ -426,6 +433,37 @@ def rerender_cached_view(prefix, angle="front", zoom_circuit=False, t_ms=300.0):
         return {"brain_img": render_brain_b64(**ctx, angle=angle, zoom_circuit=zoom_circuit, t_ms=t_ms)}
 
 
+def run_safety_screen(scenario="pd", name="Custom Candidate", mechanism="Custom Modulation",
+                      bias_mv=0.0, gain_scale=0.33, n_targets=6, scramble=False, seed=100):
+    with STATE["lock"]:
+        sctx = STATE["screen_ctx"]
+        res = evaluate_candidate(
+            sctx, scenario=scenario, name=name, mechanism=mechanism,
+            bias_mv=bias_mv, gain_scale=gain_scale, n_targets=n_targets,
+            scramble=scramble, seeds=(seed,), spikes_seed=seed,
+        )
+        cfg = sctx[scenario]
+        sim_res = res.pop("last_res")
+        stim_used = cfg["stim"] if scenario == "stroke" else cfg["stim_lesioned"]
+        ro = res["readout"]
+        stim_lbl = "sugar sensors" if scenario == "stroke" else "surviving DANs"
+        ro_lbl = "MN9 mouth" if scenario == "stroke" else f"MBON-{ro}"
+        title = f"SAFETY FILTER ({scenario.upper()}): {res['verdict'][:28]}"
+        sub = f"Seed {seed} | {res['mean_hz']:.1f} Hz ({res['pct']:.1f}% of healthy {res['baseline_hz']:.1f} Hz)"
+        brain_img = render_brain_b64(
+            res=sim_res, stim=stim_used, readout=ro,
+            attacked=() if scramble else cfg["lesion"],
+            repaired=res["targets_used"], silenced=(),
+            hz=res["mean_hz"], title=title, subtitle=sub,
+            stim_lbl=stim_lbl, ro_lbl=ro_lbl,
+            angle="front", zoom_circuit=False, t_ms=300.0,
+        )
+        res["brain_img"] = brain_img
+        res["trace"] = extract_target_trace(sim_res, ro)
+        res["seed"] = seed
+        return res
+
+
 HTML_PAGE = r"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -561,6 +599,29 @@ HTML_PAGE = r"""<!DOCTYPE html>
   .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; text-align: center; }
   .stat-box .num { font-size: 26px; font-weight: 800; color: var(--cyan); }
   .stat-box .lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  .safety-banner {
+    background: linear-gradient(135deg, #0f1d38, #132544); border: 1px solid #3b82f6;
+    border-radius: 12px; padding: 13px 16px; margin-bottom: 14px; font-size: 13.5px; line-height: 1.5;
+  }
+  .safety-banner b { color: var(--cyan); }
+  .preset-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .preset-btn {
+    padding: 10px 12px; border-radius: 10px; border: 2px solid var(--border); background: var(--card);
+    color: var(--text); font-size: 12.5px; font-weight: 700; cursor: pointer; text-align: left;
+  }
+  .preset-btn small { display: block; font-weight: 400; color: var(--muted); margin-top: 3px; font-size: 11px; }
+  .preset-btn.danger:hover, .preset-btn.danger.selected { border-color: var(--red); background: rgba(239,68,68,0.14); }
+  .preset-btn.safe:hover, .preset-btn.safe.selected { border-color: var(--green); background: rgba(34,197,94,0.14); }
+  .preset-btn.warn:hover, .preset-btn.warn.selected { border-color: var(--amber); background: rgba(245,158,11,0.14); }
+  .verdict-box {
+    border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; border: 2px solid var(--border); background: #0c1322;
+  }
+  .verdict-box.ok { border-color: var(--green); background: rgba(34,197,94,0.10); }
+  .verdict-box.bad { border-color: var(--red); background: rgba(239,68,68,0.12); }
+  .verdict-box.warn { border-color: var(--amber); background: rgba(245,158,11,0.12); }
+  .verdict-title { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+  .verdict-sub { font-size: 12.5px; color: #cbd5e1; line-height: 1.45; }
 </style>
 </head>
 <body>
@@ -588,7 +649,8 @@ HTML_PAGE = r"""<!DOCTYPE html>
 <div class="tabs">
   <button class="tab-btn active" onclick="switchTab('stroke', this)">1. Ischemic Stroke (Paralysis &amp; Detours)</button>
   <button class="tab-btn" onclick="switchTab('pd', this)">2. Parkinson's Disease (Tremor &amp; Cooling)</button>
-  <button class="tab-btn" onclick="switchTab('science', this)">3. Research Papers, Doctor Validation &amp; Audit Log</button>
+  <button class="tab-btn" onclick="switchTab('safety', this)">3. Preclinical Drug &amp; Stim Safety Filter</button>
+  <button class="tab-btn" onclick="switchTab('science', this)">4. Research Papers, Doctor Validation &amp; Audit Log</button>
 </div>
 
 <!-- ==================== TAB 1: STROKE ==================== -->
@@ -771,7 +833,132 @@ HTML_PAGE = r"""<!DOCTYPE html>
   </div>
 </div>
 
-<!-- ==================== TAB 3: RESEARCH PAPERS, DOCTOR & AUDIT LOG ==================== -->
+<!-- ==================== TAB 3: PRECLINICAL DRUG & STIM SAFETY FILTER ==================== -->
+<div id="panel-safety" class="panel">
+  <div class="safety-banner">
+    <b>Why Pharma &amp; Biomedical R&amp;D Need This:</b> Over <b>90% of CNS drugs fail</b> in human trials, while testing combinations in live mice takes months and sacrifices animals.
+    ConnectomeLab runs an in-silico <b>Preclinical Safety Filter</b> (~1–2 seconds per trial, $0, 0 animals) to reject excitotoxic overdoses (<b>&gt;130% Seizure Gate</b>) and over-sedation (<b>&lt;70% Bradykinesia Floor</b>) <i>before</i> wet-lab trials.
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-box"><div class="num" style="color:#ef4444;">&gt;90%</div><div class="lbl">CNS Drugs Fail Animal -> Human Trials</div></div>
+    <div class="stat-box"><div class="num" style="color:#38bdf8;">~1–2 s</div><div class="lbl">Screen Time per Dose (vs Weeks in Mice)</div></div>
+    <div class="stat-box"><div class="num" style="color:#22c55e;">70%–130%</div><div class="lbl">Safe Therapeutic Recovery Window</div></div>
+    <div class="stat-box"><div class="num" style="color:#f59e0b;">0 Animals</div><div class="lbl">Ethical Virtual Pre-Screening</div></div>
+  </div>
+
+  <div class="preset-row">
+    <button class="preset-btn danger" onclick="runSafetyPreset('pd', 'Wrong Drug: Blind Boost (12)', 'Excitatory (+6mV, 3.0x)', 6.0, 3.0, 12, false, this)">
+      1. Wrong PD Drug (Blind Boost)
+      <small>+6mV, 3.0x on 12 nodes -> Triggers ~248% Seizure!</small>
+    </button>
+    <button class="preset-btn safe" onclick="runSafetyPreset('pd', 'Defender++ Cooling (6 nodes)', 'Precision Cooling (0.33x)', 0.0, 0.33, 6, false, this)">
+      2. Safe PD Dose (0.33x Cooling)
+      <small>Cools 6 runaway drivers -> ~96% Calm Recovery (PASS)</small>
+    </button>
+    <button class="preset-btn warn" onclick="runSafetyPreset('pd', 'Over-Sedated Block (0.10x, 12)', 'Excessive Cooling (0.10x)', 0.0, 0.10, 12, false, this)">
+      3. Excessive PD Block (Over-Sedation)
+      <small>0.10x on 12 nodes -> Drops ~42% (REJECT: Bradykinesia)</small>
+    </button>
+    <button class="preset-btn safe" onclick="runSafetyPreset('stroke', 'Defender++ (+6 mV, 3.0x)', 'Optimal 2-Step Vicariation', 6.0, 3.0, 4, false, this)">
+      4. Safe Stroke Detour (+6mV, 3.0x)
+      <small>4 surviving detours -> ~80 Hz Safe Movement (PASS)</small>
+    </button>
+    <button class="preset-btn danger" onclick="runSafetyPreset('stroke', 'Overdose (+6.9 mV, 15x)', 'Excitotoxic Over-Boost', 6.9, 15.0, 4, false, this)">
+      5. Stroke Overdose (+6.9mV, 15x)
+      <small>Over-drives detours -> &gt;170% Excitotoxic Seizure!</small>
+    </button>
+  </div>
+
+  <div class="custom-lab">
+    <label>🧪 Custom Preclinical Compound / DBS Tester:</label>
+    <span>Disease:</span>
+    <select id="safety-scenario">
+      <option value="pd">Parkinson's (30% DAN Loss -> MBON-4306)</option>
+      <option value="stroke">Focal Stroke (3 Command Hubs Dead -> MN9)</option>
+    </select>
+    <span>Membrane Bias:</span>
+    <select id="safety-bias">
+      <option value="0" selected>0.0 mV (Weight Only)</option>
+      <option value="2">+2.0 mV</option>
+      <option value="4">+4.0 mV</option>
+      <option value="6">+6.0 mV</option>
+      <option value="6.9">+6.9 mV (Max)</option>
+    </select>
+    <span>Synaptic Gain Dose:</span>
+    <select id="safety-gain">
+      <option value="0.10">0.10× (Heavy Cooling)</option>
+      <option value="0.33" selected>0.33× (Defender++ Cooling)</option>
+      <option value="0.70">0.70× (Mild Cooling)</option>
+      <option value="1.00">1.00× (Untreated)</option>
+      <option value="1.50">1.50× (Mild Boost)</option>
+      <option value="3.00">3.00× (Strong Boost)</option>
+      <option value="8.00">8.00× (Overdrive)</option>
+      <option value="15.0">15.0× (Toxic Overdose)</option>
+    </select>
+    <span>Target Neurons:</span>
+    <select id="safety-targets">
+      <option value="3">3 Neurons</option>
+      <option value="4">4 Neurons</option>
+      <option value="6" selected>6 Neurons</option>
+      <option value="12">12 Neurons (Budget Cap)</option>
+    </select>
+    <label style="color:var(--amber);"><input id="safety-scramble" type="checkbox"> Scrambled Wiring Null</label>
+    <button class="run-custom-btn" onclick="runCustomSafety()">Run Safety Gate Live</button>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">
+        <span>Live Preclinical Gate Decision (Real 138k Connectome)</span>
+        <span id="safety-time" style="color:var(--muted); font-size:11.5px;">Ready</span>
+      </div>
+      <div class="metric-header">
+        <div><span id="safety-hz" class="hz-big">--</span><span class="hz-unit">Hz</span> <span id="safety-pct" style="font-size:16px; font-weight:700; color:var(--muted); margin-left:8px;">(--% of healthy)</span></div>
+        <div id="safety-badge" class="badge ok">Pick Candidate Above</div>
+      </div>
+      <div id="safety-verdict-box" class="verdict-box">
+        <div id="safety-verdict-title" class="verdict-title">Click any preset button above to run a live screening trial</div>
+        <div id="safety-verdict-sub" class="verdict-sub">The safety gate tests the candidate on the 138,639-neuron connectome and flags seizures (&gt;130%), paralysis, or over-sedation (&lt;70%) immediately.</div>
+      </div>
+      <div class="canvas-label"><span>Live Therapeutic Window Gauge (% of Healthy Baseline)</span><span>Green Zone = Safe Target</span></div>
+      <canvas id="safety-gauge" width="660" height="125"></canvas>
+      <div class="canvas-label"><span>Target Motor Spike Trace (0–300 ms)</span><span id="safety-spk-cnt">Spikes: --</span></div>
+      <canvas id="safety-osc" width="660" height="115"></canvas>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>Anatomical Brain Snapshot During Candidate Screen</span></div>
+      <div id="safety-ids" class="ids-strip">Target Neuron IDs: --</div>
+      <img id="safety-brain-img" class="brain-img" alt="Preclinical Screen Brain View">
+      <div class="note-box" style="margin-top:10px; margin-bottom:0; border-left-color:#38bdf8;">
+        <b>How to Explain This to Evaluators:</b> Red circles show damaged cells (stroke hubs or dead dopamine neurons). Blue circles show the exact <code>&lt;= 12</code> target sites modulated by the candidate therapy. Green readout spikes measure efficacy and seizure risk live.
+      </div>
+    </div>
+  </div>
+
+  <div class="card chart-full" style="margin-bottom:16px;">
+    <div class="card-title"><span>5-Seed Preclinical Therapeutic Window Benchmark (Saved Empirical Sweep)</span></div>
+    <img src="/media/preclinical_safety_window.png" alt="Preclinical Therapeutic Window Chart">
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <span>Multi-Seed Preclinical Screening Ledger (5 Seeds per Candidate, Real Simulation Outputs)</span>
+      <button class="run-custom-btn" onclick="exportCSV()">⬇ Export Session CSV</button>
+    </div>
+    <table class="log-table">
+      <thead>
+        <tr><th>Disease</th><th>Candidate Intervention</th><th>Mechanism</th><th>Output (Mean ± SD)</th><th>% Healthy</th><th>Pass Rate</th><th>Safety Gate Verdict</th></tr>
+      </thead>
+      <tbody id="safety-ledger-tbody">
+        <tr><td colspan="7" style="color:var(--muted);">Loading empirical 5-seed screening ledger...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ==================== TAB 4: RESEARCH PAPERS, DOCTOR & AUDIT LOG ==================== -->
 <div id="panel-science" class="panel">
   <div class="stat-row">
     <div class="stat-box"><div class="num">19,373</div><div class="lbl">Lines of Custom Python Code</div></div>
@@ -847,6 +1034,7 @@ const store = {
 const sessionLogs = [];
 const reqSeq = { stroke: 0, pd: 0 };
 let pdInitialized = false;
+let safetyInitialized = false;
 let autoPlayTimer = null;
 let autoPlaying = null;
 let waveTimer = null;
@@ -861,6 +1049,10 @@ function switchTab(name, btn) {
   if (name === 'pd' && !pdInitialized) {
     pdInitialized = true;
     runStep('pd_healthy', 'pd', document.getElementById('btn-pd_healthy'));
+  }
+  if (name === 'safety' && !safetyInitialized) {
+    safetyInitialized = true;
+    initSafetyTab();
   }
 }
 
@@ -1139,6 +1331,136 @@ async function runStep(action, prefix, btn, extraQs = '') {
   }
 }
 
+async function initSafetyTab() {
+  try {
+    const resp = await fetch('/api/screen?mode=catalog');
+    const data = await resp.json();
+    renderSafetyLedger(data.rows || []);
+  } catch (e) {}
+  const firstBtn = document.querySelector('#panel-safety .preset-btn');
+  runSafetyPreset('pd', 'Wrong Drug: Blind Boost (12)', 'Excitatory (+6mV, 3.0x)', 6.0, 3.0, 12, false, firstBtn);
+}
+
+function renderSafetyLedger(rows) {
+  const tb = document.getElementById('safety-ledger-tbody');
+  if (!rows.length) {
+    tb.innerHTML = '<tr><td colspan="7" style="color:var(--muted);">No saved CSV rows found; run candidates above.</td></tr>';
+    return;
+  }
+  tb.innerHTML = rows.map(r => {
+    const col = r.badge === 'ok' ? '#22c55e' : (r.badge === 'bad' ? '#ef4444' : '#f59e0b');
+    const dis = r.scenario === 'pd' ? 'Parkinson\'s (30% DAN)' : 'Stroke (3 Hubs)';
+    return `<tr>
+      <td><b>${dis}</b></td>
+      <td>${r.name}</td>
+      <td style="color:#94a3b8">${r.mechanism}</td>
+      <td><b>${r.mean_hz.toFixed(1)}</b> ± ${r.sd_hz.toFixed(1)} Hz</td>
+      <td>${r.pct.toFixed(1)}%</td>
+      <td>${r.pass_rate.toFixed(0)}%</td>
+      <td style="color:${col}; font-weight:700;">${r.verdict}</td>
+    </tr>`;
+  }).join('');
+}
+
+function drawTherapeuticGauge(data) {
+  const c = document.getElementById('safety-gauge');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  const padL = 24, padR = 24, barY = 38, barH = 34;
+  const plotW = W - padL - padR;
+  ctx.fillStyle = '#070b14'; ctx.fillRect(0, 0, W, H);
+
+  const maxPct = Math.max(260, data.pct + 20);
+  const toX = pct => padL + (Math.min(pct, maxPct) / maxPct) * plotW;
+  const floorPct = data.scenario === 'stroke' ? (40.0 / Math.max(1, data.baseline_hz) * 100.0) : 70.0;
+
+  // Zones: Too Low (Amber), Safe Window (Green), Excitotoxic Seizure (Red)
+  ctx.fillStyle = 'rgba(245, 158, 11, 0.25)';
+  ctx.fillRect(padL, barY, toX(floorPct) - padL, barH);
+  ctx.fillStyle = 'rgba(34, 197, 94, 0.28)';
+  ctx.fillRect(toX(floorPct), barY, toX(130) - toX(floorPct), barH);
+  ctx.fillStyle = 'rgba(239, 68, 68, 0.28)';
+  ctx.fillRect(toX(130), barY, W - padR - toX(130), barH);
+
+  // Threshold labels
+  ctx.font = 'bold 11px Segoe UI'; ctx.fillStyle = '#fcd34d';
+  ctx.fillText(data.scenario === 'stroke' ? 'PARALYZED' : 'OVER-SEDATED', padL + 4, barY - 8);
+  ctx.fillStyle = '#4ade80';
+  ctx.fillText('SAFE THERAPEUTIC WINDOW', toX(floorPct) + 6, barY - 8);
+  ctx.fillStyle = '#fca5a5';
+  ctx.fillText('SEIZURE / EXCITOTOXIC (>130%)', toX(130) + 8, barY - 8);
+
+  // 100% Healthy & 130% Cap markers
+  ctx.strokeStyle = '#94a3b8'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(toX(100), barY - 4); ctx.lineTo(toX(100), barY + barH + 14); ctx.stroke();
+  ctx.strokeStyle = '#ef4444'; ctx.setLineDash([]); ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(toX(130), barY - 4); ctx.lineTo(toX(130), barY + barH + 14); ctx.stroke();
+
+  // Candidate Marker Needle
+  const mx = toX(data.pct);
+  const col = data.badge === 'ok' ? '#22c55e' : (data.badge === 'bad' ? '#ef4444' : '#f59e0b');
+  ctx.fillStyle = col;
+  ctx.fillRect(mx - 4, barY - 4, 8, barH + 8);
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 12px Segoe UI'; ctx.textAlign = 'center';
+  ctx.fillText(`${data.pct.toFixed(0)}% (${data.mean_hz.toFixed(1)} Hz)`, Math.min(W - 70, Math.max(70, mx)), barY + barH + 28);
+  ctx.textAlign = 'left';
+}
+
+function runSafetyPreset(scenario, name, mechanism, bias, gain, nt, scram, btn) {
+  document.querySelectorAll('#panel-safety .preset-btn').forEach(b => b.classList.remove('selected'));
+  if (btn) btn.classList.add('selected');
+  document.getElementById('safety-scenario').value = scenario;
+  document.getElementById('safety-bias').value = String(bias);
+  document.getElementById('safety-gain').value = String(gain);
+  document.getElementById('safety-targets').value = String(nt);
+  document.getElementById('safety-scramble').checked = !!scram;
+  executeSafetyScreen(scenario, name, mechanism, bias, gain, nt, scram);
+}
+
+function runCustomSafety() {
+  document.querySelectorAll('#panel-safety .preset-btn').forEach(b => b.classList.remove('selected'));
+  const scenario = document.getElementById('safety-scenario').value;
+  const bias = parseFloat(document.getElementById('safety-bias').value);
+  const gain = parseFloat(document.getElementById('safety-gain').value);
+  const nt = parseInt(document.getElementById('safety-targets').value, 10);
+  const scram = document.getElementById('safety-scramble').checked;
+  const mech = `${bias > 0 ? '+' + bias + 'mV, ' : ''}${gain}x on ${nt} nodes${scram ? ' [Scrambled]' : ''}`;
+  executeSafetyScreen(scenario, 'Custom Screen', mech, bias, gain, nt, scram);
+}
+
+async function executeSafetyScreen(scenario, name, mechanism, bias, gain, nt, scram) {
+  const seed = document.getElementById('global-seed').value;
+  const badge = document.getElementById('safety-badge');
+  badge.className = 'badge warn';
+  badge.textContent = 'Screening 138k brain...';
+
+  const url = `/api/screen?mode=single&scenario=${scenario}&name=${encodeURIComponent(name)}&mechanism=${encodeURIComponent(mechanism)}&bias=${bias}&gain=${gain}&n_targets=${nt}&scramble=${scram ? 1 : 0}&seed=${seed}`;
+  const resp = await fetch(url);
+  const data = await resp.json();
+
+  document.getElementById('safety-hz').textContent = data.mean_hz.toFixed(1);
+  document.getElementById('safety-pct').textContent = `(${data.pct.toFixed(1)}% of healthy ${data.baseline_hz.toFixed(1)} Hz)`;
+  badge.className = 'badge ' + data.badge;
+  badge.textContent = data.verdict;
+  document.getElementById('safety-time').textContent = `Screened in ${data.latency_s}s (0 animals)`;
+
+  const vBox = document.getElementById('safety-verdict-box');
+  vBox.className = 'verdict-box ' + data.badge;
+  document.getElementById('safety-verdict-title').textContent = `${data.name} — ${data.verdict}`;
+  document.getElementById('safety-verdict-sub').textContent = `${data.reason} Healthy Baseline = ${data.baseline_hz.toFixed(1)} Hz | 130% Seizure Limit = ${data.ceiling_hz.toFixed(1)} Hz.`;
+
+  document.getElementById('safety-ids').textContent = `Seed ${seed} | Modulated Targets (${data.targets_used.length}): ${data.targets_used.join(', ')}`;
+  if (data.brain_img) document.getElementById('safety-brain-img').src = data.brain_img;
+  if (data.trace) {
+    document.getElementById('safety-spk-cnt').textContent = `Motor Spikes: ${data.trace.spikes_ms.length}`;
+    drawOscilloscope('safety-osc', data.trace, data.badge, scenario === 'pd');
+  }
+  drawTherapeuticGauge(data);
+  appendAuditLog(`safety_${scenario}:${name}`, seed, {
+    hz: data.mean_hz, status: data.verdict, runtime: data.latency_s, ids_text: data.mechanism
+  });
+}
+
 window.addEventListener('DOMContentLoaded', () => {
   drawComparisonBars('stroke');
   drawComparisonBars('pd');
@@ -1210,11 +1532,38 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self._safe_write(body)
             return
 
+        if path == "/api/screen":
+            mode = qs.get("mode", ["catalog"])[0]
+            if mode == "catalog":
+                result = {"rows": load_saved_screen_rows()}
+            else:
+                scenario = qs.get("scenario", ["pd"])[0]
+                name = qs.get("name", ["Custom Screen"])[0]
+                mechanism = qs.get("mechanism", ["Custom"])[0]
+                bias = float(qs.get("bias", ["0.0"])[0])
+                gain = float(qs.get("gain", ["0.33"])[0])
+                n_targets = int(qs.get("n_targets", ["6"])[0])
+                scramble = qs.get("scramble", ["0"])[0] == "1"
+                seed = int(qs.get("seed", ["100"])[0])
+                result = run_safety_screen(
+                    scenario=scenario, name=name, mechanism=mechanism,
+                    bias_mv=bias, gain_scale=gain, n_targets=n_targets,
+                    scramble=scramble, seed=seed,
+                )
+            body = json.dumps(result).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self._safe_write(body)
+            return
+
         if path.startswith("/media/"):
             fname = os.path.basename(path)
             candidates = [
                 os.path.join(ROOT, "virtual_fly", "out", fname),
                 os.path.join(ROOT, "results", "disease_like", fname),
+                os.path.join(ROOT, "results", "live", fname),
             ]
             fpath = next((p for p in candidates if os.path.exists(p)), None)
             if not fpath:

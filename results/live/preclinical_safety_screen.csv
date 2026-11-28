@@ -1,0 +1,15 @@
+Scenario,Candidate,Mechanism,Baseline_Hz,Mean_Hz,SD_Hz,Pct_Healthy,Pass_Rate_Pct,Verdict,Avg_Trial_s
+pd,Wrong Drug: Blind Boost (12),"Excitatory (+6 mV, 3.0x, 12 nodes)",89.3,221.3,3.4,247.8,0.0,REJECT: EXCITOTOXIC SEIZURE (>130%),5.09
+pd,Wrong Drug: Mod Boost (6),"Excitatory (+6 mV, 3.0x, 6 nodes)",89.3,184.0,6.8,206.0,0.0,REJECT: EXCITOTOXIC SEIZURE (>130%),2.34
+pd,Untreated (30% DAN Loss),No Intervention (Disinhibition),89.3,109.3,3.9,122.4,60.0,PASS: SAFE THERAPEUTIC WINDOW,1.71
+pd,Defender++ Cooling (3 nodes),"Precision Cooling (0.33x, 3 nodes)",89.3,100.0,2.1,111.9,100.0,PASS: SAFE THERAPEUTIC WINDOW,2.27
+pd,Defender++ Cooling (6 nodes),"Precision Cooling (0.33x, 6 nodes)",89.3,86.0,6.5,96.3,100.0,PASS: SAFE THERAPEUTIC WINDOW,2.42
+pd,Heavy Suppression (12 nodes),"Over-Cooling (0.33x, 12 nodes)",89.3,58.7,2.7,65.7,40.0,REJECT: OVER-SEDATED (<70% Floor),2.42
+pd,"Over-Sedated Block (0.10x, 12)","Excessive Cooling (0.10x, 12 nodes)",89.3,38.0,4.0,42.5,0.0,REJECT: OVER-SEDATED (<70% Floor),2.38
+stroke,Untreated (3 Hubs Dead),No Intervention,88.0,0.7,1.3,0.8,0.0,REJECT: PARALYZED (<40 Hz Floor),2.79
+stroke,"Low Detour (+2 mV, 1.5x)",Weak Detour Drive,88.0,6.7,3.7,7.6,0.0,REJECT: PARALYZED (<40 Hz Floor),1.68
+stroke,"Mid Detour (+4 mV, 2.0x)",Moderate Detour Drive,88.0,32.7,5.7,37.1,20.0,REJECT: PARALYZED (<40 Hz Floor),1.67
+stroke,"Defender++ (+6 mV, 3.0x)",Optimal 2-Step Vicariation,88.0,76.0,5.7,86.4,100.0,PASS: SAFE MOTOR RECOVERY,1.65
+stroke,"High Overdrive (+6.6 mV, 8x)",Excessive Detour Drive,88.0,151.3,13.1,172.0,0.0,REJECT: EXCITOTOXIC SEIZURE (>130%),1.64
+stroke,"Overdose (+6.9 mV, 15x)",Excitotoxic Over-Boost,88.0,185.3,10.5,210.6,0.0,REJECT: EXCITOTOXIC SEIZURE (>130%),1.71
+stroke,Scrambled Brain Control,Degree-Preserving Null (+6mV),88.0,0.0,0.0,0.0,0.0,REJECT: PARALYZED (<40 Hz Floor),1.5
