@@ -1,0 +1,318 @@
+{
+  "stroke_dna02": {
+    "mode": "stroke_dna02",
+    "title": "Locomotor Turning Stroke (DNa02 Left Hemiparesis Parallel)",
+    "n_lesion": 3,
+    "lesion_sample": [
+      {
+        "idx": 78527,
+        "root_id": "720575940626818085",
+        "cell_type": "PVLP141"
+      },
+      {
+        "idx": 46248,
+        "root_id": "720575940620918789",
+        "cell_type": "DNa03"
+      },
+      {
+        "idx": 24926,
+        "root_id": "720575940615757162",
+        "cell_type": "PLP012"
+      }
+    ],
+    "recommended_k": 4,
+    "budget_cap": 12,
+    "tipping_point": "3-hub infarct drops turning to ~11 Hz; safety-gated 4-detour dose (+2mV, 1.5x) restores ~94% cleanly, while uncalibrated +6mV/3x overshoots >165% (rejected).",
+    "targets": [
+      {
+        "rank": 1,
+        "idx": 11177,
+        "root_id": "720575940611385806",
+        "cell_type": "LAL018",
+        "superclass": "central",
+        "score": 3448.5,
+        "direct_syn": 183,
+        "priority": "PRIMARY DBS SITE",
+        "action_rule": "+2.0 mV Bias, 1.5x Gain (Safety-Gated)"
+      },
+      {
+        "rank": 2,
+        "idx": 12097,
+        "root_id": "720575940611735514",
+        "cell_type": "DNa11",
+        "superclass": "descending",
+        "score": 3014.5,
+        "direct_syn": 149,
+        "priority": "PRIMARY DBS SITE",
+        "action_rule": "+2.0 mV Bias, 1.5x Gain (Safety-Gated)"
+      },
+      {
+        "rank": 3,
+        "idx": 96228,
+        "root_id": "720575940629961219",
+        "cell_type": "LAL010",
+        "superclass": "central",
+        "score": 22768.5,
+        "direct_syn": 140,
+        "priority": "PRIMARY DBS SITE",
+        "action_rule": "+2.0 mV Bias, 1.5x Gain (Safety-Gated)"
+      },
+      {
+        "rank": 4,
+        "idx": 99517,
+        "root_id": "720575940630607738",
+        "cell_type": "DNae007",
+        "superclass": "descending",
+        "score": 13341.0,
+        "direct_syn": 121,
+        "priority": "PRIMARY DBS SITE",
+        "action_rule": "+2.0 mV Bias, 1.5x Gain (Safety-Gated)"
+      },
+      {
+        "rank": 5,
+        "idx": 110109,
+        "root_id": "720575940632804435",
+        "cell_type": "VES005",
+        "superclass": "central",
+        "score": 1702.5,
+        "direct_syn": 22,
+        "priority": "BACKUP RESERVE",
+        "action_rule": "+2.0 mV Bias, 1.5x Gain (Safety-Gated)"
+      },
+      {
+        "rank": 6,
+        "idx": 26746,
+        "root_id": "720575940616286175",
+        "cell_type": "DNa13",
+        "superclass": "descending",
+        "score": 699.5,
+        "direct_syn": 21,
+        "priority": "BACKUP RESERVE",
+        "action_rule": "+2.0 mV Bias, 1.5x Gain (Safety-Gated)"
+      }
+    ]
+  },
+  "stroke_mn9": {
+    "mode": "stroke_mn9",
+    "title": "Ischemic Feeding Stroke (MN9 Mouth Reflex)",
+    "n_lesion": 3,
+    "lesion_sample": [
+      {
+        "idx": 59455,
+        "root_id": "720575940623211725",
+        "cell_type": "CB0553"
+      },
+      {
+        "idx": 80293,
+        "root_id": "720575940627099338",
+        "cell_type": "DNge062"
+      },
+      {
+        "idx": 107572,
+        "root_id": "720575940632252743",
+        "cell_type": "CB0493"
+      }
+    ],
+    "recommended_k": 4,
+    "budget_cap": 12,
+    "tipping_point": "1%-2% hub loss recovers (80 Hz / 75% pass); 5% core infarct collapses to 0.0 Hz (reserve exhausted).",
+    "targets": [
+      {
+        "rank": 1,
+        "idx": 7420,
+        "root_id": "720575940609407939",
+        "cell_type": "DNge080",
+        "superclass": "descending",
+        "score": 3644.0,
+        "direct_syn": 88,
+        "priority": "PRIMARY DBS SITE",
+        "action_rule": "+6.0 mV Bias, 3.0x Gain (Vicariation)"
+      },
+      {
+        "rank": 2,
+        "idx": 84763,
+        "root_id": "720575940627847752",
+        "cell_type": "DNge080",
+        "superclass": "descending",
+        "score": 19654.5,
+        "direct_syn": 70,
+        "priority": "PRIMARY DBS SITE",
+        "action_rule": "+6.0 mV Bias, 3.0x Gain (Vicariation)"
+      },
+      {
+        "rank": 3,
+        "idx": 40815,
+        "root_id": "720575940619877396",
+        "cell_type": "DNge059",
+        "superclass": "descending",
+        "score": -403.5,
+        "direct_syn": 31,
+        "priority": "PRIMARY DBS SITE",
+        "action_rule": "+6.0 mV Bias, 3.0x Gain (Vicariation)"
+      },
+      {
+        "rank": 4,
+        "idx": 9257,
+        "root_id": "720575940610482883",
+        "cell_type": "CB3958",
+        "superclass": "central",
+        "score": -285.0,
+        "direct_syn": 26,
+        "priority": "PRIMARY DBS SITE",
+        "action_rule": "+6.0 mV Bias, 3.0x Gain (Vicariation)"
+      },
+      {
+        "rank": 5,
+        "idx": 56016,
+        "root_id": "720575940622624214",
+        "cell_type": "CB0434",
+        "superclass": "central",
+        "score": 1801.5,
+        "direct_syn": 22,
+        "priority": "BACKUP RESERVE",
+        "action_rule": "+6.0 mV Bias, 3.0x Gain (Vicariation)"
+      },
+      {
+        "rank": 6,
+        "idx": 37888,
+        "root_id": "720575940619114048",
+        "cell_type": "CB0824",
+        "superclass": "central",
+        "score": 2158.5,
+        "direct_syn": 20,
+        "priority": "BACKUP RESERVE",
+        "action_rule": "+6.0 mV Bias, 3.0x Gain (Vicariation)"
+      }
+    ]
+  },
+  "pd_mbon": {
+    "mode": "pd_mbon",
+    "title": "Parkinson's Disinhibition Tremor (30% DAN Loss -> MBON-4306)",
+    "n_lesion": 106,
+    "lesion_sample": [
+      {
+        "idx": 91021,
+        "root_id": "720575940628933419",
+        "cell_type": "PAM05"
+      },
+      {
+        "idx": 111426,
+        "root_id": "720575940633163711",
+        "cell_type": "PAM12"
+      },
+      {
+        "idx": 101706,
+        "root_id": "720575940630998287",
+        "cell_type": "PAM02"
+      },
+      {
+        "idx": 99736,
+        "root_id": "720575940630650063",
+        "cell_type": "PAM01"
+      },
+      {
+        "idx": 123893,
+        "root_id": "720575940638048070",
+        "cell_type": "PAM14"
+      },
+      {
+        "idx": 117969,
+        "root_id": "720575940635492276",
+        "cell_type": "PPM1201"
+      }
+    ],
+    "recommended_k": 6,
+    "budget_cap": 12,
+    "tipping_point": "3-6 cooled runaway inputs calm MBON inside 96%-112% safe window; >12 nodes over-sedates (<70% bradykinesia).",
+    "targets": [
+      {
+        "rank": 1,
+        "idx": 40990,
+        "root_id": "720575940619917248",
+        "cell_type": "PAM05",
+        "superclass": "central",
+        "score": 9120.0,
+        "direct_syn": 57,
+        "priority": "PRIMARY DBS SITE",
+        "action_rule": "0.33x Precision Synaptic Cooling"
+      },
+      {
+        "rank": 2,
+        "idx": 96339,
+        "root_id": "720575940629981440",
+        "cell_type": "MBON26",
+        "superclass": "central",
+        "score": 7626.7,
+        "direct_syn": 104,
+        "priority": "PRIMARY DBS SITE",
+        "action_rule": "0.33x Precision Synaptic Cooling"
+      },
+      {
+        "rank": 3,
+        "idx": 107964,
+        "root_id": "720575940632344290",
+        "cell_type": "PAM05",
+        "superclass": "central",
+        "score": 6160.0,
+        "direct_syn": 44,
+        "priority": "PRIMARY DBS SITE",
+        "action_rule": "0.33x Precision Synaptic Cooling"
+      },
+      {
+        "rank": 4,
+        "idx": 46277,
+        "root_id": "720575940620922790",
+        "cell_type": "PAM05",
+        "superclass": "central",
+        "score": 4900.0,
+        "direct_syn": 35,
+        "priority": "PRIMARY DBS SITE",
+        "action_rule": "0.33x Precision Synaptic Cooling"
+      },
+      {
+        "rank": 5,
+        "idx": 50288,
+        "root_id": "720575940621617286",
+        "cell_type": "PAM08",
+        "superclass": "central",
+        "score": 4333.3,
+        "direct_syn": 26,
+        "priority": "PRIMARY DBS SITE",
+        "action_rule": "0.33x Precision Synaptic Cooling"
+      },
+      {
+        "rank": 6,
+        "idx": 38375,
+        "root_id": "720575940619244248",
+        "cell_type": "PAM05",
+        "superclass": "central",
+        "score": 3526.7,
+        "direct_syn": 23,
+        "priority": "PRIMARY DBS SITE",
+        "action_rule": "0.33x Precision Synaptic Cooling"
+      },
+      {
+        "rank": 7,
+        "idx": 98671,
+        "root_id": "720575940630446329",
+        "cell_type": "PAM05",
+        "superclass": "central",
+        "score": 3416.7,
+        "direct_syn": 25,
+        "priority": "BACKUP RESERVE",
+        "action_rule": "0.33x Precision Synaptic Cooling"
+      },
+      {
+        "rank": 8,
+        "idx": 100504,
+        "root_id": "720575940630777631",
+        "cell_type": "PAM05",
+        "superclass": "central",
+        "score": 3010.0,
+        "direct_syn": 21,
+        "priority": "BACKUP RESERVE",
+        "action_rule": "0.33x Precision Synaptic Cooling"
+      }
+    ]
+  }
+}

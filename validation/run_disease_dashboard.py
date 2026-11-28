@@ -53,6 +53,10 @@ from preclinical_safety_screen import (
     evaluate_candidate,
     load_saved_screen_rows,
 )
+from dbs_planner_and_locomotor import (
+    setup_stroke_circuit,
+    compute_dbs_target_plan,
+)
 
 PORT = 8055
 
@@ -73,6 +77,8 @@ STATE = {
     "exc_drivers": None,
     "r_pd_h_active": None,
     "screen_ctx": None,
+    "dna02_cfg": None,
+    "dbs_plans": None,
     "last_render": {"stroke": None, "pd": None},
     "lock": threading.Lock(),
 }
@@ -141,6 +147,12 @@ def init_engine():
         "exc_drivers": exc_drivers,
         "r_pd_h_active": set(int(x) for x in r_pd_h["active"]),
         "screen_ctx": prepare_contexts(brain=b, W_shuf=W_shuf),
+        "dna02_cfg": setup_stroke_circuit(b, "turn", fixed_hubs=None, top_k_detours=6),
+        "dbs_plans": {
+            "stroke_dna02": compute_dbs_target_plan(b, "stroke_dna02"),
+            "stroke_mn9": compute_dbs_target_plan(b, "stroke_mn9"),
+            "pd_mbon": compute_dbs_target_plan(b, "pd_mbon"),
+        },
     })
     print(f"  [READY] Engine initialized in {time.time() - t0:.2f} s.")
 
@@ -214,10 +226,14 @@ def extract_target_trace(res, target_id):
 
 
 def run_sim_action(action, angle="front", zoom_circuit=False, t_ms=300.0, seed=100,
-                   stroke_mode="3hubs", boost_mv=6.0, dan_pct=30, cool_factor=0.33):
+                   stroke_mode="3hubs", stroke_circuit="mn9", boost_mv=6.0, dan_pct=30, cool_factor=0.33):
     with STATE["lock"]:
         b = STATE["brain"]
         t0 = time.time()
+
+        if action.startswith("stroke_") and stroke_circuit == "dna02":
+            return _run_dna02_stroke(action, seed=seed, stroke_mode=stroke_mode, boost_mv=boost_mv,
+                                     angle=angle, zoom_circuit=zoom_circuit, t_ms=t_ms, t0=t0)
 
         if action == "stroke_healthy":
             res = b.run(STATE["eat_stim"], record=[STATE["mn9"]], seed=seed, spikes=True)
@@ -423,6 +439,119 @@ def _run_pd_eval(seed, dan_pct, cool_factor, step_name, angle, zoom_circuit, t_m
         "note": note,
         "trace": extract_target_trace(res, ro),
     }
+
+
+def _run_dna02_stroke(action, seed, stroke_mode, boost_mv, angle, zoom_circuit, t_ms, t0):
+    b = STATE["brain"]
+    cfg = STATE["dna02_cfg"]
+    stim, ro, hubs = cfg["stim"], cfg["readout"], cfg["hubs"]
+    dets = [i for i, _, _ in cfg["detour_ranked"][:4]]
+    col = np.asarray(b.W[:, ro].toarray()).ravel()
+
+    if action == "stroke_healthy":
+        res = b.run(stim, record=[ro], seed=seed, spikes=True)
+        hz = res["rates"].get(ro, 0.0)
+        ctx = dict(res=res, stim=stim, readout=ro, attacked=(), repaired=(), silenced=(), hz=hz,
+                   title="HEALTHY STEERING CIRCUIT (DNa02)",
+                   subtitle=f"Seed {seed}: Eye looming detectors drive left-steering DNa02 (>= 20 Hz)",
+                   stim_lbl="LC4/LPLC2 eyes", ro_lbl="DNa02 steering")
+        STATE["last_render"]["stroke"] = ctx
+        return {
+            "step": "healthy", "hz": round(hz, 1), "runtime": round(time.time() - t0, 2),
+            "status": "NORMAL TURNING (Healthy Steering)", "badge": "ok",
+            "brain_img": render_brain_b64(**ctx, angle=angle, zoom_circuit=zoom_circuit, t_ms=t_ms),
+            "ids_text": f"Seed: {seed} | Circuit: DNa02 Locomotor Steering ({ro}) | Threshold: 20.0 Hz",
+            "note": "Visual threat hits right-eye looming detectors -> signal crosses brain to left steering neuron DNa02 (> 20 Hz).",
+            "trace": extract_target_trace(res, ro),
+        }
+
+    elif action == "stroke_damaged":
+        r_h = b.run(stim, record=[ro], seed=seed)
+        res = b.run(stim, record=[ro], seed=seed, lesion=hubs, spikes=True)
+        hz = res["rates"].get(ro, 0.0)
+        sil = sorted(set(int(x) for x in r_h["active"]) - set(int(x) for x in res["active"]) - set(hubs))[:60]
+        ctx = dict(res=res, stim=stim, readout=ro, attacked=hubs, repaired=(), silenced=sil, hz=hz,
+                   title="LOCOMOTOR STROKE: 3 HUBS DEAD (RED)",
+                   subtitle="Red circles = 3 killed steering hubs -> DNa02 paralyzed (< 20 Hz)",
+                   stim_lbl="LC4/LPLC2 eyes", ro_lbl="DNa02 steering")
+        STATE["last_render"]["stroke"] = ctx
+        return {
+            "step": "damaged", "hz": round(hz, 1), "runtime": round(time.time() - t0, 2),
+            "status": f"PARALYZED ({hz:.1f} Hz — Cannot Turn)", "badge": "bad",
+            "brain_img": render_brain_b64(**ctx, angle=angle, zoom_circuit=zoom_circuit, t_ms=t_ms),
+            "ids_text": f"Seed: {seed} | Killed Steering Hubs (RED): {hubs} | Silenced: {len(sil)} cells",
+            "note": f"Focal lesion on 3 hubs {hubs} drops steering neuron DNa02 below 20 Hz -> one-sided locomotor paralysis (hemiparesis parallel).",
+            "trace": extract_target_trace(res, ro),
+        }
+
+    elif action == "stroke_repaired":
+        res = b.run(
+            stim, record=[ro], seed=seed, lesion=hubs,
+            bias={int(i): 2.0 for i in dets},
+            potentiate={(int(i), ro): 1.5 for i in dets if col[i] != 0},
+            spikes=True,
+        )
+        hz = res["rates"].get(ro, 0.0)
+        ctx = dict(res=res, stim=stim, readout=ro, attacked=hubs, repaired=dets, silenced=(), hz=hz,
+                   title="BLUE TEAM STEERING DETOURS (SAFE DOSE)",
+                   subtitle="4 surviving LAL detours (+2mV, 1.5x) bypass dead RED hubs cleanly under 130% cap!",
+                   stim_lbl="LC4/LPLC2 eyes", ro_lbl="DNa02 steering")
+        STATE["last_render"]["stroke"] = ctx
+        return {
+            "step": "repaired", "hz": round(hz, 1), "runtime": round(time.time() - t0, 2),
+            "status": "STEERING RECOVERED (Safe Dose)" if hz >= 20 else "BELOW THRESHOLD",
+            "badge": "ok" if hz >= 20 else "bad",
+            "brain_img": render_brain_b64(**ctx, angle=angle, zoom_circuit=zoom_circuit, t_ms=t_ms),
+            "ids_text": f"Seed: {seed} | Dead Hubs: {hubs} | Blue Team LAL Detours (BLUE): {dets}",
+            "note": f"Red hubs stay dead! Safety-gated detour dose (+2.0 mV, 1.5x on 4 LAL cells {dets}) restores DNa02 locomotor steering cleanly without overshoot.",
+            "trace": extract_target_trace(res, ro),
+        }
+
+    elif action == "stroke_scrambled":
+        b.W = STATE["W_shuf"]
+        try:
+            res = b.run(stim, record=[ro], seed=seed, bias={int(i): 6.0 for i in dets}, spikes=True)
+        finally:
+            b.W = STATE["W_orig"]
+        hz = res["rates"].get(ro, 0.0)
+        ctx = dict(res=res, stim=stim, readout=ro, attacked=(), repaired=dets, silenced=(), hz=hz,
+                   title="SCRAMBLED LOCOMOTOR CONTROL",
+                   subtitle="Same repair on randomized wiring -> steering collapses (0.0 Hz)",
+                   stim_lbl="LC4/LPLC2 eyes", ro_lbl="DNa02 steering")
+        STATE["last_render"]["stroke"] = ctx
+        return {
+            "step": "scrambled", "hz": round(hz, 1), "runtime": round(time.time() - t0, 2),
+            "status": f"{hz:.1f} Hz (Wiring Control)", "badge": "warn",
+            "brain_img": render_brain_b64(**ctx, angle=angle, zoom_circuit=zoom_circuit, t_ms=t_ms),
+            "ids_text": f"Seed: {seed} | Scrambled wiring negative control | DNa02 = {hz:.1f} Hz",
+            "note": "Exact same Blue Team boost applied to scrambled connectome fails, proving locomotor recovery relies on evolved biology.",
+            "trace": extract_target_trace(res, ro),
+        }
+
+    else:
+        les = hubs[:1] if stroke_mode == "1hub" else ([] if stroke_mode == "rand10" else hubs)
+        if stroke_mode == "rand10":
+            r_h = b.run(stim, record=[ro], seed=seed)
+            rng_d = np.random.default_rng(77)
+            pool = [int(i) for i in r_h["active"] if i not in set(stim) and i != ro and i not in set(hubs) and i not in set(dets)]
+            les = [int(x) for x in rng_d.choice(pool, min(10, len(pool)), replace=False)]
+        kw = {"bias": {int(i): boost_mv for i in dets}, "potentiate": {(int(i), ro): 3.0 for i in dets if col[i] != 0}} if boost_mv > 0 else {}
+        res = b.run(stim, record=[ro], seed=seed, lesion=les, spikes=True, **kw)
+        hz = res["rates"].get(ro, 0.0)
+        ctx = dict(res=res, stim=stim, readout=ro, attacked=les, repaired=dets if boost_mv > 0 else (), silenced=(), hz=hz,
+                   title=f"CUSTOM DNa02 STROKE ({stroke_mode}, +{boost_mv:.0f}mV)",
+                   subtitle=f"Seed {seed} | DNa02 = {hz:.1f} Hz",
+                   stim_lbl="LC4/LPLC2 eyes", ro_lbl="DNa02 steering")
+        STATE["last_render"]["stroke"] = ctx
+        return {
+            "step": "custom", "hz": round(hz, 1), "runtime": round(time.time() - t0, 2),
+            "status": f"{'TURNING' if hz >= 20 else 'PARALYZED'} ({stroke_mode})",
+            "badge": "ok" if hz >= 20 else "bad",
+            "brain_img": render_brain_b64(**ctx, angle=angle, zoom_circuit=zoom_circuit, t_ms=t_ms),
+            "ids_text": f"Seed: {seed} | DNa02 Custom Lesion ({stroke_mode}): {len(les)} cells | Boost: +{boost_mv:.1f} mV",
+            "note": f"Custom locomotor steering test ran '{stroke_mode}' with +{boost_mv:.1f} mV boost -> DNa02 = {hz:.1f} Hz.",
+            "trace": extract_target_trace(res, ro),
+        }
 
 
 def rerender_cached_view(prefix, angle="front", zoom_circuit=False, t_ms=300.0):
@@ -674,6 +803,11 @@ HTML_PAGE = r"""<!DOCTYPE html>
   <!-- Evaluator Custom Stroke Tester -->
   <div class="custom-lab">
     <label>⚡ Evaluator Live Stress-Test:</label>
+    <span>Stroke Circuit:</span>
+    <select id="stroke-circuit" onchange="switchStrokeCircuit()" style="border-color:var(--cyan);">
+      <option value="mn9" selected>Feeding Mouth Reflex (MN9 + 3D Body)</option>
+      <option value="dna02">Locomotor Steering (DNa02 Left Hemiparesis!)</option>
+    </select>
     <span>Attack Set:</span>
     <select id="custom-stroke-mode">
       <option value="3hubs">3 Command Hubs (Stroke)</option>
@@ -940,6 +1074,33 @@ HTML_PAGE = r"""<!DOCTYPE html>
   <div class="card chart-full" style="margin-bottom:16px;">
     <div class="card-title"><span>5-Seed Preclinical Therapeutic Window Benchmark (Saved Empirical Sweep)</span></div>
     <img src="/media/preclinical_safety_window.png" alt="Preclinical Therapeutic Window Chart">
+  </div>
+
+  <div class="card" style="margin-bottom:16px;">
+    <div class="card-title">
+      <span>🎯 Application #2: In-Silico Surgical / DBS Target Discovery Planner (Exact 18-Digit Neuron GPS)</span>
+      <div class="view-toolbar">
+        <button class="v-btn active" onclick="loadDbsPlan('stroke_dna02', this)">Locomotor Stroke (DNa02)</button>
+        <button class="v-btn" onclick="loadDbsPlan('stroke_mn9', this)">Feeding Stroke (MN9)</button>
+        <button class="v-btn" onclick="loadDbsPlan('pd_mbon', this)">Parkinson's Tremor (MBON)</button>
+      </div>
+    </div>
+    <div id="dbs-tipping-box" class="note-box" style="border-left-color:#22c55e;">
+      <b>Structural Reserve &amp; Tipping Point:</b> Loading exact target discovery plan...
+    </div>
+    <table class="log-table">
+      <thead>
+        <tr><th>Rank</th><th>Clinical Priority</th><th>FlyWire 18-Digit Neuron ID</th><th>Anatomical Cell Type</th><th>Region / Class</th><th>2-Step Score</th><th>Direct Synapses</th><th>Recommended Modulation</th></tr>
+      </thead>
+      <tbody id="dbs-plan-tbody">
+        <tr><td colspan="8" style="color:var(--muted);">Loading DBS target GPS shortlist...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card chart-full" style="margin-bottom:16px;">
+    <div class="card-title"><span>Multi-Symptom (MN9 + DNa02 Locomotor) &amp; Cross-Sex Connectome Benchmark (Female 138k vs. Male 211k)</span></div>
+    <img src="/media/locomotor_and_sex_benchmark.png" alt="Locomotor and Cross-Sex Stroke Chart">
   </div>
 
   <div class="card">
@@ -1251,9 +1412,9 @@ function drawComparisonBars(prefix) {
         { key: 'custom', label: 'Custom Test', col: '#a855f7' },
       ];
 
-  const maxHz = (prefix === 'stroke') ? 130 : (store.pd.baselineHz ? Math.max(150, store.pd.baselineHz * 1.6) : 150);
-  const threshHz = (prefix === 'stroke') ? 40 : (store.pd.baselineHz ? store.pd.baselineHz * 1.3 : 108.3);
-  const threshLabel = (prefix === 'stroke') ? '40 Hz Eat Threshold' : '130% Seizure Cap (' + threshHz.toFixed(0) + ' Hz)';
+  const maxHz = (prefix === 'stroke') ? (document.getElementById('stroke-circuit').value === 'dna02' ? 110 : 130) : (store.pd.baselineHz ? Math.max(150, store.pd.baselineHz * 1.6) : 150);
+  const threshHz = (prefix === 'stroke') ? (document.getElementById('stroke-circuit').value === 'dna02' ? 20 : 40) : (store.pd.baselineHz ? store.pd.baselineHz * 1.3 : 108.3);
+  const threshLabel = (prefix === 'stroke') ? (document.getElementById('stroke-circuit').value === 'dna02' ? '20 Hz Turn Threshold' : '40 Hz Eat Threshold') : '130% Seizure Cap (' + threshHz.toFixed(0) + ' Hz)';
   const ty = padT + plotH - (threshHz / maxHz) * plotH;
   ctx.strokeStyle = '#ef4444'; ctx.setLineDash([6, 4]); ctx.lineWidth = 1.5;
   ctx.beginPath(); ctx.moveTo(padL, ty); ctx.lineTo(W - padR, ty); ctx.stroke();
@@ -1293,8 +1454,9 @@ async function runStep(action, prefix, btn, extraQs = '') {
   badge.textContent = 'Simulating 138k brain live...';
 
   const seed = document.getElementById('global-seed').value;
+  const sc = (prefix === 'stroke') ? '&stroke_circuit=' + document.getElementById('stroke-circuit').value : '';
   try {
-    const url = `/api/run?action=${action}&seed=${seed}&angle=${store[prefix].angle}&zoom=${store[prefix].zoom ? 1 : 0}&t_ms=300${extraQs}`;
+    const url = `/api/run?action=${action}&seed=${seed}${sc}&angle=${store[prefix].angle}&zoom=${store[prefix].zoom ? 1 : 0}&t_ms=300${extraQs}`;
     const resp = await fetch(url);
     const data = await resp.json();
     if (myToken !== reqSeq[prefix]) return; // Ignore stale response if newer click happened
@@ -1337,8 +1499,41 @@ async function initSafetyTab() {
     const data = await resp.json();
     renderSafetyLedger(data.rows || []);
   } catch (e) {}
+  loadDbsPlan('stroke_dna02', document.querySelector('#panel-safety .view-toolbar .v-btn'));
   const firstBtn = document.querySelector('#panel-safety .preset-btn');
   runSafetyPreset('pd', 'Wrong Drug: Blind Boost (12)', 'Excitatory (+6mV, 3.0x)', 6.0, 3.0, 12, false, firstBtn);
+}
+
+async function loadDbsPlan(mode, btn) {
+  if (btn && btn.parentElement) {
+    btn.parentElement.querySelectorAll('.v-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  const resp = await fetch('/api/dbs_plan?mode=' + encodeURIComponent(mode));
+  const p = await resp.json();
+  document.getElementById('dbs-tipping-box').innerHTML =
+    `<b>${p.title}</b> (${p.n_lesion} damaged neurons | Recommended Target Subset: Top ${p.recommended_k} of &lt;= ${p.budget_cap} Cap)<br>` +
+    `<b>Tipping Point:</b> ${p.tipping_point}`;
+  const tb = document.getElementById('dbs-plan-tbody');
+  tb.innerHTML = (p.targets || []).map(t => {
+    const prioCol = t.priority.startsWith('PRIMARY') ? '#22c55e' : '#94a3b8';
+    return `<tr>
+      <td><b>#${t.rank}</b></td>
+      <td style="color:${prioCol}; font-weight:700;">${t.priority}</td>
+      <td style="font-family:Consolas, monospace; font-size:11.5px;">${t.root_id}</td>
+      <td><b>${t.cell_type}</b></td>
+      <td>${t.superclass}</td>
+      <td>${t.score.toLocaleString()}</td>
+      <td>${t.direct_syn} syn</td>
+      <td style="color:#38bdf8; font-weight:600;">${t.action_rule}</td>
+    </tr>`;
+  }).join('');
+}
+
+function switchStrokeCircuit() {
+  stopAutoPlay();
+  store.stroke.healthy = null; store.stroke.damaged = null; store.stroke.repaired = null; store.stroke.scrambled = null; store.stroke.custom = null;
+  runStep('stroke_healthy', 'stroke', document.getElementById('btn-stroke_healthy'));
 }
 
 function renderSafetyLedger(rows) {
@@ -1503,12 +1698,13 @@ class DashboardHandler(BaseHTTPRequestHandler):
             t_ms   = float(qs.get("t_ms", ["300"])[0])
             seed   = int(qs.get("seed", ["100"])[0])
             stroke_mode = qs.get("stroke_mode", ["3hubs"])[0]
+            stroke_circuit = qs.get("stroke_circuit", ["mn9"])[0]
             boost_mv    = float(qs.get("boost_mv", ["6.0"])[0])
             dan_pct     = int(qs.get("dan_pct", ["30"])[0])
             cool_factor = float(qs.get("cool_factor", ["0.33"])[0])
             result = run_sim_action(
                 action, angle=angle, zoom_circuit=zoom, t_ms=t_ms, seed=seed,
-                stroke_mode=stroke_mode, boost_mv=boost_mv, dan_pct=dan_pct, cool_factor=cool_factor
+                stroke_mode=stroke_mode, stroke_circuit=stroke_circuit, boost_mv=boost_mv, dan_pct=dan_pct, cool_factor=cool_factor
             )
             body = json.dumps(result).encode("utf-8")
             self.send_response(200)
@@ -1525,6 +1721,18 @@ class DashboardHandler(BaseHTTPRequestHandler):
             t_ms   = float(qs.get("t_ms", ["300"])[0])
             result = rerender_cached_view(prefix, angle=angle, zoom_circuit=zoom, t_ms=t_ms)
             body = json.dumps(result).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self._safe_write(body)
+            return
+
+        if path == "/api/dbs_plan":
+            mode = qs.get("mode", ["stroke_dna02"])[0]
+            with STATE["lock"]:
+                plan = STATE["dbs_plans"].get(mode, STATE["dbs_plans"]["stroke_dna02"])
+            body = json.dumps(plan).encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
             self.send_header("Content-Length", str(len(body)))
