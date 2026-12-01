@@ -1,0 +1,4 @@
+condition,seed,mn9_hz,hubs,detours,stimulus_description
+healthy,100,103.3333,[],[],"SUGAR_IDS (21 FlyWire IDs), R_POI=150.0 Hz Poisson, 300 ms, dt=0.1 ms, depth=3, min_syn=5"
+hub_lesioned,100,3.3333,"[59455, 80293, 107572]",[],"SUGAR_IDS (21 FlyWire IDs), R_POI=150.0 Hz Poisson, 300 ms, dt=0.1 ms, depth=3, min_syn=5"
+repaired_detour,100,80.0,"[59455, 80293, 107572]","[7420, 84763, 40815, 9257]","SUGAR_IDS (21 FlyWire IDs), R_POI=150.0 Hz Poisson, 300 ms, dt=0.1 ms, depth=3, min_syn=5, bias=+6.0mV, pot=3.0x"

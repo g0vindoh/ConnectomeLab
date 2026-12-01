@@ -1,0 +1,3 @@
+Slice_Config,N_Sub,MN9_Mean_Hz,Spearman_Rho_vs_Full,p_value
+"depth=3,min_syn=5",13131,74.44,0.996,0.00e+00
+"depth=10,min_syn=1",136708,74.44,1.0000,0.0

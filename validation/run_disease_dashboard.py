@@ -597,246 +597,297 @@ HTML_PAGE = r"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>ConnectomeLab — Whole-Brain Clinical Showcase Console</title>
+<title>ConnectomeLab — Whole-brain perturbation explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f4f7fb; --card: #ffffff; --card2: #f1f5f9; --border: #cbd5e1;
-    --text: #0f172a; --muted: #475569;
-    --green: #16a34a; --red: #dc2626; --amber: #d97706; --cyan: #0284c7;
+    --bg: #f8fafc; --card: #ffffff; --surface: #f1f5f9; --border: #e2e8f0;
+    --text: #0f172a; --muted: #64748b; --accent: #2563eb; --accent-hover: #1d4ed8;
+    --viz-red: #dc2626; --viz-blue: #2563eb; --viz-green: #16a34a; --viz-amber: #d97706;
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-  body { background: var(--bg); color: var(--text); padding: 18px 26px; max-width: 1540px; margin: 0 auto; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-sans); }
+  body { background: var(--bg); color: var(--text); padding: 24px; max-width: 1480px; margin: 0 auto; font-size: 14px; line-height: 1.5; }
+  code, .mono { font-family: var(--font-mono); }
 
   .topbar {
-    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
-    padding: 14px 18px; background: #ffffff; border: 1px solid var(--border); border-radius: 14px;
-    box-shadow: 0 2px 8px rgba(15,23,42,0.04); margin-bottom: 14px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    padding: 0 0 20px 0; border-bottom: 1px solid var(--border); margin-bottom: 16px;
   }
-  .brand h1 { font-size: 22px; font-weight: 800; color: #0f172a; }
-  .brand span { color: var(--cyan); }
-  .brand p { font-size: 13px; color: var(--muted); margin-top: 2px; }
-  .top-right { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-  .pill {
-    background: #f8fafc; border: 1px solid var(--border); border-radius: 999px;
-    padding: 5px 12px; font-size: 11.5px; color: var(--cyan); font-weight: 700;
-  }
+  .brand h1 { font-size: 28px; font-weight: 600; color: var(--text); letter-spacing: -0.02em; line-height: 1.2; }
+  .brand p { font-size: 14px; color: var(--muted); margin-top: 4px; }
+  .top-right { display: flex; gap: 10px; align-items: center; }
+  .top-right label { font-size: 12px; color: var(--muted); font-weight: 500; }
   select.seed-sel {
-    background: #ffffff; color: #0f172a; border: 1px solid var(--cyan); border-radius: 8px;
-    padding: 5px 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 6px;
+    padding: 6px 10px; font-size: 12px; font-family: var(--font-mono); font-weight: 500; cursor: pointer;
   }
+  select.seed-sel:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 
-  .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  /* Top underline tab bar */
+  .tabs {
+    display: flex; gap: 24px; flex-wrap: wrap; border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
   .tab-btn {
-    padding: 11px 20px; border-radius: 10px; border: 1px solid var(--border);
-    background: #ffffff; color: var(--muted); font-size: 14px; font-weight: 700; cursor: pointer;
-    box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+    padding: 10px 2px; border: none; border-bottom: 2px solid transparent; background: transparent;
+    color: var(--muted); font-size: 14px; font-weight: 500; cursor: pointer; margin-bottom: -1px;
   }
-  .tab-btn.active {
-    background: linear-gradient(135deg, #1d4ed8, #0284c7); color: #fff; border-color: #0284c7;
-    box-shadow: 0 4px 14px rgba(2,132,199,0.22);
-  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
   .panel { display: none; }
   .panel.active { display: block; }
 
-  .controls-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: stretch; margin-bottom: 14px; }
-  .autoplay-btn {
-    padding: 10px 16px; border-radius: 10px; border: 2px solid #16a34a;
-    background: #dcfce7; color: #15803d; font-size: 13.5px; font-weight: 800; cursor: pointer;
+  /* Segmented control for scenario steps + secondary auto-play */
+  .controls-bar {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    margin-bottom: 24px;
   }
-  .autoplay-btn.playing { border-color: #dc2626; background: #fee2e2; color: #b91c1c; }
+  .seg-group {
+    display: flex; flex: 1; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 4px; gap: 4px; flex-wrap: wrap;
+  }
   .step-btn {
-    flex: 1; min-width: 170px; padding: 10px 13px; border-radius: 10px; border: 2px solid var(--border);
-    background: #ffffff; color: var(--text); font-size: 13.5px; font-weight: 700; cursor: pointer; text-align: left;
+    flex: 1; min-width: 150px; padding: 8px 12px; border-radius: 6px; border: 1px solid transparent;
+    background: transparent; color: var(--muted); font-size: 14px; font-weight: 500; cursor: pointer; text-align: left;
   }
-  .step-btn:hover { border-color: var(--cyan); background: #f8fafc; }
-  .step-btn.selected { border-color: var(--cyan); background: #eff6ff; box-shadow: 0 0 0 1px var(--cyan); }
+  .step-btn:hover { color: var(--text); }
+  .step-btn.selected {
+    background: var(--card); color: var(--text); border-color: var(--border); font-weight: 600;
+  }
   .step-btn.running { opacity: 0.6; pointer-events: none; }
-  .step-btn small { display: block; color: var(--muted); font-weight: 400; font-size: 11.5px; margin-top: 2px; }
+  .step-btn small { display: block; color: var(--muted); font-weight: 400; font-size: 12px; margin-top: 2px; }
 
+  .autoplay-btn {
+    padding: 8px 14px; border-radius: 6px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); font-size: 12px; font-weight: 500; cursor: pointer; white-space: nowrap;
+  }
+  .autoplay-btn:hover { background: var(--surface); }
+  .autoplay-btn.playing { border-color: var(--viz-red); color: var(--viz-red); background: #fef2f2; }
+
+  /* Compact stress-test toolbar */
   .custom-lab {
-    display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
-    background: #ffffff; border: 1px dashed #94a3b8; border-radius: 10px;
-    padding: 10px 14px; margin-bottom: 14px; font-size: 13px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; align-items: end;
+    background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+    padding: 16px 24px; margin-bottom: 24px;
   }
-  .custom-lab label { color: var(--cyan); font-weight: 700; }
+  .field-col { display: flex; flex-direction: column; gap: 6px; }
+  .field-col label { font-size: 12px; color: var(--muted); font-weight: 500; }
   .custom-lab select {
-    background: #f8fafc; color: #0f172a; border: 1px solid var(--border);
-    border-radius: 6px; padding: 5px 9px; font-size: 12.5px;
+    background: var(--card); color: var(--text); border: 1px solid var(--border);
+    border-radius: 6px; padding: 7px 10px; font-size: 14px; width: 100%;
   }
+  .check-col { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text); padding-bottom: 6px; }
   .run-custom-btn {
-    padding: 6px 14px; border-radius: 7px; border: 1px solid #1d4ed8;
-    background: #1d4ed8; color: #fff; font-weight: 700; font-size: 12.5px; cursor: pointer;
+    padding: 8px 16px; border-radius: 6px; border: 1px solid var(--accent);
+    background: var(--accent); color: #ffffff; font-weight: 500; font-size: 14px; cursor: pointer;
+    justify-self: start;
   }
-  .run-custom-btn:hover { background: #1e40af; }
+  .run-custom-btn:hover { background: var(--accent-hover); }
 
-  .grid-2 { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 16px; margin-bottom: 16px; }
-  @media (max-width: 1080px) { .grid-2 { grid-template-columns: 1fr; } }
+  /* 12-column grid with 24px gap */
+  .grid-2 { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; margin-bottom: 24px; }
+  .grid-2 > .card { grid-column: span 6; }
+  @media (max-width: 1080px) { .grid-2 > .card { grid-column: span 12; } }
 
   .card {
-    background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
-    box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+    background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 24px;
   }
   .card-title {
-    font-size: 12.5px; color: #1e40af; font-weight: 800; text-transform: uppercase;
-    letter-spacing: 0.6px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+    font-size: 16px; color: var(--text); font-weight: 600; margin-bottom: 16px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
   }
-  .view-toolbar { display: flex; gap: 5px; flex-wrap: wrap; }
+  .title-left { display: inline-flex; align-items: center; gap: 8px; }
+  .view-toolbar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
   .v-btn {
-    padding: 4px 9px; border-radius: 6px; border: 1px solid var(--border);
-    background: #f8fafc; color: var(--muted); font-size: 11px; font-weight: 600; cursor: pointer;
+    padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border);
+    background: var(--card); color: var(--muted); font-size: 12px; font-weight: 500; cursor: pointer;
   }
-  .v-btn.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+  .v-btn:hover { color: var(--text); background: var(--surface); }
+  .v-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
 
+  /* Inline brain legend */
+  .brain-legend { display: inline-flex; align-items: center; gap: 12px; font-size: 12px; color: var(--muted); font-weight: 400; }
+  .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+  .leg-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+  /* Tooltip (i) */
+  .info-tip {
+    position: relative; display: inline-flex; align-items: center; justify-content: center;
+    width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--border);
+    font-size: 12px; font-weight: 600; color: var(--muted); cursor: help; background: var(--surface);
+  }
+  .info-tip-pop {
+    display: none; position: absolute; top: 24px; left: 0; z-index: 30; width: 300px;
+    background: var(--text); color: #ffffff; font-size: 12px; font-weight: 400; line-height: 1.45;
+    padding: 10px 12px; border-radius: 6px;
+  }
+  .info-tip:hover .info-tip-pop, .info-tip:focus .info-tip-pop { display: block; }
+
+  /* Metric + neutral status pill with colored dot */
   .metric-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-  .hz-big { font-size: 38px; font-weight: 800; font-variant-numeric: tabular-nums; color: #0f172a; }
-  .hz-unit { font-size: 15px; color: var(--muted); margin-left: 4px; }
-  .badge { padding: 5px 13px; border-radius: 999px; font-size: 12px; font-weight: 700; }
-  .badge.ok { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
-  .badge.bad { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
-  .badge.warn { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
+  .hz-big { font-size: 28px; font-weight: 600; font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text); }
+  .hz-unit { font-size: 14px; color: var(--muted); margin-left: 4px; font-family: var(--font-mono); }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+    font-size: 12px; font-weight: 500; background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  }
+  .badge::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--muted); flex-shrink: 0; }
+  .badge.ok::before { background: var(--viz-green); }
+  .badge.bad::before { background: var(--viz-red); }
+  .badge.warn::before { background: var(--viz-amber); }
 
-  .ids-strip { font-size: 11.5px; color: #475569; font-family: Consolas, monospace; margin-bottom: 8px; }
+  .ids-strip { font-size: 12px; color: var(--muted); font-family: var(--font-mono); margin-bottom: 10px; }
   .note-box {
-    background: #f8fafc; border-left: 4px solid var(--cyan); padding: 9px 13px;
-    border-radius: 6px; font-size: 13px; line-height: 1.45; margin-bottom: 10px; color: #1e293b;
+    background: var(--bg); border: 1px solid var(--border); padding: 10px 12px;
+    border-radius: 6px; font-size: 14px; line-height: 1.5; margin-bottom: 12px; color: var(--text);
   }
   .brain-img {
-    width: 100%; border-radius: 10px; border: 1px solid var(--border); background: #0f172a;
+    width: 100%; border-radius: 8px; border: 1px solid var(--border); background: #0f172a;
     display: block; min-height: 280px; object-fit: contain;
   }
   .scrubber-bar {
-    display: flex; align-items: center; gap: 10px; background: #f8fafc;
-    padding: 8px 12px; border-radius: 8px; margin-top: 8px; border: 1px solid var(--border);
+    display: flex; align-items: center; gap: 10px; background: var(--bg);
+    padding: 8px 12px; border-radius: 6px; margin-top: 10px; border: 1px solid var(--border);
   }
-  .scrubber-bar input[type="range"] { flex: 1; accent-color: var(--cyan); cursor: pointer; }
-  .scrubber-bar span { font-size: 12px; font-weight: 700; color: var(--cyan); min-width: 92px; text-align: right; }
+  .scrubber-bar input[type="range"] { flex: 1; accent-color: var(--accent); cursor: pointer; }
+  .scrubber-bar span { font-size: 12px; font-family: var(--font-mono); font-weight: 500; color: var(--muted); min-width: 96px; text-align: right; }
 
-  .dual-video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .dual-video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 12px; }
   @media (max-width: 720px) { .dual-video-grid { grid-template-columns: 1fr; } }
-  .vid-box label { display: block; font-size: 11px; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
-  video { width: 100%; border-radius: 8px; border: 1px solid var(--border); background: #000; display: block; }
+  video { width: 100%; border-radius: 6px; border: 1px solid var(--border); background: #000000; display: block; }
+  .vid-caption { font-size: 12px; color: var(--muted); margin-top: 6px; }
 
-  canvas { width: 100%; background: #f8fafc; border-radius: 8px; border: 1px solid var(--border); display: block; }
-  .canvas-label { font-size: 12px; color: var(--muted); font-weight: 600; margin: 10px 0 5px; display: flex; justify-content: space-between; }
-  .chart-full img { width: 100%; border-radius: 8px; border: 1px solid var(--border); margin-top: 6px; }
+  canvas { width: 100%; background: var(--card); border-radius: 6px; border: 1px solid var(--border); display: block; }
+  .canvas-label { font-size: 12px; color: var(--muted); font-weight: 500; margin: 14px 0 6px; display: flex; justify-content: space-between; }
+  .chart-full img { width: 100%; border-radius: 6px; border: 1px solid var(--border); margin-top: 6px; }
 
   /* Audit Log Table */
-  .log-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 8px; }
-  .log-table th, .log-table td { padding: 7px 10px; border-bottom: 1px solid var(--border); text-align: left; }
-  .log-table th { color: #1e40af; font-weight: 700; background: #f1f5f9; }
+  .log-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+  .log-table th, .log-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+  .log-table th { color: var(--muted); font-weight: 600; background: var(--bg); }
+  .log-table td { color: var(--text); font-variant-numeric: tabular-nums; }
 
-  .val-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-bottom: 16px; }
-  .paper-item { background: #f8fafc; border-left: 3px solid var(--cyan); padding: 12px 14px; border-radius: 8px; margin-bottom: 10px; }
-  .paper-item h4 { font-size: 14px; color: #0f172a; margin-bottom: 4px; }
-  .paper-item p { font-size: 13px; color: var(--muted); line-height: 1.45; }
-  .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 16px; }
-  .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; text-align: center; box-shadow: 0 2px 6px rgba(15,23,42,0.03); }
-  .stat-box .num { font-size: 26px; font-weight: 800; color: #1d4ed8; }
+  .val-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; margin-bottom: 24px; }
+  .paper-item { background: var(--bg); border: 1px solid var(--border); padding: 14px 16px; border-radius: 6px; margin-bottom: 12px; }
+  .paper-item h4 { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .paper-item p { font-size: 14px; color: var(--muted); line-height: 1.5; }
+  .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 24px; margin-bottom: 24px; }
+  .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 24px; }
+  .stat-box .num { font-size: 20px; font-weight: 600; font-family: var(--font-mono); color: var(--text); }
   .stat-box .lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
 
   .safety-banner {
-    background: #eff6ff; border: 1px solid #bfdbfe; color: #1e293b;
-    border-radius: 12px; padding: 13px 16px; margin-bottom: 14px; font-size: 13.5px; line-height: 1.5;
+    background: var(--card); border: 1px solid var(--border); color: var(--text);
+    border-radius: 8px; padding: 16px 24px; margin-bottom: 24px; font-size: 14px; line-height: 1.5;
   }
-  .safety-banner b { color: #1d4ed8; }
-  .preset-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .preset-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 24px; }
   .preset-btn {
-    padding: 10px 12px; border-radius: 10px; border: 2px solid var(--border); background: #ffffff;
-    color: var(--text); font-size: 12.5px; font-weight: 700; cursor: pointer; text-align: left;
+    padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--card);
+    color: var(--text); font-size: 14px; font-weight: 500; cursor: pointer; text-align: left;
   }
-  .preset-btn small { display: block; font-weight: 400; color: var(--muted); margin-top: 3px; font-size: 11px; }
-  .preset-btn.danger:hover, .preset-btn.danger.selected { border-color: var(--red); background: #fef2f2; }
-  .preset-btn.safe:hover, .preset-btn.safe.selected { border-color: var(--green); background: #f0fdf4; }
-  .preset-btn.warn:hover, .preset-btn.warn.selected { border-color: var(--amber); background: #fffbeb; }
+  .preset-btn:hover { background: var(--bg); }
+  .preset-btn.selected { border-color: var(--accent); background: #eff6ff; }
+  .preset-btn small { display: block; font-weight: 400; color: var(--muted); margin-top: 4px; font-size: 12px; }
   .verdict-box {
-    border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; border: 2px solid var(--border); background: #f8fafc;
+    border-radius: 6px; padding: 12px 14px; margin-bottom: 12px; border: 1px solid var(--border); background: var(--bg);
   }
-  .verdict-box.ok { border-color: var(--green); background: #f0fdf4; }
-  .verdict-box.bad { border-color: var(--red); background: #fef2f2; }
-  .verdict-box.warn { border-color: var(--amber); background: #fffbeb; }
-  .verdict-title { font-size: 16px; font-weight: 800; margin-bottom: 4px; color: #0f172a; }
-  .verdict-sub { font-size: 12.5px; color: #334155; line-height: 1.45; }
+  .verdict-title { font-size: 16px; font-weight: 600; margin-bottom: 4px; color: var(--text); }
+  .verdict-sub { font-size: 14px; color: var(--muted); line-height: 1.5; }
 </style>
 </head>
 <body>
 
 <div class="topbar">
   <div class="brand">
-    <h1>Connectome<span>Lab</span> — Interactive Whole-Brain Clinical Console</h1>
-    <p>Live 3D Brain + Live Spike-Wave Scrubber + 3D MuJoCo Fly + Evaluator Stress-Test Controls</p>
+    <h1>ConnectomeLab — Whole-brain perturbation explorer</h1>
+    <p>Connectome simulation, lesion analysis, and trajectory readout</p>
   </div>
   <div class="top-right">
-    <label style="font-size:12px; color:var(--muted); font-weight:700;">Trial Seed:</label>
+    <label for="global-seed">Trial seed</label>
     <select id="global-seed" class="seed-sel">
-      <option value="100">Seed 100 (Default)</option>
-      <option value="101">Seed 101</option>
-      <option value="102">Seed 102</option>
-      <option value="103">Seed 103</option>
-      <option value="104">Seed 104</option>
+      <option value="100">100 (default)</option>
+      <option value="101">101</option>
+      <option value="102">102</option>
+      <option value="103">103</option>
+      <option value="104">104</option>
     </select>
-    <div class="pill" style="color:#ef4444;">Red = Attacked</div>
-    <div class="pill" style="color:#60a5fa;">Blue = Repaired</div>
-    <div class="pill" style="color:#22c55e;">Green = Output</div>
   </div>
 </div>
 
 <div class="tabs">
-  <button class="tab-btn active" onclick="switchTab('stroke', this)">1. Ischemic Stroke (Paralysis &amp; Detours)</button>
-  <button class="tab-btn" onclick="switchTab('pd', this)">2. Parkinson's Disease (Tremor &amp; Cooling)</button>
-  <button class="tab-btn" onclick="switchTab('safety', this)">3. Preclinical Drug &amp; Stim Safety Filter</button>
-  <button class="tab-btn" onclick="switchTab('science', this)">4. Research Papers, Doctor Validation &amp; Audit Log</button>
+  <button class="tab-btn active" onclick="switchTab('stroke', this)">1. Ischemic stroke</button>
+  <button class="tab-btn" onclick="switchTab('pd', this)">2. Dopaminergic loss</button>
+  <button class="tab-btn" onclick="switchTab('safety', this)">3. Preclinical safety screen</button>
+  <button class="tab-btn" onclick="switchTab('science', this)">4. Validation &amp; audit log</button>
 </div>
 
 <!-- ==================== TAB 1: STROKE ==================== -->
 <div id="panel-stroke" class="panel active">
   <div class="controls-bar">
-    <button id="stroke-auto" class="autoplay-btn" onclick="toggleAutoPlay('stroke')">▶ Auto-Play Demo</button>
-    <button id="btn-stroke_healthy" class="step-btn" onclick="manualStep('stroke_healthy', 'stroke', this)">
-      1. Healthy Brain <small>Sugar fires MN9</small>
-    </button>
-    <button id="btn-stroke_damaged" class="step-btn" onclick="manualStep('stroke_damaged', 'stroke', this)">
-      2. Stroke (Kill 3 Hubs) <small>Exact 3 RED hubs</small>
-    </button>
-    <button id="btn-stroke_repaired" class="step-btn" onclick="manualStep('stroke_repaired', 'stroke', this)">
-      3. Blue Team Detour Fix <small>4 BLUE detours</small>
-    </button>
-    <button id="btn-stroke_scrambled" class="step-btn" onclick="manualStep('stroke_scrambled', 'stroke', this)">
-      4. Scrambled Control <small>Proves 0.0 Hz</small>
-    </button>
+    <div class="seg-group">
+      <button id="btn-stroke_healthy" class="step-btn" onclick="manualStep('stroke_healthy', 'stroke', this)">
+        1. Healthy brain <small>Sugar input drives MN9</small>
+      </button>
+      <button id="btn-stroke_damaged" class="step-btn" onclick="manualStep('stroke_damaged', 'stroke', this)">
+        2. Hub lesion <small>3 command hubs ablated</small>
+      </button>
+      <button id="btn-stroke_repaired" class="step-btn" onclick="manualStep('stroke_repaired', 'stroke', this)">
+        3. Detour repair <small>4 surviving detours boosted</small>
+      </button>
+      <button id="btn-stroke_scrambled" class="step-btn" onclick="manualStep('stroke_scrambled', 'stroke', this)">
+        4. Scrambled control <small>Degree-preserving null (0.0 Hz)</small>
+      </button>
+    </div>
+    <button id="stroke-auto" class="autoplay-btn" onclick="toggleAutoPlay('stroke')">Auto-play demo</button>
   </div>
 
-  <!-- Evaluator Custom Stroke Tester -->
   <div class="custom-lab">
-    <label>⚡ Evaluator Live Stress-Test:</label>
-    <span>Stroke Circuit:</span>
-    <select id="stroke-circuit" onchange="switchStrokeCircuit()" style="border-color:var(--cyan);">
-      <option value="mn9" selected>Feeding Mouth Reflex (MN9 + 3D Body)</option>
-      <option value="dna02">Locomotor Steering (DNa02 Left Hemiparesis!)</option>
-    </select>
-    <span>Attack Set:</span>
-    <select id="custom-stroke-mode">
-      <option value="3hubs">3 Command Hubs (Stroke)</option>
-      <option value="1hub">1 Command Hub Only</option>
-      <option value="rand10">10 Random Active Neurons (Control!)</option>
-    </select>
-    <span>Blue Team Detour Boost:</span>
-    <select id="custom-stroke-boost">
-      <option value="0">0 mV (No Repair)</option>
-      <option value="3">+3.0 mV (Half Boost)</option>
-      <option value="6" selected>+6.0 mV (Full Repair)</option>
-    </select>
-    <button class="run-custom-btn" onclick="runCustomStroke()">Run Custom Test Live</button>
+    <div class="field-col">
+      <label for="stroke-circuit">Stroke circuit</label>
+      <select id="stroke-circuit" onchange="switchStrokeCircuit()">
+        <option value="mn9" selected>Feeding reflex (MN9 + 3D body)</option>
+        <option value="dna02">Locomotor steering (DNa02)</option>
+      </select>
+    </div>
+    <div class="field-col">
+      <label for="custom-stroke-mode">Attack set</label>
+      <select id="custom-stroke-mode">
+        <option value="3hubs">3 command hubs</option>
+        <option value="1hub">1 command hub</option>
+        <option value="rand10">10 random active neurons (control)</option>
+      </select>
+    </div>
+    <div class="field-col">
+      <label for="custom-stroke-boost">Detour membrane bias</label>
+      <select id="custom-stroke-boost">
+        <option value="0">0 mV (no repair)</option>
+        <option value="3">+3.0 mV (half boost)</option>
+        <option value="6" selected>+6.0 mV (full repair)</option>
+      </select>
+    </div>
+    <button class="run-custom-btn" onclick="runCustomStroke()">Run test</button>
   </div>
 
   <div class="grid-2">
     <div class="card">
       <div class="card-title">
-        <span>Live Inside the 138,639-Neuron Fly Brain</span>
+        <div class="title-left">
+          <span>Whole-brain circuit view</span>
+          <div class="brain-legend">
+            <span class="leg-item"><span class="leg-dot" style="background:var(--viz-red);"></span>Attacked</span>
+            <span class="leg-item"><span class="leg-dot" style="background:var(--viz-blue);"></span>Repaired</span>
+            <span class="leg-item"><span class="leg-dot" style="background:var(--viz-green);"></span>Output</span>
+          </div>
+        </div>
         <div class="view-toolbar">
           <button class="v-btn active" onclick="setAngle('stroke', 'front', this)">Front 0°</button>
-          <button class="v-btn" onclick="setAngle('stroke', 'turn_pos', this)">3D +30°</button>
-          <button class="v-btn" onclick="setAngle('stroke', 'turn_neg', this)">3D -30°</button>
-          <button id="zoom-stroke" class="v-btn" onclick="toggleZoom('stroke', this)">🔍 2.1× Zoom</button>
+          <button class="v-btn" onclick="setAngle('stroke', 'turn_pos', this)">+30°</button>
+          <button class="v-btn" onclick="setAngle('stroke', 'turn_neg', this)">-30°</button>
+          <button id="zoom-stroke" class="v-btn" onclick="toggleZoom('stroke', this)">2.1× zoom</button>
         </div>
       </div>
       <div class="metric-header">
@@ -844,94 +895,109 @@ HTML_PAGE = r"""<!DOCTYPE html>
         <div id="stroke-badge" class="badge ok">Loading...</div>
       </div>
       <div id="stroke-ids" class="ids-strip">Neuron IDs: --</div>
-      <div id="stroke-note" class="note-box">Initializing live whole-brain connectome view...</div>
-      <img id="stroke-brain-img" class="brain-img" alt="Live Brain View">
+      <div id="stroke-note" class="note-box">Initializing connectome view...</div>
+      <img id="stroke-brain-img" class="brain-img" alt="Whole-brain view">
       <div class="scrubber-bar">
-        <button id="wave-stroke" class="v-btn" onclick="replayWave('stroke')">▶ Replay Spike Wave</button>
+        <button id="wave-stroke" class="v-btn" onclick="replayWave('stroke')">Replay wave</button>
         <input id="slider-stroke" type="range" min="0" max="300" step="30" value="300" oninput="scrubTime('stroke', this.value)">
         <span id="tlabel-stroke">t = 300 / 300 ms</span>
       </div>
-      <div class="canvas-label"><span>Live Step Comparison (40 Hz = Minimum Needed to Eat)</span><span id="stroke-time"></span></div>
+      <div class="canvas-label"><span>Step comparison (40 Hz feeding threshold)</span><span id="stroke-time" class="mono"></span></div>
       <canvas id="stroke-bars" width="660" height="125"></canvas>
     </div>
 
     <div class="card">
-      <div class="card-title"><span>3D MuJoCo Fly Body + Slow-Motion Brain Video</span></div>
+      <div class="card-title">
+        <div class="title-left">
+          <span>Motor readout and spike trace</span>
+          <span class="info-tip" tabindex="0">i
+            <span class="info-tip-pop">Evaluator control: select "10 random active neurons (control)" with 0 mV boost. MN9 remains near baseline (~90–103 Hz), whereas ablating 3 command hubs suppresses firing.</span>
+          </span>
+        </div>
+      </div>
       <div class="dual-video-grid">
         <div class="vid-box">
-          <label>3D MuJoCo Fly Body (Mouth Reflex)</label>
           <video id="stroke-body-video" controls autoplay loop muted playsinline preload="auto">
             <source src="/media/female_healthy.mp4" type="video/mp4">
           </video>
+          <div class="vid-caption">MuJoCo 3D fly body (proboscis reflex)</div>
         </div>
         <div class="vid-box">
-          <label>Whole-Brain Attack &amp; Repair Story</label>
           <video id="stroke-story-video" controls autoplay loop muted playsinline preload="auto">
             <source src="/media/stroke_brain_story.mp4" type="video/mp4">
           </video>
+          <div class="vid-caption">Whole-brain lesion and detour trajectory</div>
         </div>
       </div>
       <div class="canvas-label">
-        <span>Mouth Motor Neuron (MN9) Real Firing Trace (0–300 ms)</span>
-        <span id="stroke-spk-cnt">Spikes: --</span>
+        <span>MN9 motor neuron firing trace (0–300 ms)</span>
+        <span id="stroke-spk-cnt" class="mono">Spikes: --</span>
       </div>
       <canvas id="stroke-osc" width="660" height="120"></canvas>
-      <div class="note-box" style="margin-top:10px; margin-bottom:0; border-left-color:#22c55e;">
-        <b>Tip for Evaluator:</b> Try selecting <i>"10 Random Active Neurons (Control!)"</i> above with 0 mV boost — MN9 keeps firing (~90–103 Hz), proving live why random damage spares feeding while cutting just 3 Stroke hubs paralyzes it!
-      </div>
     </div>
   </div>
 
   <div class="card chart-full">
-    <div class="card-title"><span>20-Seed Statistical Proof: Stroke Hub Lesion vs. Random Control</span></div>
-    <img src="/media/stroke_lesion_repair.png" alt="Stroke Benchmark Chart">
+    <div class="card-title"><span>20-seed stroke hub lesion vs. random control benchmark</span></div>
+    <img src="/media/stroke_lesion_repair.png" alt="Stroke benchmark chart">
   </div>
 </div>
 
 <!-- ==================== TAB 2: PARKINSON'S ==================== -->
 <div id="panel-pd" class="panel">
   <div class="controls-bar">
-    <button id="pd-auto" class="autoplay-btn" onclick="toggleAutoPlay('pd')">▶ Auto-Play Demo</button>
-    <button id="btn-pd_healthy" class="step-btn" onclick="manualStep('pd_healthy', 'pd', this)">
-      1. Healthy Dopamine <small>353 Cyan DANs intact</small>
-    </button>
-    <button id="btn-pd_damaged" class="step-btn" onclick="manualStep('pd_damaged', 'pd', this)">
-      2. 30% Dopamine Loss <small>106 RED dead -> Tremor!</small>
-    </button>
-    <button id="btn-pd_repaired" class="step-btn" onclick="manualStep('pd_repaired', 'pd', this)">
-      3. Synaptic Cooling Fix <small>3 BLUE cooled (0.33x)</small>
-    </button>
+    <div class="seg-group">
+      <button id="btn-pd_healthy" class="step-btn" onclick="manualStep('pd_healthy', 'pd', this)">
+        1. Healthy baseline <small>353 dopaminergic neurons intact</small>
+      </button>
+      <button id="btn-pd_damaged" class="step-btn" onclick="manualStep('pd_damaged', 'pd', this)">
+        2. 30% dopaminergic loss <small>106 neurons ablated</small>
+      </button>
+      <button id="btn-pd_repaired" class="step-btn" onclick="manualStep('pd_repaired', 'pd', this)">
+        3. Synaptic cooling <small>3 drivers scaled (0.33×)</small>
+      </button>
+    </div>
+    <button id="pd-auto" class="autoplay-btn" onclick="toggleAutoPlay('pd')">Auto-play demo</button>
   </div>
 
-  <!-- Evaluator Custom Parkinson's Tester -->
   <div class="custom-lab">
-    <label>⚡ Evaluator Live Stress-Test:</label>
-    <span>Dopamine Cell Loss %:</span>
-    <select id="custom-pd-loss">
-      <option value="10">10% Loss (35 DANs dead)</option>
-      <option value="20">20% Loss (71 DANs dead)</option>
-      <option value="30" selected>30% Loss (106 DANs dead)</option>
-      <option value="50">50% Loss (176 DANs dead)</option>
-    </select>
-    <span>Synaptic Cooling Strength:</span>
-    <select id="custom-pd-cool">
-      <option value="1.0">1.00× (No Cooling)</option>
-      <option value="0.50">0.50× (Mild Cooling)</option>
-      <option value="0.33" selected>0.33× (Standard Cooling)</option>
-      <option value="0.15">0.15× (Strong Cooling)</option>
-    </select>
-    <button class="run-custom-btn" onclick="runCustomPD()">Run Custom Test Live</button>
+    <div class="field-col">
+      <label for="custom-pd-loss">Dopamine cell loss</label>
+      <select id="custom-pd-loss">
+        <option value="10">10% loss (35 DANs)</option>
+        <option value="20">20% loss (71 DANs)</option>
+        <option value="30" selected>30% loss (106 DANs)</option>
+        <option value="50">50% loss (176 DANs)</option>
+      </select>
+    </div>
+    <div class="field-col">
+      <label for="custom-pd-cool">Synaptic cooling factor</label>
+      <select id="custom-pd-cool">
+        <option value="1.0">1.00× (none)</option>
+        <option value="0.50">0.50× (mild)</option>
+        <option value="0.33" selected>0.33× (standard)</option>
+        <option value="0.15">0.15× (strong)</option>
+      </select>
+    </div>
+    <button class="run-custom-btn" onclick="runCustomPD()">Run test</button>
   </div>
 
   <div class="grid-2">
     <div class="card">
       <div class="card-title">
-        <span>Live Inside the Fly Brain (353 Dopamine Neurons)</span>
+        <div class="title-left">
+          <span>Dopaminergic circuit view (353 neurons)</span>
+          <div class="brain-legend">
+            <span class="leg-item"><span class="leg-dot" style="background:var(--viz-red);"></span>Attacked</span>
+            <span class="leg-item"><span class="leg-dot" style="background:var(--viz-blue);"></span>Repaired</span>
+            <span class="leg-item"><span class="leg-dot" style="background:var(--viz-green);"></span>Output</span>
+          </div>
+        </div>
         <div class="view-toolbar">
           <button class="v-btn active" onclick="setAngle('pd', 'front', this)">Front 0°</button>
-          <button class="v-btn" onclick="setAngle('pd', 'turn_pos', this)">3D +30°</button>
-          <button class="v-btn" onclick="setAngle('pd', 'turn_neg', this)">3D -30°</button>
-          <button id="zoom-pd" class="v-btn" onclick="toggleZoom('pd', this)">🔍 2.1× Zoom</button>
+          <button class="v-btn" onclick="setAngle('pd', 'turn_pos', this)">+30°</button>
+          <button class="v-btn" onclick="setAngle('pd', 'turn_neg', this)">-30°</button>
+          <button id="zoom-pd" class="v-btn" onclick="toggleZoom('pd', this)">2.1× zoom</button>
         </div>
       </div>
       <div class="metric-header">
@@ -939,186 +1005,206 @@ HTML_PAGE = r"""<!DOCTYPE html>
         <div id="pd-badge" class="badge ok">Ready</div>
       </div>
       <div id="pd-ids" class="ids-strip">Neuron IDs: --</div>
-      <div id="pd-note" class="note-box">Click Step 1 above or pick custom % loss to test Parkinson's disinhibition live!</div>
-      <img id="pd-brain-img" class="brain-img" alt="Parkinson Live Brain View">
+      <div id="pd-note" class="note-box">Select a step above or configure custom ablation parameters.</div>
+      <img id="pd-brain-img" class="brain-img" alt="Dopaminergic circuit view">
       <div class="scrubber-bar">
-        <button id="wave-pd" class="v-btn" onclick="replayWave('pd')">▶ Replay Spike Wave</button>
+        <button id="wave-pd" class="v-btn" onclick="replayWave('pd')">Replay wave</button>
         <input id="slider-pd" type="range" min="0" max="300" step="30" value="300" oninput="scrubTime('pd', this.value)">
         <span id="tlabel-pd">t = 300 / 300 ms</span>
       </div>
-      <div class="canvas-label"><span>Live Comparison (Red Dashed Line = 130% Seizure Limit)</span><span id="pd-time"></span></div>
+      <div class="canvas-label"><span>Step comparison (130% ceiling)</span><span id="pd-time" class="mono"></span></div>
       <canvas id="pd-bars" width="660" height="125"></canvas>
     </div>
 
     <div class="card">
-      <div class="card-title"><span>Slow-Motion Parkinson's Brain Video (0–300 ms Wave)</span></div>
-      <video id="pd-video" controls autoplay loop muted playsinline preload="auto" style="margin-bottom:10px;">
+      <div class="card-title">
+        <div class="title-left">
+          <span>Trajectory playback and spike trace</span>
+          <span class="info-tip" tabindex="0">i
+            <span class="info-tip-pop">Ablating 30% of dopaminergic neurons (106 cells) removes inhibitory gating and elevates downstream firing past the 130% threshold. Scaling 3 drivers (0.33×) restores baseline range.</span>
+          </span>
+        </div>
+      </div>
+      <video id="pd-video" controls autoplay loop muted playsinline preload="auto">
         <source src="/media/parkinsons_brain_story.mp4" type="video/mp4">
       </video>
+      <div class="vid-caption">Whole-brain dopaminergic ablation wave (0–300 ms)</div>
       <div class="canvas-label">
-        <span>Motor Output (MBON-4306) Real Spike Trace (0–300 ms)</span>
-        <span id="pd-spk-cnt">Spikes: --</span>
+        <span>Downstream readout spike trace (0–300 ms)</span>
+        <span id="pd-spk-cnt" class="mono">Spikes: --</span>
       </div>
       <canvas id="pd-osc" width="660" height="120"></canvas>
-      <div class="note-box" style="margin-top:10px; margin-bottom:0; border-left-color:#ef4444;">
-        <b>Plain-English Analogy (Cut Car Brakes):</b> Dopamine acts like the brakes on movement. Killing 30% of dopamine cells (106 RED) snaps the brakes → motor output spikes past 130% (Parkinsonian Tremor!). Applying Synaptic Cooling (0.33×) calms it safely back under threshold!
-      </div>
     </div>
   </div>
 
   <div class="card chart-full">
-    <div class="card-title"><span>20-Seed Statistical Proof: PPL1 Cluster Collapse &amp; Repair Benchmark</span></div>
-    <img src="/media/dan_v2.png" alt="Parkinson's Benchmark Chart">
+    <div class="card-title"><span>20-seed PPL1 cluster vulnerability and repair benchmark</span></div>
+    <img src="/media/dan_v2.png" alt="Dopaminergic loss benchmark chart">
   </div>
 </div>
 
 <!-- ==================== TAB 3: PRECLINICAL DRUG & STIM SAFETY FILTER ==================== -->
 <div id="panel-safety" class="panel">
   <div class="safety-banner">
-    <b>Why Pharma &amp; Biomedical R&amp;D Need This:</b> Over <b>90% of CNS drugs fail</b> in human trials, while testing combinations in live mice takes months and sacrifices animals.
-    ConnectomeLab runs an in-silico <b>Preclinical Safety Filter</b> (~1–2 seconds per trial, $0, 0 animals) to reject excitotoxic overdoses (<b>&gt;130% Seizure Gate</b>) and over-sedation (<b>&lt;70% Bradykinesia Floor</b>) <i>before</i> wet-lab trials.
+    ConnectomeLab screens candidate circuit perturbations in-silico (~1–2 s per trial) against an excitotoxicity ceiling (&gt;130% of baseline) and a hypo-activity floor (&lt;70% of baseline).
   </div>
 
   <div class="stat-row">
-    <div class="stat-box"><div class="num" style="color:#ef4444;">&gt;90%</div><div class="lbl">CNS Drugs Fail Animal -> Human Trials</div></div>
-    <div class="stat-box"><div class="num" style="color:#38bdf8;">~1–2 s</div><div class="lbl">Screen Time per Dose (vs Weeks in Mice)</div></div>
-    <div class="stat-box"><div class="num" style="color:#22c55e;">70%–130%</div><div class="lbl">Safe Therapeutic Recovery Window</div></div>
-    <div class="stat-box"><div class="num" style="color:#f59e0b;">0 Animals</div><div class="lbl">Ethical Virtual Pre-Screening</div></div>
+    <div class="stat-box"><div class="num">&gt;90%</div><div class="lbl">CNS drug clinical attrition</div></div>
+    <div class="stat-box"><div class="num">~1–2 s</div><div class="lbl">Screen latency per condition</div></div>
+    <div class="stat-box"><div class="num">70%–130%</div><div class="lbl">Target therapeutic window</div></div>
+    <div class="stat-box"><div class="num">0 animals</div><div class="lbl">In-silico pre-screening</div></div>
   </div>
 
   <div class="preset-row">
     <button class="preset-btn danger" onclick="runSafetyPreset('pd', 'Wrong Drug: Blind Boost (12)', 'Excitatory (+6mV, 3.0x)', 6.0, 3.0, 12, false, this)">
-      1. Wrong PD Drug (Blind Boost)
-      <small>+6mV, 3.0x on 12 nodes -> Triggers ~248% Seizure!</small>
+      1. Blind excitatory boost
+      <small>+6 mV, 3.0× on 12 nodes (overdrive)</small>
     </button>
     <button class="preset-btn safe" onclick="runSafetyPreset('pd', 'Defender++ Cooling (6 nodes)', 'Precision Cooling (0.33x)', 0.0, 0.33, 6, false, this)">
-      2. Safe PD Dose (0.33x Cooling)
-      <small>Cools 6 runaway drivers -> ~96% Calm Recovery (PASS)</small>
+      2. Scaled cooling (0.33×)
+      <small>6 driver nodes within target window</small>
     </button>
     <button class="preset-btn warn" onclick="runSafetyPreset('pd', 'Over-Sedated Block (0.10x, 12)', 'Excessive Cooling (0.10x)', 0.0, 0.10, 12, false, this)">
-      3. Excessive PD Block (Over-Sedation)
-      <small>0.10x on 12 nodes -> Drops ~42% (REJECT: Bradykinesia)</small>
+      3. Excessive block (0.10×)
+      <small>12 nodes below 70% floor</small>
     </button>
     <button class="preset-btn safe" onclick="runSafetyPreset('stroke', 'Defender++ (+6 mV, 3.0x)', 'Optimal 2-Step Vicariation', 6.0, 3.0, 4, false, this)">
-      4. Safe Stroke Detour (+6mV, 3.0x)
-      <small>4 surviving detours -> ~80 Hz Safe Movement (PASS)</small>
+      4. Stroke detour (+6 mV, 3.0×)
+      <small>4 surviving detours (~80 Hz)</small>
     </button>
     <button class="preset-btn danger" onclick="runSafetyPreset('stroke', 'Overdose (+6.9 mV, 15x)', 'Excitotoxic Over-Boost', 6.9, 15.0, 4, false, this)">
-      5. Stroke Overdose (+6.9mV, 15x)
-      <small>Over-drives detours -> &gt;170% Excitotoxic Seizure!</small>
+      5. Stroke overdrive (+6.9 mV, 15×)
+      <small>Exceeds 130% ceiling</small>
     </button>
   </div>
 
   <div class="custom-lab">
-    <label>🧪 Custom Preclinical Compound / DBS Tester:</label>
-    <span>Disease:</span>
-    <select id="safety-scenario">
-      <option value="pd">Parkinson's (30% DAN Loss -> MBON-4306)</option>
-      <option value="stroke">Focal Stroke (3 Command Hubs Dead -> MN9)</option>
-    </select>
-    <span>Membrane Bias:</span>
-    <select id="safety-bias">
-      <option value="0" selected>0.0 mV (Weight Only)</option>
-      <option value="2">+2.0 mV</option>
-      <option value="4">+4.0 mV</option>
-      <option value="6">+6.0 mV</option>
-      <option value="6.9">+6.9 mV (Max)</option>
-    </select>
-    <span>Synaptic Gain Dose:</span>
-    <select id="safety-gain">
-      <option value="0.10">0.10× (Heavy Cooling)</option>
-      <option value="0.33" selected>0.33× (Defender++ Cooling)</option>
-      <option value="0.70">0.70× (Mild Cooling)</option>
-      <option value="1.00">1.00× (Untreated)</option>
-      <option value="1.50">1.50× (Mild Boost)</option>
-      <option value="3.00">3.00× (Strong Boost)</option>
-      <option value="8.00">8.00× (Overdrive)</option>
-      <option value="15.0">15.0× (Toxic Overdose)</option>
-    </select>
-    <span>Target Neurons:</span>
-    <select id="safety-targets">
-      <option value="3">3 Neurons</option>
-      <option value="4">4 Neurons</option>
-      <option value="6" selected>6 Neurons</option>
-      <option value="12">12 Neurons (Budget Cap)</option>
-    </select>
-    <label style="color:var(--amber);"><input id="safety-scramble" type="checkbox"> Scrambled Wiring Null</label>
-    <button class="run-custom-btn" onclick="runCustomSafety()">Run Safety Gate Live</button>
+    <div class="field-col">
+      <label for="safety-scenario">Scenario</label>
+      <select id="safety-scenario">
+        <option value="pd">Dopaminergic loss (30%)</option>
+        <option value="stroke">Focal stroke (3 command hubs)</option>
+      </select>
+    </div>
+    <div class="field-col">
+      <label for="safety-bias">Membrane bias</label>
+      <select id="safety-bias">
+        <option value="0" selected>0.0 mV (weight only)</option>
+        <option value="2">+2.0 mV</option>
+        <option value="4">+4.0 mV</option>
+        <option value="6">+6.0 mV</option>
+        <option value="6.9">+6.9 mV (max)</option>
+      </select>
+    </div>
+    <div class="field-col">
+      <label for="safety-gain">Synaptic gain</label>
+      <select id="safety-gain">
+        <option value="0.10">0.10× (heavy cooling)</option>
+        <option value="0.33" selected>0.33× (standard cooling)</option>
+        <option value="0.70">0.70× (mild cooling)</option>
+        <option value="1.00">1.00× (untreated)</option>
+        <option value="1.50">1.50× (mild boost)</option>
+        <option value="3.00">3.00× (strong boost)</option>
+        <option value="8.00">8.00× (overdrive)</option>
+        <option value="15.0">15.0× (overdose)</option>
+      </select>
+    </div>
+    <div class="field-col">
+      <label for="safety-targets">Target neurons</label>
+      <select id="safety-targets">
+        <option value="3">3 neurons</option>
+        <option value="4">4 neurons</option>
+        <option value="6" selected>6 neurons</option>
+        <option value="12">12 neurons (budget cap)</option>
+      </select>
+    </div>
+    <label class="check-col"><input id="safety-scramble" type="checkbox"> Scrambled wiring null</label>
+    <button class="run-custom-btn" onclick="runCustomSafety()">Run test</button>
   </div>
 
   <div class="grid-2">
     <div class="card">
       <div class="card-title">
-        <span>Live Preclinical Gate Decision (Real 138k Connectome)</span>
-        <span id="safety-time" style="color:var(--muted); font-size:11.5px;">Ready</span>
+        <span>Safety gate decision (138,639-neuron connectome)</span>
+        <span id="safety-time" class="mono" style="color:var(--muted); font-size:12px;">Ready</span>
       </div>
       <div class="metric-header">
-        <div><span id="safety-hz" class="hz-big">--</span><span class="hz-unit">Hz</span> <span id="safety-pct" style="font-size:16px; font-weight:700; color:var(--muted); margin-left:8px;">(--% of healthy)</span></div>
-        <div id="safety-badge" class="badge ok">Pick Candidate Above</div>
+        <div><span id="safety-hz" class="hz-big">--</span><span class="hz-unit">Hz</span> <span id="safety-pct" class="mono" style="font-size:14px; font-weight:500; color:var(--muted); margin-left:8px;">(--% of baseline)</span></div>
+        <div id="safety-badge" class="badge ok">Select preset</div>
       </div>
       <div id="safety-verdict-box" class="verdict-box">
-        <div id="safety-verdict-title" class="verdict-title">Click any preset button above to run a live screening trial</div>
-        <div id="safety-verdict-sub" class="verdict-sub">The safety gate tests the candidate on the 138,639-neuron connectome and flags seizures (&gt;130%), paralysis, or over-sedation (&lt;70%) immediately.</div>
+        <div id="safety-verdict-title" class="verdict-title">Select a preset or run a custom configuration</div>
+        <div id="safety-verdict-sub" class="verdict-sub">Evaluates candidate parameters against the 70%–130% therapeutic window.</div>
       </div>
-      <div class="canvas-label"><span>Live Therapeutic Window Gauge (% of Healthy Baseline)</span><span>Green Zone = Safe Target</span></div>
+      <div class="canvas-label"><span>Therapeutic window gauge (% of baseline)</span><span>Target: 70%–130%</span></div>
       <canvas id="safety-gauge" width="660" height="125"></canvas>
-      <div class="canvas-label"><span>Target Motor Spike Trace (0–300 ms)</span><span id="safety-spk-cnt">Spikes: --</span></div>
+      <div class="canvas-label"><span>Target readout spike trace (0–300 ms)</span><span id="safety-spk-cnt" class="mono">Spikes: --</span></div>
       <canvas id="safety-osc" width="660" height="115"></canvas>
     </div>
 
     <div class="card">
-      <div class="card-title"><span>Anatomical Brain Snapshot During Candidate Screen</span></div>
-      <div id="safety-ids" class="ids-strip">Target Neuron IDs: --</div>
-      <img id="safety-brain-img" class="brain-img" alt="Preclinical Screen Brain View">
-      <div class="note-box" style="margin-top:10px; margin-bottom:0; border-left-color:#38bdf8;">
-        <b>How to Explain This to Evaluators:</b> Red circles show damaged cells (stroke hubs or dead dopamine neurons). Blue circles show the exact <code>&lt;= 12</code> target sites modulated by the candidate therapy. Green readout spikes measure efficacy and seizure risk live.
+      <div class="card-title">
+        <div class="title-left">
+          <span>Anatomical brain snapshot</span>
+          <div class="brain-legend">
+            <span class="leg-item"><span class="leg-dot" style="background:var(--viz-red);"></span>Attacked</span>
+            <span class="leg-item"><span class="leg-dot" style="background:var(--viz-blue);"></span>Repaired</span>
+            <span class="leg-item"><span class="leg-dot" style="background:var(--viz-green);"></span>Output</span>
+          </div>
+          <span class="info-tip" tabindex="0">i
+            <span class="info-tip-pop">Red markers indicate ablated cells; blue markers indicate &lt;= 12 modulated target sites; green readout traces measure efficacy and ceiling compliance.</span>
+          </span>
+        </div>
       </div>
+      <div id="safety-ids" class="ids-strip">Target neuron IDs: --</div>
+      <img id="safety-brain-img" class="brain-img" alt="Preclinical screen brain view">
     </div>
   </div>
 
-  <div class="card chart-full" style="margin-bottom:16px;">
-    <div class="card-title"><span>5-Seed Preclinical Therapeutic Window Benchmark (Saved Empirical Sweep)</span></div>
-    <img src="/media/preclinical_safety_window.png" alt="Preclinical Therapeutic Window Chart">
+  <div class="card chart-full" style="margin-bottom:24px;">
+    <div class="card-title"><span>5-seed therapeutic window sweep</span></div>
+    <img src="/media/preclinical_safety_window.png" alt="Preclinical therapeutic window chart">
   </div>
 
-  <div class="card" style="margin-bottom:16px;">
+  <div class="card" style="margin-bottom:24px;">
     <div class="card-title">
-      <span>🎯 Application #2: In-Silico Surgical / DBS Target Discovery Planner (Exact 18-Digit Neuron GPS)</span>
+      <span>In-silico target discovery planner (18-digit FlyWire IDs)</span>
       <div class="view-toolbar">
-        <button class="v-btn active" onclick="loadDbsPlan('stroke_dna02', this)">Locomotor Stroke (DNa02)</button>
-        <button class="v-btn" onclick="loadDbsPlan('stroke_mn9', this)">Feeding Stroke (MN9)</button>
-        <button class="v-btn" onclick="loadDbsPlan('pd_mbon', this)">Parkinson's Tremor (MBON)</button>
+        <button class="v-btn active" onclick="loadDbsPlan('stroke_dna02', this)">Locomotor stroke (DNa02)</button>
+        <button class="v-btn" onclick="loadDbsPlan('stroke_mn9', this)">Feeding stroke (MN9)</button>
+        <button class="v-btn" onclick="loadDbsPlan('pd_mbon', this)">Dopaminergic loss</button>
       </div>
     </div>
-    <div id="dbs-tipping-box" class="note-box" style="border-left-color:#22c55e;">
-      <b>Structural Reserve &amp; Tipping Point:</b> Loading exact target discovery plan...
+    <div id="dbs-tipping-box" class="note-box">
+      Loading target discovery plan...
     </div>
     <table class="log-table">
       <thead>
-        <tr><th>Rank</th><th>Clinical Priority</th><th>FlyWire 18-Digit Neuron ID</th><th>Anatomical Cell Type</th><th>Region / Class</th><th>2-Step Score</th><th>Direct Synapses</th><th>Recommended Modulation</th></tr>
+        <tr><th>Rank</th><th>Priority</th><th>FlyWire 18-digit ID</th><th>Cell type</th><th>Region / class</th><th>2-step score</th><th>Direct synapses</th><th>Modulation</th></tr>
       </thead>
       <tbody id="dbs-plan-tbody">
-        <tr><td colspan="8" style="color:var(--muted);">Loading DBS target GPS shortlist...</td></tr>
+        <tr><td colspan="8" style="color:var(--muted);">Loading target shortlist...</td></tr>
       </tbody>
     </table>
   </div>
 
-  <div class="card chart-full" style="margin-bottom:16px;">
-    <div class="card-title"><span>Multi-Symptom (MN9 + DNa02 Locomotor) &amp; Cross-Sex Connectome Benchmark (Female 138k vs. Male 211k)</span></div>
-    <img src="/media/locomotor_and_sex_benchmark.png" alt="Locomotor and Cross-Sex Stroke Chart">
+  <div class="card chart-full" style="margin-bottom:24px;">
+    <div class="card-title"><span>Multi-symptom (MN9 + DNa02) and cross-sex benchmark (female 138k vs. male 211k)</span></div>
+    <img src="/media/locomotor_and_sex_benchmark.png" alt="Locomotor and cross-sex chart">
   </div>
 
   <div class="card">
     <div class="card-title">
-      <span>Multi-Seed Preclinical Screening Ledger (5 Seeds per Candidate, Real Simulation Outputs)</span>
-      <button class="run-custom-btn" onclick="exportCSV()">⬇ Export Session CSV</button>
+      <span>Multi-seed screening ledger (5 seeds per condition)</span>
+      <button class="run-custom-btn" onclick="exportCSV()">Export CSV</button>
     </div>
     <table class="log-table">
       <thead>
-        <tr><th>Disease</th><th>Candidate Intervention</th><th>Mechanism</th><th>Output (Mean ± SD)</th><th>% Healthy</th><th>Pass Rate</th><th>Safety Gate Verdict</th></tr>
+        <tr><th>Scenario</th><th>Intervention</th><th>Mechanism</th><th>Output (mean ± SD)</th><th>% baseline</th><th>Pass rate</th><th>Verdict</th></tr>
       </thead>
       <tbody id="safety-ledger-tbody">
-        <tr><td colspan="7" style="color:var(--muted);">Loading empirical 5-seed screening ledger...</td></tr>
+        <tr><td colspan="7" style="color:var(--muted);">Loading screening ledger...</td></tr>
       </tbody>
     </table>
   </div>
@@ -1352,28 +1438,28 @@ function drawOscilloscope(canvasId, trace, badge, isPd) {
   const c = document.getElementById(canvasId);
   const ctx = c.getContext('2d');
   const W = c.width, H = c.height;
-  const padL = 42, padR = 12, padT = 12, padB = 20;
+  const padL = 48, padR = 12, padT = 12, padB = 22;
   const plotW = W - padL - padR, plotH = H - padT - padB;
-  ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
 
   const maxHz = isPd ? 180 : 160;
   ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1;
-  ctx.fillStyle = '#475569'; ctx.font = '10px Segoe UI';
+  ctx.fillStyle = '#64748b'; ctx.font = '12px Inter, sans-serif';
   for (let hz = 0; hz <= maxHz; hz += 60) {
     const y = padT + plotH - (hz / maxHz) * plotH;
     ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
-    ctx.fillText(hz + ' Hz', 4, y + 3);
+    ctx.fillText(hz + ' Hz', 4, y + 4);
   }
   for (let ms = 0; ms <= 300; ms += 60) {
     const x = padL + (ms / 300) * plotW;
     ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, padT + plotH); ctx.stroke();
-    ctx.fillText(ms + 'ms', x - 12, H - 4);
+    ctx.fillText(ms + ' ms', x - 14, H - 4);
   }
 
-  const color = (badge === 'ok') ? '#22c55e' : (badge === 'bad' ? '#ef4444' : '#f59e0b');
+  const color = (badge === 'ok') ? '#2563eb' : (badge === 'bad' ? '#dc2626' : '#d97706');
   const bins = trace.bins_hz || [];
   if (bins.length) {
-    ctx.strokeStyle = color; ctx.lineWidth = 3;
+    ctx.strokeStyle = color; ctx.lineWidth = 1.5;
     ctx.beginPath();
     bins.forEach((val, i) => {
       const x = padL + ((i + 0.5) / bins.length) * plotW;
@@ -1383,14 +1469,14 @@ function drawOscilloscope(canvasId, trace, badge, isPd) {
     ctx.stroke();
   }
   const spikes = trace.spikes_ms || [];
-  ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+  ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.5;
   for (const t of spikes) {
     const x = padL + (t / 300) * plotW;
-    ctx.beginPath(); ctx.moveTo(x, padT + plotH - 15); ctx.lineTo(x, padT + plotH); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x, padT + plotH - 14); ctx.lineTo(x, padT + plotH); ctx.stroke();
   }
   if (spikes.length === 0) {
-    ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 12px Segoe UI';
-    ctx.fillText('FLATLINE (0.0 Hz — Zero Motor Spikes)', padL + plotW / 2 - 125, padT + plotH / 2);
+    ctx.fillStyle = '#64748b'; ctx.font = '500 12px Inter, sans-serif';
+    ctx.fillText('No motor spikes (0.0 Hz)', padL + plotW / 2 - 75, padT + plotH / 2);
   }
 }
 
@@ -1400,45 +1486,45 @@ function drawComparisonBars(prefix) {
   const W = c.width, H = c.height;
   const padL = 42, padR = 14, padT = 18, padB = 26;
   const plotW = W - padL - padR, plotH = H - padT - padB;
-  ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
 
   const items = (prefix === 'stroke')
     ? [
-        { key: 'healthy', label: '1. Healthy', col: '#22c55e' },
-        { key: 'damaged', label: '2. Stroke', col: '#ef4444' },
-        { key: 'repaired', label: '3. Repaired', col: '#38bdf8' },
-        { key: 'scrambled', label: '4. Scrambled', col: '#f59e0b' },
-        { key: 'custom', label: 'Custom Test', col: '#a855f7' },
+        { key: 'healthy', label: '1. Healthy', col: '#16a34a' },
+        { key: 'damaged', label: '2. Lesion', col: '#dc2626' },
+        { key: 'repaired', label: '3. Repaired', col: '#2563eb' },
+        { key: 'scrambled', label: '4. Scrambled', col: '#64748b' },
+        { key: 'custom', label: 'Custom', col: '#334155' },
       ]
     : [
-        { key: 'healthy', label: '1. Healthy', col: '#22c55e' },
-        { key: 'damaged', label: '2. Parkinson\'s', col: '#ef4444' },
-        { key: 'repaired', label: '3. Cooled Fix', col: '#38bdf8' },
-        { key: 'custom', label: 'Custom Test', col: '#a855f7' },
+        { key: 'healthy', label: '1. Healthy', col: '#16a34a' },
+        { key: 'damaged', label: '2. DAN loss', col: '#dc2626' },
+        { key: 'repaired', label: '3. Cooled', col: '#2563eb' },
+        { key: 'custom', label: 'Custom', col: '#334155' },
       ];
 
   const maxHz = (prefix === 'stroke') ? (document.getElementById('stroke-circuit').value === 'dna02' ? 110 : 130) : (store.pd.baselineHz ? Math.max(150, store.pd.baselineHz * 1.6) : 150);
   const threshHz = (prefix === 'stroke') ? (document.getElementById('stroke-circuit').value === 'dna02' ? 20 : 40) : (store.pd.baselineHz ? store.pd.baselineHz * 1.3 : 108.3);
-  const threshLabel = (prefix === 'stroke') ? (document.getElementById('stroke-circuit').value === 'dna02' ? '20 Hz Turn Threshold' : '40 Hz Eat Threshold') : '130% Seizure Cap (' + threshHz.toFixed(0) + ' Hz)';
+  const threshLabel = (prefix === 'stroke') ? (document.getElementById('stroke-circuit').value === 'dna02' ? '20 Hz turn threshold' : '40 Hz feeding threshold') : '130% ceiling (' + threshHz.toFixed(0) + ' Hz)';
   const ty = padT + plotH - (threshHz / maxHz) * plotH;
-  ctx.strokeStyle = '#ef4444'; ctx.setLineDash([6, 4]); ctx.lineWidth = 1.5;
+  ctx.strokeStyle = '#cbd5e1'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.5;
   ctx.beginPath(); ctx.moveTo(padL, ty); ctx.lineTo(W - padR, ty); ctx.stroke();
   ctx.setLineDash([]);
-  ctx.fillStyle = '#fca5a5'; ctx.font = 'bold 11px Segoe UI';
-  ctx.fillText(threshLabel, W - padR - 165, ty - 5);
+  ctx.fillStyle = '#64748b'; ctx.font = '12px Inter, sans-serif';
+  ctx.fillText(threshLabel, W - padR - 155, ty - 5);
 
   const slotW = plotW / items.length;
-  const barW = Math.min(64, slotW * 0.55);
+  const barW = Math.min(56, slotW * 0.5);
   items.forEach((it, idx) => {
     const val = store[prefix][it.key];
     const cx = padL + (idx + 0.5) * slotW;
-    ctx.fillStyle = '#334155'; ctx.font = 'bold 11px Segoe UI'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#64748b'; ctx.font = '12px Inter, sans-serif'; ctx.textAlign = 'center';
     ctx.fillText(it.label, cx, H - 7);
     if (val !== null) {
       const bh = Math.max(2, (Math.min(val, maxHz) / maxHz) * plotH);
       ctx.fillStyle = it.col;
       ctx.fillRect(cx - barW / 2, padT + plotH - bh, barW, bh);
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px Segoe UI';
+      ctx.fillStyle = '#0f172a'; ctx.font = '500 12px "IBM Plex Mono", monospace';
       ctx.fillText(val.toFixed(1) + ' Hz', cx, padT + plotH - bh - 5);
     }
   });
@@ -1566,43 +1652,37 @@ function drawTherapeuticGauge(data) {
   const c = document.getElementById('safety-gauge');
   const ctx = c.getContext('2d');
   const W = c.width, H = c.height;
-  const padL = 24, padR = 24, barY = 38, barH = 34;
+  const padL = 24, padR = 24, barY = 38, barH = 30;
   const plotW = W - padL - padR;
-  ctx.fillStyle = '#f8fafc'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
 
   const maxPct = Math.max(260, data.pct + 20);
   const toX = pct => padL + (Math.min(pct, maxPct) / maxPct) * plotW;
   const floorPct = data.scenario === 'stroke' ? (40.0 / Math.max(1, data.baseline_hz) * 100.0) : 70.0;
 
-  // Zones: Too Low (Amber), Safe Window (Green), Excitotoxic Seizure (Red)
-  ctx.fillStyle = 'rgba(245, 158, 11, 0.25)';
+  ctx.fillStyle = '#fef3c7';
   ctx.fillRect(padL, barY, toX(floorPct) - padL, barH);
-  ctx.fillStyle = 'rgba(34, 197, 94, 0.28)';
+  ctx.fillStyle = '#eff6ff';
   ctx.fillRect(toX(floorPct), barY, toX(130) - toX(floorPct), barH);
-  ctx.fillStyle = 'rgba(239, 68, 68, 0.28)';
+  ctx.fillStyle = '#fee2e2';
   ctx.fillRect(toX(130), barY, W - padR - toX(130), barH);
 
-  // Threshold labels
-  ctx.font = 'bold 11px Segoe UI'; ctx.fillStyle = '#b45309';
-  ctx.fillText(data.scenario === 'stroke' ? 'PARALYZED' : 'OVER-SEDATED', padL + 4, barY - 8);
-  ctx.fillStyle = '#15803d';
-  ctx.fillText('SAFE THERAPEUTIC WINDOW', toX(floorPct) + 6, barY - 8);
-  ctx.fillStyle = '#b91c1c';
-  ctx.fillText('SEIZURE / EXCITOTOXIC (>130%)', toX(130) + 8, barY - 8);
+  ctx.font = '12px Inter, sans-serif'; ctx.fillStyle = '#64748b';
+  ctx.fillText(data.scenario === 'stroke' ? 'Low' : 'Over-sedated', padL + 4, barY - 8);
+  ctx.fillText('Target window', toX(floorPct) + 6, barY - 8);
+  ctx.fillText('Above ceiling (>130%)', toX(130) + 8, barY - 8);
 
-  // 100% Healthy & 130% Cap markers
-  ctx.strokeStyle = '#64748b'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.5;
-  ctx.beginPath(); ctx.moveTo(toX(100), barY - 4); ctx.lineTo(toX(100), barY + barH + 14); ctx.stroke();
-  ctx.strokeStyle = '#dc2626'; ctx.setLineDash([]); ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(toX(130), barY - 4); ctx.lineTo(toX(130), barY + barH + 14); ctx.stroke();
+  ctx.strokeStyle = '#94a3b8'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(toX(100), barY - 4); ctx.lineTo(toX(100), barY + barH + 12); ctx.stroke();
+  ctx.strokeStyle = '#dc2626'; ctx.setLineDash([]); ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(toX(130), barY - 4); ctx.lineTo(toX(130), barY + barH + 12); ctx.stroke();
 
-  // Candidate Marker Needle
   const mx = toX(data.pct);
-  const col = data.badge === 'ok' ? '#16a34a' : (data.badge === 'bad' ? '#dc2626' : '#d97706');
+  const col = data.badge === 'ok' ? '#2563eb' : (data.badge === 'bad' ? '#dc2626' : '#d97706');
   ctx.fillStyle = col;
-  ctx.fillRect(mx - 4, barY - 4, 8, barH + 8);
-  ctx.fillStyle = '#0f172a'; ctx.font = 'bold 12px Segoe UI'; ctx.textAlign = 'center';
-  ctx.fillText(`${data.pct.toFixed(0)}% (${data.mean_hz.toFixed(1)} Hz)`, Math.min(W - 70, Math.max(70, mx)), barY + barH + 28);
+  ctx.fillRect(mx - 3, barY - 4, 6, barH + 8);
+  ctx.fillStyle = '#0f172a'; ctx.font = '500 12px "IBM Plex Mono", monospace'; ctx.textAlign = 'center';
+  ctx.fillText(`${data.pct.toFixed(0)}% (${data.mean_hz.toFixed(1)} Hz)`, Math.min(W - 70, Math.max(70, mx)), barY + barH + 26);
   ctx.textAlign = 'left';
 }
 

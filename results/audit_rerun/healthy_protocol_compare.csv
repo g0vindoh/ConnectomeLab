@@ -1,0 +1,4 @@
+protocol_label,seeds,n,per_seed_hz,mean_hz,sd_hz,r_poi_hz
+ROBUST_SEEDS (eat.json healthy_hz),1..8,8,"[106.67, 106.67, 106.67, 110.0, 106.67, 90.0, 103.33, 96.67]",103.3333,6.2361,150.0
+SWEEP_SEEDS (stroke_lesion_sweep.csv & rate_sweep.csv),10..14,5,"[80.0, 93.33, 96.67, 86.67, 103.33]",92.0,8.0554,150.0
+EVAL_SEEDS (8-seed block),100..107,8,"[103.33, 76.67, 86.67, 86.67, 86.67, 86.67, 90.0, 83.33]",87.5,7.0218,150.0

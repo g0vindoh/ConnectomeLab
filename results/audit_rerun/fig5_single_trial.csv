@@ -1,0 +1,2 @@
+seed,protocol,mn9_hz
+1,"virtual_fly/demo.py L71: brain.run(beh.stim, record=[beh.readout], seed=1), R_POI=150.0 Hz",106.6667
