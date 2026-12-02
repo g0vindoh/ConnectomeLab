@@ -26,11 +26,7 @@ FIG_DIR = FINAL_DIR
 DOCX_OUT = os.path.join(FINAL_DIR, "ConnectomeLab_Clinical_Disease_IEEE_Paper_FINAL.docx")
 PDF_OUT  = os.path.join(FINAL_DIR, "ConnectomeLab_Clinical_Disease_IEEE_Paper_FINAL.pdf")
 
-P = Paper(
-    FIG_DIR,
-    banner="ConnectomeLab Technical Manuscript  |  RV College of Engineering  |  Bengaluru, India",
-    banner_rgb=(0x00, 0x20, 0x60),
-)
+P = Paper(FIG_DIR)
 P.page_numbers()
 
 # ------------------------------------------------------------------ Title & Authors
@@ -123,14 +119,13 @@ P.p(
     "automated optimization search."
 )
 
-P.wide_fig(
+P.fig(
     "fig_architecture_final.png",
     "Fig. 1.",
     "ConnectomeLab architecture. Sensory spikes driven by 3D MuJoCo food contact or Poisson inputs enter a depth-3 causal "
     "subnetwork (13,131 of 138,639 neurons; slice vs full network ρ = 0.996 vs 136,708-neuron expanded network), integrate through the vectorized sparse LIF solver in 0.674 s at 100 Hz (1.267 s at 150 Hz), and drive Red Team "
     "disease ablations alongside Blue Team homeostatic repair gated by an ON ≥ 40 Hz / OFF ≤ 10 Hz behavioral normality check.",
-    width=6.6,
-    where="top",
+    width=3.35,
 )
 
 # ------------------------------------------------------------------ III. Methodology & Mathematical Equations
@@ -358,14 +353,13 @@ P.p(
     "Discussions with a practicing clinician highlighted the translational parallel that adult CNS neurons do not regenerate after ischemic stroke, so rehabilitation relies on unmasking surviving alternative pathways (vicariation), mirroring our homeostatic bias and synaptic potentiation moves."
 )
 
-P.wide_fig(
+P.fig(
     "stroke_lesion_repair_final.png",
     "Fig. 7.",
     "Stroke-inspired focal hub lesion evaluation. Left (n = 5 seeds, 10–14): hub-targeted ablation collapses MN9 steeply vs "
     "equal-size random controls (2%: 27.3 vs 100.0 Hz, p_holm = 4.33e-06). Right (n = 20 seeds, 100–119): Defender restores 1% hub damage to 80.2 Hz (75% pass ≥ 73.6 Hz) and partially rescues 2% lesions (57.7 Hz) "
     "while degree-preserving shuffled brains fail at 0.5–0.8 Hz.",
-    width=5.85,
-    where="top",
+    width=3.35,
 )
 
 P.p(
@@ -394,14 +388,13 @@ P.table(
     size=7.2,
 )
 
-P.wide_fig(
+P.fig(
     "dan_v2_final.png",
     "Fig. 8.",
     "Parkinson's-inspired dopaminergic loss benchmark. Left (n = 5 seeds, 150 Hz DAN drive): PPL1 cluster drops steeply relative to "
     "353 active non-DAN bystanders (+6.1%, 63.67 to 67.52 Hz). Right (n = 20 evaluation seeds, 100–119): dopaminergic loss across 20%, 30%, and 50% ablation on top-50 downstream DAN targets (52.57, 46.48, and 37.22 Hz no-repair; 52.65, 46.48, and 37.22 Hz Defender), "
     "compared against equal-budget Random Search (54.04, 47.95, and 38.64 Hz; p = 2.95e-09 at 20%, TOST 5% p_holm ≤ 4.06e-10) and scrambled-connectome controls (145.5 ± 42.8 Hz at 20%, truncated at the 90 Hz y-axis limit; 0.0 Hz at 30%/50% with no repair transferred).",
-    width=5.85,
-    where="top",
+    width=3.35,
 )
 
 # ------------------------------------------------------------------ VIII. Limitations
