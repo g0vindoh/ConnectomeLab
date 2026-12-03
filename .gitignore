@@ -22,3 +22,5 @@ research/PROTECTED_MANIFEST.json
 Drosophila_brain_model/
 *.parquet
 *.feather
+
+HANDOFF_GEMINI.md
