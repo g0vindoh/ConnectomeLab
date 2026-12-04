@@ -1,0 +1,22 @@
+{
+  "script": "validation/final_statistics_v4.py",
+  "inputs": [
+    "results/audit_rerun/stroke_repair_per_seed.csv",
+    "results/defender_pp/per_seed_v2.csv",
+    "results/defender_pp/per_seed_v3.csv",
+    "results/final_v4/ppl1_strata_original.csv",
+    "data/female_flywire/flywire_annotations.tsv"
+  ],
+  "outputs": [
+    "results/final_v4/tier1_stroke_stats_v4.csv",
+    "results/final_v4/tier2_diffuse_dan_stats_v4.csv",
+    "results/final_v4/tier2_ppl1_v3_stats_v4.csv",
+    "results/final_v4/tier2_ppl1_v3_headline_stats_v4.csv",
+    "results/final_v4/ppl1_strata_annotated_v4.csv"
+  ],
+  "strata_counts": {
+    "C": 33,
+    "B": 11,
+    "A": 6
+  }
+}
