@@ -1,0 +1,37 @@
+{
+  "title": "ConnectomeLab: Red-Team Circuit Damage and Blue-Team Homeostasis-Inspired Compensation in a Connectome-Derived Drosophila Spiking Model",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Praveen, Govind",
+      "affiliation": "RV College of Engineering, Bengaluru"
+    },
+    {
+      "name": "Chalmi, Shreenidhi",
+      "affiliation": "RV College of Engineering, Bengaluru"
+    },
+    {
+      "name": "B L, Bharath",
+      "affiliation": "RV College of Engineering, Bengaluru"
+    },
+    {
+      "name": "A, Dhanush",
+      "affiliation": "RV College of Engineering, Bengaluru"
+    }
+  ],
+  "keywords": [
+    "Connectome",
+    "Drosophila",
+    "spiking neural network",
+    "focal lesion",
+    "dopaminergic loss",
+    "homeostasis-inspired compensation"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/g0vindoh/ConnectomeLab",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
