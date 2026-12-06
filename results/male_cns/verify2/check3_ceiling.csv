@@ -1,0 +1,4 @@
+condition,max_target_hz,frac_gt_300
+healthy_setB,420.0,0.72
+all_dan_30_none,410.0,0.115
+all_dan_50_none,403.33333333333337,0.097
