@@ -1,0 +1,8 @@
+set,n,exc,inh,other,dir_mn9_exc,dir_mn9_inh,sum_w_mn9,sum_w_grn_downstream,top_classes
+hub_1%,464,253,211,0,7,9,-59.0,-695.0,"{'cb_intrinsic': 222, 'descending_neuron': 89, 'vnc_intrinsic': 87, 'ascending_neuron': 53}"
+hub_2%,928,518,410,0,12,12,-25.0,572.0,"{'cb_intrinsic': 419, 'vnc_intrinsic': 208, 'descending_neuron': 159, 'ascending_neuron': 106}"
+hub_3%,1393,796,597,0,18,16,297.0,352.0,"{'cb_intrinsic': 617, 'vnc_intrinsic': 305, 'descending_neuron': 233, 'ascending_neuron': 171}"
+hub_4%,1857,1041,816,0,26,21,321.0,-1080.0,"{'cb_intrinsic': 807, 'vnc_intrinsic': 427, 'descending_neuron': 304, 'ascending_neuron': 231}"
+hub_5%,2321,1332,989,0,36,26,527.0,-3055.0,"{'cb_intrinsic': 1007, 'vnc_intrinsic': 537, 'descending_neuron': 362, 'ascending_neuron': 290}"
+marginal_1to2%,464,265,199,0,5,3,34.0,1267.0,"{'cb_intrinsic': 197, 'vnc_intrinsic': 121, 'descending_neuron': 70, 'ascending_neuron': 53}"
+marginal_2to3%,465,278,187,0,6,4,322.0,-220.0,"{'cb_intrinsic': 198, 'vnc_intrinsic': 97, 'descending_neuron': 74, 'ascending_neuron': 65}"
