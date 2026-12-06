@@ -1,0 +1,201 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{cite}
+
+\begin{document}
+
+\title{ConnectomeLab: Red-Team Circuit Damage and Blue-Team Homeostasis-Inspired Compensation in a Connectome-Derived \textit{Drosophila} Spiking Model}
+
+\author{\IEEEauthorblockN{Govind Praveen, Shreenidhi Chalmi, Bharath B L, Dhanush A}
+\IEEEauthorblockA{Department of Computer Science and Engineering (Shreenidhi Chalmi: CSE--Cyber Security)\\
+RV College of Engineering, Bengaluru, India}}
+
+\maketitle
+
+\begin{abstract}
+Connectome-scale models allow us to ask how circuit damage spreads and whether surviving circuitry can compensate. We present ConnectomeLab, a red-team/blue-team framework built on a sparse leaky integrate-and-fire (LIF) simulator that uses the FlyWire v783 adult \textit{Drosophila} connectome (138,639 neurons in the processed graph) as its anatomical source. Experiments simulate a causal subnetwork (13,131 neurons for sugar feeding) rather than integrating every neuron in every trial. Degree-ranked hub neurons whose output silencing collapses the feeding motor neuron MN9 are identified by a Red Team; a Blue Team applies compensation under strictly separated budgets: Tier~1 (at most 12 modified surviving neurons and at most 12 modified synapses) for stroke-inspired focal damage, and Tier~2 ($\le 3$ population-level knobs) for loss of dopaminergic-neuron (DAN) synaptic output. Silencing the outputs of 2\% of the slice (263 hub neurons) lowered MN9 from 92 to 27~Hz (five seeds), while equal-size random silencing did not. Tier~1 compensation beat equal-budget random edits at 1\% hub silencing (15/20 vs.\ 3/20 held-out passes at the primary 73.6~Hz bar; paired exact McNemar $p = 4.9 \times 10^{-4}$, $p_{\mathrm{Holm}} = 2.0 \times 10^{-3}$ over the 4-test Tier~1 family) but failed at 2\% and 5\% and under diffuse DAN-output loss. A population-level online rate-feedback gain (Defender++) brought a diffuse-DAN readout into the pass band in 18--20 of 20 held-out runs at 30--50\% loss without overshoot, and brought a PPL1-target readout to 98--101\% of healthy at 50--100\% PPL1 loss, although PPL1-exclusive targets (Stratum~A, 6/50 targets) recovered only partly (0--83\%). Degree-preserving and weight-shuffled wiring abolished the feeding response, and repair on scrambled wiring overshot. Remaining reproducibility limitations (unverified per-neuron 0.996 slice-parity correlation, imperfectly activity-matched Active-Ctrl control, and legacy rewiring edge-collision caveat alongside a verified duplicate-safe rerun) are disclosed. All results are in-silico circuit-level simulations, not models of clinical stroke, Parkinson's disease, or treatment.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Connectome, \textit{Drosophila}, spiking neural network, focal lesion, dopaminergic loss, homeostasis-inspired compensation
+\end{IEEEkeywords}
+
+\section{Introduction}
+Electron microscopy has made whole adult-brain wiring diagrams available. FlyWire reconstructed an adult female \textit{Drosophila melanogaster} brain with roughly 139,000 proofread neurons and tens of millions of synapses~\cite{dorkenwald2024}. Shiu et al.~\cite{shiu2024} converted a processed version of this wiring (138,639 neurons) into a fixed-parameter LIF model and showed that stimulating sugar gustatory receptor neurons (GRNs) activates proboscis motor neuron~9 (MN9) without trained weights. ConnectomeLab uses that model's biophysics unchanged to ask how damage to parts of the circuit changes feeding-circuit activity and how remaining circuitry can be driven to compensate.
+
+Our contributions are: (1) a sparse-matrix LIF engine running a 300~ms trial of a causal subnetwork in $0.674 \pm 0.024$~s at 100~Hz and $1.267 \pm 0.034$~s at 150~Hz (CPU), compared with Brian2 runs of~\cite{shiu2024} (rank agreement, not identical dynamics); (2) a Red Team and a Blue Team with two separated budgets (Tier~1: $\le 12$ modified surviving neurons and $\le 12$ modified synapses; Tier~2: $\le 3$ population-level knobs); (3) two disease-inspired damage models, evaluated on held-out seeds with an overshoot gate and random, activity-matched (imperfectly, Sec.~VI-C), and scrambled-wiring controls; (4) Defender++, an online rate-feedback gain with a stratum analysis (50 recovered and annotated targets: A=6, B=11, C=33) showing which targets it does and does not restore; and (5) a map of where compensation works and fails.
+
+\section{Related Work}
+\textbf{Connectomes and models.} FlyWire~\cite{dorkenwald2024} and Shiu et al.~\cite{shiu2024} provide the wiring and LIF constants we reuse. Lappalainen et al.~\cite{lappalainen2024} fit task-optimised visual-system networks under connectivity constraints and Pospisil et al.~\cite{pospisil2024} estimate an ``effectome''; we instead keep biophysics fixed and study perturbation and compensation.
+
+\textbf{Lesions and hubs.} Simulated lesions of highly connected nodes in macaque and human network models disrupt activity more than peripheral ones~\cite{honey2008,alstott2009}. We test this in a detailed spiking connectome model.
+
+\textbf{Parkinson's-related fly work.} Feany and Bender~\cite{feany2000} reported a \textit{Drosophila} model with dopaminergic neuron loss and locomotor deficits; Narwal et al.~\cite{narwal2024} and Coleman et al.~\cite{coleman2024} studied dopaminergic neuron degeneration in flies. Reiter et al.~\cite{reiter2001} found sequence similarity between most queried human disease genes and \textit{Drosophila} sequences (sequence similarity, not confirmed functional orthology). Dopaminergic organisation of the mushroom body (MB) is from~\cite{aso2014,aso2016,otto2020}.
+
+\textbf{Homeostasis.} Synaptic scaling~\cite{turrigiano2008} motivates our gain operations; our operators are algorithmic and are \textit{not} demonstrated biological homeostatic mechanisms.
+
+\section{Methods}
+\subsection{Data and Processed Graph}
+We use the FlyWire v783 tables distributed with~\cite{shiu2024}: 138,639 neurons (\texttt{Completeness\_783.csv}) and a directed table of neuron-pair connections (\texttt{Connectivity\_783.parquet}) with a signed weight column, i.e.\ synapse count multiplied by $+1$ or $-1$ according to predicted neurotransmitter. The 15,091,983 figure counts directed non-zero neuron pairs, not individual anatomical synaptic contacts.
+
+\subsection{LIF Dynamics as Implemented}
+Let $W_{ij}$ be the signed synapse count from presynaptic $i$ to postsynaptic $j$, $w_s = 0.275$~mV per synapse. Each neuron has membrane potential $v_i$ and synaptic state $g_i$. With $\Delta t = 0.1$~ms, $v_0 = v_{\mathrm{rst}} = -52$~mV, $v_{\mathrm{th}} = -45$~mV, $\tau_m = 20$~ms, $\tau_s = 5$~ms, $t_{\mathrm{ref}} = 2.2$~ms, delay $\delta = 1.8$~ms, at each step for non-refractory neurons:
+\begin{align}
+v_i &\leftarrow v_i + \frac{\Delta t}{\tau_m}(v_{0,i} - v_i + g_i), \qquad g_i \leftarrow g_i e^{-\Delta t / \tau_s}, \\
+g_j &\leftarrow g_j + w_s \sum_{i \in S(t-\delta)} W_{ij}.
+\end{align}
+$S(t)$ is the set of neurons that spiked at $t$. A neuron spikes when $v_i > v_{\mathrm{th}}$; then $v_i \leftarrow v_{\mathrm{rst}}$, $g_i \leftarrow 0$, and it is refractory for $t_{\mathrm{ref}}$ (stimulated neurons have no refractory period). External Poisson drive adds $w_s \cdot 250 = 68.75$~mV with probability $r \Delta t$ per step ($r = 150$~Hz for \texttt{stimulate} in stroke/DAN experiments; $r = 100$~Hz via \texttt{inject} for the Brian2 comparison). Rate $= \text{spike count} \times 1000 / t_{\mathrm{ms}}$. Population SDs ($\mathrm{ddof}=0$) are reported unless stated.
+
+\subsection{Causal Slicing}
+For each experiment we simulate the subnetwork reachable from the driven neurons within three hops using edges of at least five synapses, plus neurons required by the intervention (13,131 neurons for sugar feeding). A larger slice (10 hops, 1-synapse minimum; 136,708 neurons) is recorded in \texttt{slice\_parity.csv} with the same MN9 mean (74.44~Hz). That file also lists a Spearman $\rho = 0.996$ for the small slice, but the per-neuron rate files and generating script are absent from the repository; $\rho = 0.996$ is therefore reported as an unverified record, while the MN9 74.44~Hz agreement is retained as a separate saved result.
+
+\subsection{Interventions}
+Implemented in \texttt{Brain.run()}: \texttt{lesion} sets a neuron's outgoing weights to zero (output silencing; incoming synapses remain intact); \texttt{weaken}/gain scales outgoing weights; \texttt{bias} raises $v_{0,i}$ by up to $+6$~mV (capped 0.5~mV below threshold); \texttt{potentiate} scales one synapse; \texttt{inject} adds external Poisson drive. Percentages of lesioned neurons are of the 13,131-neuron slice.
+
+\subsection{Attack Selection: Three Distinct Procedures}
+(i) \textbf{General Red-Team attacker} (\texttt{agents.py}): ranks active neurons with positive weight onto the readout by $\text{rate}[i] \times |W[i \to \text{motor}]|$; only readout neurons are protected. (ii) \textbf{Degree-ranked Tier~1 hub lesions} (\texttt{stroke\_lesion\_repair.py}): ranks all neurons in the causal slice by absolute weighted in-degree plus out-degree and silences the top $N$ (1\%, 2\%, 5\% of the slice), excluding only MN9. (iii) \textbf{Three-hub case}: hubs 59455, 80293, 107572 chosen for one seed-100 illustration. Tier~2 damage (Sec.~VI) silences DAN outputs directly without attack search.
+
+\subsection{Tier~1 Defender}
+Tier~1 modifies \textbf{at most 12 surviving neurons and at most 12 surviving synapses}: candidates are surviving active interneurons with positive direct input to MN9; operations are $+6.0$~mV bias, excitatory scaling ($2.0\times$ or $2.5\times$ with bias, or $3.0\times$ alone), prefix sizes $k \in \{1,2,4,6,8,12\}$. A plan is accepted if sugar-ON MN9 $\ge 40$~Hz and sugar-OFF $\le 10$~Hz. Held-out evaluation uses seeds 100--119 against a primary predefined pass bar of $0.8 \times 92.0 = 73.6$~Hz (seed 10--14 healthy baseline); sensitivity analysis uses the held-out cohort mean ($0.8 \times 91.0 = 72.8$~Hz). Equal-size random edits apply identical counts and operations to random surviving neurons.
+
+\subsection{Tier~2 Defender++ Arms}
+Tier~2 uses at most three population-level knobs; Tier~1 and Tier~2 budgets are never pooled. Arms: \textbf{Global $g^*$} (oracle): $1/(1-f_{\mathrm{all}})$ on all surviving DANs; \textbf{Cluster $g_c$} (oracle): $1/(1-f_c)$ per damaged cluster; \textbf{Feedback gain}: raises gain $g$ on surviving DANs until the readout enters $[0.8H, 1.30H]$ without exceeding $1.30H$ (requires known healthy setpoint $H$); \textbf{Target bias}: $+6$~mV on the 50 targets; \textbf{Survivor injection}: 150~Hz Poisson drive to surviving PPL1 neurons. A router (\texttt{route\_for\_lesion()}) selects the arm per damage level on tuning Set~A only (feedback gain for diffuse loss and PPL1~50\%; feedback gain plus target bias for PPL1~75\% and 100%). Diffuse DAN readout: top-50 downstream DAN targets ($H = 63.58$~Hz). PPL1 readout: top-50 PPL1 targets ($H = 36.19$~Hz Set~A, $36.04$~Hz Set~B), split into Stratum~A (6 targets reached only by PPL1), B (11 shared), and C (33 other) per \texttt{results/final\_v4/ppl1\_strata\_annotated\_v4.csv}.
+
+\subsection{Seeds, Controls, and Statistics}
+Baselines/sweeps: seeds 10--14; Tier~1 stroke: held-out 100--119; Tier~2: Set~A (200--209), Set~B (300--319), Arm~R (400--419), $n=20$ each. All paired statistics are regenerated from the saved per-seed CSVs by \texttt{validation/final\_statistics\_v4.py} (\texttt{results/final\_v4/}), asserting $n=20$ and identical seed ordering. Continuous comparisons use paired two-sided Wilcoxon signed-rank tests; binary pass/fail comparisons use exact two-sided McNemar tests (reporting both-pass/only-first/only-second/both-fail counts). Holm adjustment ($p_{\mathrm{Holm}}$) is applied within named families: Tier~1 stroke (4 tests); Tier~2 arms vs.\ none (9 arms per cohort $\times$ damage); router vs.\ controls (3 tests); router vs.\ oracles (2 tests); PPL1 headline router-vs-none (6 conditions). Two historical summary-statistic Welch $t$-tests ($\mathrm{ddof}=1$) are labelled descriptive.
+
+\section{Baseline and Null Controls}
+\textbf{Brian2 comparison.} Under 100~Hz sugar stimulation (21 GRNs, \texttt{SUGAR\_IDS}), ConnectomeLab (5$\times$300~ms, seeds 10--14) fired MN9 at $76.0 \pm 4.42$~Hz vs.\ $60.0 \pm 2.94$~Hz in Brian2 (3$\times$1000~ms). Active neurons numbered 366 vs.\ 364 (383 union, 347 co-active). Union Spearman $\rho = 0.9464$ ($n=383$), downstream-only $\rho = 0.9378$ ($n=363$), top-50 overlap 41/50 (43/50 downstream). A 1000~ms ConnectomeLab run gave $77.6 \pm 5.85$~Hz ($\rho = 0.9429$, overlap 40/50), ruling out a trial-length effect. MN9 was silent at 10--25~Hz, $12.0 \pm 8.6$~Hz at 50~Hz, and $110.7 \pm 5.7$~Hz at 200~Hz.
+
+\textbf{Wiring nulls.} In \texttt{shuffle\_test.py}, weight shuffling (permuting weights within positive and negative edges separately, $n=10$) and legacy double-edge rewiring (factor 1.0, $n=10$; approximately degree-preserving due to unrejected edge collisions) both yielded MN9 $= 0.0$~Hz across all 10 runs while preserving escape-circuit activity (245.7 and 79.6~Hz mean). A duplicate-safe, collision-free rewiring rerun (\texttt{validation/run\_exact\_rewire\_v4.py}, $n=10$, verifying exact preservation of in-degree, out-degree, outgoing weight multiset, sign class, and total edge count) confirmed the same result (see \texttt{results/final\_v4/shuffle\_exact\_v4.csv}).
+
+\textbf{Embodied demonstration.} \texttt{virtual\_fly/demo.py} triggers proboscis extension in FlyGym/NeuroMechFly v2~\cite{wangchen2024} when the 300~ms MN9 rate exceeds threshold; locomotion is not neural-driven (illustrative event-triggered demonstration).
+
+\section{Model 1: Stroke-Inspired Focal Damage (Tier~1)}
+Silencing 2\% of the slice (263 hub neurons) cut MN9 from $92.0 \pm 8.1$ to $27.3 \pm 6.8$~Hz vs.\ $100.0 \pm 9.4$~Hz for random silencing ($n=5$; descriptive summary Welch $t=-12.50$, $p_{\mathrm{Holm}} = 4.3 \times 10^{-6}$). On held-out seeds 100--119 (Tables~I--II), at 1\% hub silencing (131 neurons), Defender ($\le 12$ modified neurons, $\le 12$ modified synapses) raised MN9 from $66.2 \pm 7.2$ to $80.2 \pm 8.3$~Hz, passing 15/20 vs.\ 3/20 for equal-size random edits at the primary 73.6~Hz bar (exact McNemar $p = 4.9 \times 10^{-4}$, $p_{\mathrm{Holm}} = 2.0 \times 10^{-3}$; paired Wilcoxon $p = 1.3 \times 10^{-4}$, $p_{\mathrm{Holm}} = 3.4 \times 10^{-4}$). Sensitivity analysis at the 72.8~Hz cohort-mean bar ($0.8 \times 91.0$~Hz) yields 16/20 vs.\ 5/20 ($p_{\mathrm{McN}} = 9.8 \times 10^{-4}$, $p_{\mathrm{McN,Holm}} = 3.9 \times 10^{-3}$). At 2\% (263 neurons), Defender raised MN9 ($57.7 \pm 4.6$ vs.\ $31.7 \pm 3.4$~Hz, $p_{\mathrm{W,Holm}} = 3.4 \times 10^{-4}$) but achieved 0/20 passes ($p_{\mathrm{McN}} = 1.000$). At 5\% (657 neurons), MN9 was 0.0~Hz (no saved random-repair 5\% data). On scrambled connectomes Defender reached only $0.5 \pm 1.6$ (1\%) and $0.8 \pm 3.6$~Hz (2\%).
+
+\begin{table}[t]
+\centering
+\caption{Tier 1 ($\le 12$ modified neurons, $\le 12$ modified synapses), seeds 100--119: MN9 Hz (passes at primary 73.6~Hz bar /20).}
+\label{tab:tier1}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Damage & No repair & Defender & Random edits \\
+\midrule
+Hub 1\% (131) & $66.2 \pm 7.2$ (3) & $80.2 \pm 8.3$ (15) & $66.2 \pm 7.0$ (3) \\
+Hub 2\% (263) & $31.5 \pm 3.2$ (0) & $57.7 \pm 4.6$ (0) & $31.7 \pm 3.4$ (0) \\
+Hub 5\% (657) & $0.0$ (0) & $0.0$ (0) & n/a \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Tier 1 stroke tests (\texttt{final\_statistics\_v4.py}), primary 73.6~Hz bar, Holm over 4 tests.}
+\label{tab:tier1_stats}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Damage & Def.\ vs. & $p_{\mathrm{W}}$ & $p_{\mathrm{W,H}}$ & Counts (BP/OD/OC/BF) & $p_{\mathrm{McN}}$ ($p_{\mathrm{McN,H}}$) \\
+\midrule
+1\% hub & none & $1.3\times 10^{-4}$ & $3.4\times 10^{-4}$ & 3/12/0/5 & $4.9\times 10^{-4}$ ($2.0\times 10^{-3}$) \\
+1\% hub & rand. & $1.3\times 10^{-4}$ & $3.4\times 10^{-4}$ & 3/12/0/5 & $4.9\times 10^{-4}$ ($2.0\times 10^{-3}$) \\
+2\% hub & none & $8.5\times 10^{-5}$ & $3.4\times 10^{-4}$ & 0/0/0/20 & 1.000 (1.000) \\
+2\% hub & rand. & $8.5\times 10^{-5}$ & $3.4\times 10^{-4}$ & 0/0/0/20 & 1.000 (1.000) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Model 2: Parkinson's-Inspired DAN Loss}
+The 353 DANs comprise 16 PPL1, 8 PPL2, 16 PPM, 307 PAM, and 6 PAL neurons (ordinary LIF neurons without dopamine chemistry).
+
+\subsection{Vulnerability and Tier~1 Negative Result (Seeds 10--14)}
+Removing 353 non-DAN bystanders raised the readout by $+6.1\%$ (63.67 to 67.52~Hz); DAN silencing reduced it by 8.9\%, 17.7\%, and 42.3\% at 10\%, 20\%, and 50\%. PPL1 fell from $110.05 \pm 45.29$ to $36.16 \pm 2.35$~Hz ($-67.1\%$) at 50\% under the older cluster-driven protocol (\texttt{dan\_loss\_repair\_v2.py}). Tier~1 failed: at 20\% loss Defender reached $52.65 \pm 0.50$ vs.\ $52.57 \pm 0.56$~Hz (no repair), and Random Search reached 54.04~Hz (descriptive Welch $p = 2.95 \times 10^{-9}$); both failed the 50.94~Hz bar at 30\% and 50\%.
+
+\subsection{Tier~2: Diffuse DAN Loss (Defender++ v2)}
+On Set~B (300--319) and Arm~R (400--419), the feedback-gain router passed 20/20 (30\% and 50% Set~B; 30\% Arm~R) and 18/20 (50\% Arm~R) with zero overshoots (Table~III; Wilcoxon $p_{\mathrm{Holm}} = 1.7\times 10^{-5}$ to $2.6\times 10^{-3}$ vs.\ none; exact McNemar $p_{\mathrm{Holm}} \le 5.5\times 10^{-4}$). Cluster $g_c$ overshot in 13/20 Set~B runs at 50\%. Scrambled wiring overshot in 17--19/20 runs.
+
+\subsection{Active-Ctrl Limitation}
+Active-Ctrl achieved mean-rate ratios of 0.113--0.124 (v2) and 0.118--0.120 (v3) vs.\ the intended $\ge 0.20$ target because too few non-DAN neurons fire at DAN-like rates across 337--345 matched cells; we therefore do not use Active-Ctrl as decisive evidence for DAN-specific repair.
+
+\subsection{PPL1 Stress Test and Strata (Defender++ v3)}
+Under the all-DAN stimulation protocol ($H = 36.19$~Hz Set~A, $36.04$~Hz Set~B), the router passed 20/20 with 0 overshoots across all 6 conditions (Table~IV). At 100\% PPL1 loss, it scales all 337 surviving non-PPL1 DANs ($1.75\times$ or $2.00\times$) plus $+6$~mV target bias. Using the recovered and annotated 50-target mapping (\texttt{results/final\_v4/ppl1\_strata\_annotated\_v4.csv}: Stratum~A=6 [2 MBON14, 4 non-MB], B=11, C=33), Stratum~A stayed at 0\% without repair, 0--3.1\% with feedback gain alone, and reached 40.3\% (50\%, fb+bias), 56.4\% (75\%, router), and 82.6\% (100\%, router), while Stratum~B reached 66.6--86.4\% and Stratum~C rose to 107.7--128.8\%.
+
+\begin{table}[t]
+\centering
+\caption{Tier 2 diffuse DAN loss (v2, $H=63.58$~Hz, pass $0.8H$--$1.30H$): readout Hz (passes/20; overshoots).}
+\label{tab:tier2_diff}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Arm & 30\% Set B & 50\% Set B & 30\% Arm R & 50\% Arm R \\
+\midrule
+No repair & $46.6\pm 0.7$ (0;0) & $37.3\pm 0.5$ (0;0) & $49.4\pm 2.2$ (5;0) & $37.8\pm 1.8$ (0;0) \\
+Random pool & $46.2\pm 0.6$ (0;0) & $36.2\pm 0.7$ (0;0) & $48.9\pm 2.4$ (5;0) & $37.0\pm 1.9$ (0;0) \\
+Active-Ctrl & $46.0\pm 0.5$ (0;0) & $36.3\pm 0.6$ (0;0) & $48.9\pm 2.5$ (5;0) & $36.9\pm 1.8$ (0;0) \\
+Global $g^*$ & $62.7\pm 0.8$ (20;0) & $67.1\pm 16.4$ (19;1) & $65.7\pm 4.3$ (20;0) & $73.4\pm 33.8$ (18;2) \\
+Cluster $g_c$ & $61.9\pm 0.6$ (20;0) & $159.4\pm 73.6$ (7;13) & $74.2\pm 23.9$ (17;3) & $78.8\pm 40.3$ (18;2) \\
+Router (FB) & $55.6\pm 0.6$ (20;0) & $53.5\pm 2.5$ (20;0) & $56.2\pm 3.0$ (20;0) & $53.4\pm 2.7$ (18;0) \\
+Target bias & $55.4\pm 0.6$ (20;0) & $46.4\pm 0.6$ (0;0) & $58.7\pm 2.4$ (20;0) & $47.1\pm 1.9$ (0;0) \\
+Surv.\ inject & $52.8\pm 0.8$ (20;0) & $42.7\pm 1.4$ (0;0) & $55.6\pm 3.0$ (19;0) & $43.0\pm 2.7$ (0;0) \\
+Scrambled & $152.4\pm 29.2$ (0;19) & $138.2\pm 37.8$ (0;18) & $142.3\pm 41.6$ (2;17) & $138.6\pm 42.4$ (0;17) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{PPL1 loss (v3, $H=36.19/36.04$~Hz): router vs.\ none, Holm over 6 conditions (\texttt{final\_statistics\_v4.py}).}
+\label{tab:ppl1_v3}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Set & Loss & No repair & Router & $p_{\mathrm{McN}}$ ($p_{\mathrm{McN,H}}$) & $p_{\mathrm{W,H}}$ \\
+\midrule
+B & 50\% & $29.3\pm 0.6$ (13) & $36.6\pm 1.0$ (20;0) & 0.016 (0.016) & $4.4\times 10^{-4}$ \\
+B & 75\% & $25.6\pm 0.5$ (0) & $36.1\pm 0.9$ (20;0) & $1.9\times 10^{-6}$ ($1.1\times 10^{-5}$) & $4.4\times 10^{-4}$ \\
+B & 100\% & $21.0\pm 0.3$ (0) & $35.6\pm 1.0$ (20;0) & $1.9\times 10^{-6}$ ($1.1\times 10^{-5}$) & $1.1\times 10^{-5}$ \\
+R & 50\% & $28.1\pm 2.1$ (7) & $36.3\pm 1.1$ (20;0) & $2.4\times 10^{-4}$ ($4.9\times 10^{-4}$) & $4.4\times 10^{-4}$ \\
+R & 75\% & $24.6\pm 1.9$ (0) & $36.3\pm 1.0$ (20;0) & $1.9\times 10^{-6}$ ($1.1\times 10^{-5}$) & $4.4\times 10^{-4}$ \\
+R & 100\% & $21.1\pm 0.3$ (0) & $35.7\pm 0.7$ (20;0) & $1.9\times 10^{-6}$ ($1.1\times 10^{-5}$) & $4.4\times 10^{-4}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Consistency with Published Fly Findings}
+Using \texttt{results/defender\_pp/ppl1\_anatomy\_v3d.csv}, top-3 postsynaptic targets of PPL101/103/104/105/106 matched the corresponding mushroom-body KC lobes or MBONs in 14/14 MB-targeting hits (including compartment-specific MBON17 and MBON14); PPL102/107/108 hit non-MB cells outside~\cite{aso2014}. Behavioural deficits in Parkinson's-model flies~\cite{feany2000} were not simulated.
+
+\section{Limitations}
+The model simulates electrical LIF activity on a fixed wiring diagram; lesions silence output only; DANs lack dopamine chemistry; vasculature and blood--brain barrier are absent; results are in-silico and not clinical models. Active-Ctrl is imperfectly matched (ratio 0.11--0.12), Stratum~A recovery is partial, absolute MN9 rate differs from Brian2, and the 0.996 slice-parity correlation remains unverified (MN9 74.44~Hz parity is verified).
+
+\section{Conclusion}
+ConnectomeLab demonstrates that focal hub silencing collapses feeding while random/distant lesions do not, Tier~1 edits ($\le 12$ neurons, $\le 12$ synapses) rescue 1\% hub loss but fail at 2--5\% and diffuse DAN loss, and Tier~2 online rate-feedback restores diffuse-DAN and PPL1-target readouts without overshoot while only partly restoring PPL1-exclusive targets.
+
+\section*{Data and Code Availability}
+Repository: \url{https://github.com/g0vindoh/ConnectomeLab} (MIT License). Experimental source commit: \texttt{eeb200a}; supplementary/reproducibility commit: \texttt{3b1cb24}; consolidated repository commit on \texttt{main}: \texttt{bf9dc88}. Zenodo DOI pending release archival.
+
+\section*{Use of AI Tools}
+AI tools assisted drafting, code verification, and statistical auditing; all analyses and manuscript text were reviewed and verified by the authors.
+
+\section*{Acknowledgment}
+The authors thank Prof.\ Deepika Dash and Dr.\ Azra Nasreen (Department of CSE, RV College of Engineering) for guiding and mentoring this project, and a practicing clinician for discussing circuit-level recovery.
+
+\begin{thebibliography}{15}
+\bibitem{dorkenwald2024} S.~Dorkenwald et al., ``Neuronal wiring diagram of an adult brain,'' \textit{Nature}, vol.~634, no.~8032, pp.~124--138, 2024.
+\bibitem{shiu2024} P.~K. Shiu et al., ``A \textit{Drosophila} computational brain model reveals sensorimotor processing,'' \textit{Nature}, vol.~634, no.~8032, pp.~210--219, 2024.
+\bibitem{lappalainen2024} J.~K. Lappalainen et al., ``Connectome-constrained networks predict neural activity across the fly visual system,'' \textit{Nature}, vol.~634, pp.~1132--1140, 2024.
+\bibitem{pospisil2024} D.~A. Pospisil et al., ``The fly connectome reveals a path to the effectome,'' \textit{Nature}, vol.~634, no.~8032, pp.~201--209, 2024.
+\bibitem{honey2008} C.~J. Honey and O.~Sporns, ``Dynamical consequences of lesions in cortical networks,'' \textit{Hum.\ Brain Mapp.}, vol.~29, no.~7, pp.~802--809, 2008.
+\bibitem{alstott2009} J.~Alstott et al., ``Modeling the impact of lesions in the human brain,'' \textit{PLoS Comput.\ Biol.}, vol.~5, no.~6, e1000408, 2009.
+\bibitem{feany2000} M.~B. Feany and W.~W. Bender, ``A \textit{Drosophila} model of Parkinson's disease,'' \textit{Nature}, vol.~404, no.~6776, pp.~394--398, 2000.
+\bibitem{narwal2024} S.~Narwal, A.~Singh, and M.~Tare, ``Analysis of alpha-syn and parkin interaction in mediating neuronal death in \textit{Drosophila} model of Parkinson's disease,'' \textit{Front.\ Cell.\ Neurosci.}, vol.~17, 1295805, 2024.
+\bibitem{coleman2024} C.~R. Coleman et al., ``Natural variation in age-related dopamine neuron degeneration is glutathione dependent and linked to life span,'' \textit{Proc.\ Natl.\ Acad.\ Sci.\ USA}, vol.~121, no.~42, e2403450121, 2024.
+\bibitem{reiter2001} L.~T. Reiter et al., ``A systematic analysis of human disease-associated gene sequences in \textit{Drosophila melanogaster},'' \textit{Genome Res.}, vol.~11, no.~6, pp.~1114--1125, 2001.
+\bibitem{turrigiano2008} G.~G. Turrigiano, ``The self-tuning neuron: synaptic scaling of excitatory synapses,'' \textit{Cell}, vol.~135, no.~3, pp.~422--435, 2008.
+\bibitem{wangchen2024} S.~Wang-Chen et al., ``NeuroMechFly v2: simulating embodied sensorimotor control in adult \textit{Drosophila},'' \textit{Nat.\ Methods}, vol.~21, no.~12, pp.~2353--2362, 2024.
+\bibitem{aso2014} Y.~Aso et al., ``The neuronal architecture of the mushroom body provides a logic for associative learning,'' \textit{eLife}, vol.~3, e04577, 2014.
+\bibitem{aso2016} Y.~Aso and G.~M. Rubin, ``Dopaminergic neurons write and update memories with cell-type-specific rules,'' \textit{eLife}, vol.~5, e16135, 2016.
+\bibitem{otto2020} N.~Otto et al., ``Input connectivity reveals additional heterogeneity of dopaminergic reinforcement in \textit{Drosophila},'' \textit{Curr.\ Biol.}, vol.~30, no.~16, pp.~3200--3211.e8, 2020.
+\end{thebibliography}
+
+\end{document}
