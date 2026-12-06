@@ -1,5 +1,6 @@
 {
   "title": "ConnectomeLab: Red-Team Circuit Damage and Blue-Team Homeostasis-Inspired Compensation in a Connectome-Derived Drosophila Spiking Model",
+  "license": "MIT",
   "upload_type": "software",
   "creators": [
     {
