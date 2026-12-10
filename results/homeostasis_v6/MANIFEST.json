@@ -1,0 +1,8 @@
+{
+  "runtime_seconds": 4796.1,
+  "outputs": {
+    "primary_per_seed_v6.csv": "ce97781223b83c0f0a9d522c87b6324fbafb05ad67d452ee92e0934247fa30eb",
+    "collateral_safety_v6.csv": "e900396eabb9468b7a933671437483c12acd1f35ffeeb44f4e947f3403680bdd",
+    "paired_stats_v6.csv": "1427fa54d32e317c47d197f8f9f484d200ab74b37e3a4c2c979927e7ea841c9f"
+  }
+}

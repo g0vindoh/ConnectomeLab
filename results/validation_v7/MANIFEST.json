@@ -1,0 +1,14 @@
+{
+  "runtime_seconds": 1703.5,
+  "active_ctrl_ceiling": {
+    "dan_mean_hz": 148.32,
+    "top345_non_dan_hz": 21.98,
+    "max_ratio": 0.1482
+  },
+  "outputs": {
+    "homeostasis_cross_sex_v7.csv": "c9ca0fcc2f197e598ddb57bea4723969af00a254d427e965921eb929af47c6c3",
+    "homeostasis_stats_v7.csv": "7a1762389001f16b4ef23805ccb1d1cb402af6c312b8b0c8ad4a8707a9390de1",
+    "graded_attenuation_v7.csv": "d062e5a5f5a358838a5510c88f7d3d5b4b47666c3998598c59ceabe04901e6be",
+    "signed_centrality_v7.csv": "7576899593e0dfd9c67894eea5582e82a5ef30605e088fc272105595dad6bd0a"
+  }
+}
