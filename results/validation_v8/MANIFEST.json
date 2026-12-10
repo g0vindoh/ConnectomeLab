@@ -18,6 +18,9 @@
   "outputs": {
     "female_escape_signed_v8.csv": "bee637b3a1612bd79cfba9fcd0de8a3cffb9ea42f1678212b61d4e3568e41173",
     "signed_centrality_stats_v8.csv": "707ac3549ea75c721161bf65c004924511531dd8938a2ed5bfeb578b86895f63",
-    "bitter_escape_drivers_v8.csv": "5b57494918717c06b91b31d068ce526e6e5b86a5cf7484361929bc560b02ff06"
-  }
+    "bitter_escape_drivers_v8.csv": "5b57494918717c06b91b31d068ce526e6e5b86a5cf7484361929bc560b02ff06",
+    "attack_perturbation_per_draw_v8.csv": "24ef60cb5160c2691c1aac539fd893566a8cc32b170abaaad983128339655b9a",
+    "attack_perturbation_summary_v8.csv": "e03f3d0a3407b30b27ba5e765feee3a7ff427f771676738a9353ee581b2c1c5e"
+  },
+  "attack_perturbation_runtime_s": 2363.5
 }

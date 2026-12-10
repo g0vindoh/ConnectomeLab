@@ -14,6 +14,9 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+import matplotlib.patches as patches
+from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
 FIG_DIR = os.path.join(ROOT, "results", "validation_v8", "figs")
@@ -285,7 +288,84 @@ def make_figD():
     plt.close(fig)
 
 
+def make_fig1_motifs():
+    """Fig 1: Mechanistic connectome circuit motifs linking vulnerability, gating conflict, and strata."""
+    fig, axes = plt.subplots(1, 3, figsize=(11.5, 4.0), constrained_layout=True)
+    titles = [
+        "A. Feeding & Bitter-Gating Motif",
+        "B. Cross-Circuit Coupling & Redundancy",
+        "C. Aminergic Strata & Homeostasis Trade-Off",
+    ]
+    for ax, ttl in zip(axes, titles):
+        ax.set_xlim(0, 10)
+        ax.set_ylim(0, 10)
+        ax.axis("off")
+        ax.set_title(ttl, fontweight="bold", pad=6)
+
+    def box(ax, x, y, w, h, text, fc="#edf2f7", ec="#2d3748", tc="#1a202c", lw=1.1, fs=7.5):
+        p = FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.18,rounding_size=0.25",
+                           facecolor=fc, edgecolor=ec, linewidth=lw)
+        ax.add_patch(p)
+        ax.text(x + w/2, y + h/2, text, ha="center", va="center", color=tc, fontsize=fs, fontweight="bold")
+
+    def arrow(ax, x1, y1, x2, y2, col="#2d3748", ls="-", rad=0.0, lbl="", lx=0, ly=0, fs=6.8):
+        ar = FancyArrowPatch((x1, y1), (x2, y2),
+                             connectionstyle=f"arc3,rad={rad}",
+                             arrowstyle="-|>,head_length=5,head_width=3",
+                             color=col, linestyle=ls, linewidth=1.4)
+        ax.add_patch(ar)
+        if lbl:
+            ax.text(lx, ly, lbl, ha="center", va="center", color=col, fontsize=fs, fontweight="bold")
+
+    # --- Panel A: Feeding & Bitter-Gating Motif ---
+    ax = axes[0]
+    box(ax, 0.5, 7.6, 3.6, 1.5, "Sugar GRNs (20)\n150 Hz Drive", fc="#ebf8ff", ec="#2b6cb0")
+    box(ax, 5.7, 7.6, 3.8, 1.5, "Bitter GRNs\n(Gating Context)", fc="#fff5f5", ec="#c53030")
+    box(ax, 0.5, 4.3, 4.2, 1.8, "Command Hub 80293\nDNge062 (+561 -> MN9)\n+ Interneurons (2% Hubs)", fc="#feebc8", ec="#dd6b20")
+    box(ax, 5.7, 4.3, 3.8, 1.8, "Inhibitory Gatekeepers\n121117 (-448)\n42155 (-267)", fc="#fed7d7", ec="#c53030")
+    box(ax, 2.2, 1.0, 5.6, 1.8, "Motor Readout MN9\nHealthy: 91 Hz | Bitter: 0.7 Hz\n2% Homeo: 89.5 Hz / Bitter Break!", fc="#c6f6d5", ec="#2f855a", fs=7.0)
+    arrow(ax, 2.3, 7.5, 2.3, 6.2, col="#2b6cb0", lbl="+Exc", lx=1.55, ly=6.85)
+    arrow(ax, 7.6, 7.5, 7.6, 6.2, col="#c53030", lbl="+Gate", lx=8.45, ly=6.85)
+    arrow(ax, 5.7, 8.0, 4.7, 5.5, col="#c53030", ls="--", lbl="-Inh", lx=5.05, ly=7.05)
+    arrow(ax, 2.8, 4.2, 4.2, 2.9, col="#2f855a", lbl="+29.9k\nbreakthrough", lx=2.15, ly=3.45)
+    arrow(ax, 7.4, 4.2, 6.1, 2.9, col="#c53030", ls="--", lbl="-Inh\n(fragile s=0.3)", lx=7.95, ly=3.45)
+
+    # --- Panel B: Escape vs Steering Coupling ---
+    ax = axes[1]
+    box(ax, 0.5, 7.6, 4.1, 1.5, "Looming (LC4/LPLC2)\n150 Hz Visual Threat", fc="#ebf8ff", ec="#2b6cb0")
+    box(ax, 5.4, 7.6, 4.1, 1.5, "LC16 / Bilateral\nThreat Context", fc="#edf2f7", ec="#4a5568")
+    box(ax, 0.2, 4.3, 4.7, 1.8, "Redundant Escape Core\nImmune to Degree/PR (N=657)\nSigned Flow Collapses (N=50)", fc="#e9d8fd", ec="#6b46c1", fs=6.9)
+    box(ax, 5.2, 4.3, 4.6, 1.8, "Shared Steering Hubs\n1% Eat-Slice Cut Drops\nTurn 63.3 -> 13.3 Hz!", fc="#feebc8", ec="#dd6b20", fs=7.0)
+    box(ax, 0.6, 1.0, 3.8, 1.7, "Giant Fiber DNp01\nEscape (233 Hz)", fc="#c6f6d5", ec="#2f855a")
+    box(ax, 5.6, 1.0, 3.8, 1.7, "Steering DNa02 / MDN\nTurn / Retreat", fc="#fed7d7", ec="#c53030")
+    arrow(ax, 2.5, 7.5, 2.5, 6.2, col="#6b46c1")
+    arrow(ax, 7.4, 7.5, 7.4, 6.2, col="#4a5568")
+    arrow(ax, 4.6, 7.8, 6.8, 6.2, col="#dd6b20", lbl="Unilateral", lx=6.2, ly=7.2)
+    arrow(ax, 2.5, 4.2, 2.5, 2.8, col="#2f855a")
+    arrow(ax, 7.4, 4.2, 7.4, 2.8, col="#c53030", lbl="Collateral loss", lx=8.75, ly=3.5)
+
+    # --- Panel C: PPL1 Strata & Homeostasis Trade-off ---
+    ax = axes[2]
+    box(ax, 0.5, 7.6, 4.0, 1.5, "16 PPL1 DANs\n(Lesioned 50-100%)", fc="#fed7d7", ec="#c53030")
+    box(ax, 5.3, 7.6, 4.2, 1.5, "337 Surviving DANs\n(PAM / PPL2 / PPM / PAL)", fc="#ebf8ff", ec="#2b6cb0")
+    box(ax, 0.4, 4.2, 2.8, 1.9, "Stratum A (6)\nPPL1-Only\nNo repair: 0%", fc="#fff5f5", ec="#c53030")
+    box(ax, 3.6, 4.2, 2.8, 1.9, "Stratum B (11)\nShared High-Loss\nRatio >= 10", fc="#feebc8", ec="#dd6b20")
+    box(ax, 6.8, 4.2, 2.8, 1.9, "Stratum C (33)\nShared Low-Loss\nRatio < 10", fc="#c6f6d5", ec="#2f855a")
+    box(ax, 0.3, 0.9, 9.4, 1.9, "Global Router: 20/20 scalar | C=106-129% | RMSE 28.6 Hz\nLocal Homeo: 0/20 scalar | A/B/C ~69-70% | RMSE 10.7 Hz", fc="#edf2f7", ec="#2d3748", fs=6.8)
+    arrow(ax, 2.0, 7.5, 1.8, 6.2, col="#c53030")
+    arrow(ax, 2.8, 7.5, 4.7, 6.2, col="#c53030")
+    arrow(ax, 7.0, 7.5, 5.2, 6.2, col="#2b6cb0", lbl="Global\ngain", lx=5.5, ly=6.8)
+    arrow(ax, 7.8, 7.5, 8.2, 6.2, col="#2b6cb0", lbl="Overshoot\nrisk", lx=8.9, ly=6.8)
+    arrow(ax, 1.8, 4.1, 3.0, 2.9, col="#2d3748")
+    arrow(ax, 5.0, 4.1, 5.0, 2.9, col="#2d3748")
+    arrow(ax, 8.2, 4.1, 7.0, 2.9, col="#2d3748")
+
+    fig.savefig(os.path.join(FIG_DIR, "fig1_connectome_motifs.png"), dpi=300)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
+    make_fig1_motifs()
     make_figA()
     make_figB()
     make_figC()
