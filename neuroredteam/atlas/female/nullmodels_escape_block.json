@@ -39,31 +39,31 @@
   "strongest input to readout": {
    "set": [
     65912,
-    116937,
-    63536,
-    80272,
-    8498,
-    2955,
     5536,
-    14979,
     94420,
     22613,
-    130768
+    77241,
+    11709,
+    65955,
+    7153,
+    34615,
+    62546,
+    35831
    ],
    "types": [
     "DNp70",
-    "LHAD1g1",
-    "PVLP010",
-    "CB0010",
-    "CB3707",
-    "CB0563",
     "PVLP122b",
-    "CB0563",
     "PVLP122b",
     "DNpe042",
-    "SAD013"
+    "PVLP122a",
+    "SAD049",
+    "AVLP396",
+    "SAD064",
+    "DNp70",
+    "DNp103",
+    "LPLC2"
    ],
-   "hz": 162.2,
+   "hz": 274.4,
    "blocked": false
   },
   "strongest inhibitor of readout": {
@@ -71,30 +71,30 @@
     116937,
     63536,
     80272,
+    32915,
     8498,
+    31365,
+    34291,
     2955,
+    109799,
     14979,
-    130768,
-    40093,
-    10517,
-    90242,
-    50942
+    31406
    ],
    "types": [
     "LHAD1g1",
     "PVLP010",
     "CB0010",
     "CB3707",
+    "CB3707",
+    "SAD017",
+    "CB3707",
     "CB0563",
+    "CL038",
     "CB0563",
-    "SAD013",
-    "PVLP024",
-    "CB3513b",
-    "PVLP017",
-    "PVLP100"
+    "CL038"
    ],
-   "hz": 66.7,
-   "blocked": false
+   "hz": 3.3,
+   "blocked": true
   },
   "most active": {
    "set": [
@@ -128,6 +128,7 @@
   },
   "random": {
    "move": "inject",
+   "pool": "active neurons",
    "reps": 60,
    "hits": 0,
    "rate": 0.0,

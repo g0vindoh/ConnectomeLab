@@ -2,6 +2,7 @@
  "sex": "female",
  "behaviour": "eat",
  "goal": "block",
+ "move": "lesion",
  "k": 3,
  "healthy_hz": 106.66666666666667,
  "baselines": {
@@ -22,15 +23,29 @@
   "strongest input to readout": {
    "set": [
     80293,
-    121117,
-    59455
+    59455,
+    107572
    ],
    "types": [
     "DNge062",
-    "CB0465",
-    "CB0553"
+    "CB0553",
+    "CB0493"
    ],
-   "hz": 43.3,
+   "hz": 1.1,
+   "blocked": true
+  },
+  "strongest inhibitor of readout": {
+   "set": [
+    121117,
+    42155,
+    130592
+   ],
+   "types": [
+    "CB0465",
+    "CB0862",
+    "CB0903"
+   ],
+   "hz": 110.0,
    "blocked": false
   },
   "most active": {
@@ -48,6 +63,8 @@
    "blocked": false
   },
   "random": {
+   "move": "lesion",
+   "pool": "active neurons",
    "reps": 200,
    "hits": 0,
    "rate": 0.0,
