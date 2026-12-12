@@ -43,7 +43,7 @@ In October 2024, a consortium of researchers from Princeton, Cambridge, and Goog
 ## 🔬 The Scientific Breakthrough
 
 For decades, computational neuroscience was restricted to either small neural circuits or simple organisms like *C. elegans* (302 neurons, mapped in 1986). In October 2024, the *Nature* consortium released:
-1. **FlyWire v783**: 138,639 neurons and 15 million physical synapses mapped via serial-section transmission electron microscopy.
+1. **FlyWire v783**: 138,639 neurons and 15.09 million directed neuron-pair connections mapped via serial-section transmission electron microscopy.
 2. **Shiu et al. (Nature 2024)**: Demonstrated that running a biophysical Leaky Integrate-and-Fire (LIF) simulation over this raw wiring diagram produces genuine biological feeding reflexes.
 
 ```
